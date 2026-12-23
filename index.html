@@ -107,6 +107,38 @@ mark{background:rgba(255,210,31,.85);color:#14123a;border-radius:3px;padding:0 1
 .gerr{color:var(--red);min-height:22px;font-size:14px;margin-top:8px}
 .gbox.shake{animation:shake .35s}
 @keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:15;display:flex;justify-content:center;background:rgba(9,12,40,.96);border-top:1px solid var(--line);
+  padding:6px calc(6px + env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) calc(6px + env(safe-area-inset-left));backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.tabs a{flex:1;max-width:190px;text-align:center;color:var(--muted);text-decoration:none;font-size:13.5px;padding:4px 2px;border-radius:12px;line-height:1.3}
+.tabs a span{display:block;font-size:20px}
+.tabs a.on{color:var(--yellow);background:rgba(255,210,31,.1)}
+.wrap{padding-bottom:110px!important}
+.totop{bottom:86px!important}.toast{bottom:90px!important}
+.quick{display:grid;gap:10px;margin:6px 0 4px}
+.qcard{background:rgba(255,210,31,.08);border:1px solid rgba(255,210,31,.4);border-radius:14px;padding:10px 12px;font-size:14.5px}
+.qcard b{color:var(--yellow);display:block;font-size:15.5px;margin-bottom:2px}
+.fix{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:14px;padding:12px 14px;margin:10px 0;animation:pop .35s cubic-bezier(.34,1.56,.64,1) both}
+.fix .q{font-size:16px}
+.fix .a{margin-top:8px;padding:8px 10px;background:rgba(5,8,38,.55);border-radius:10px;border:1px solid rgba(255,255,255,.08);font-size:15px}
+.fix .a .ar{color:var(--green);font-weight:700;margin-right:4px}
+.fix .from{display:block;color:var(--cyan);font-size:12.5px;margin-top:4px}
+.mini{font:inherit;font-size:13.5px;border:0;border-radius:10px;padding:6px 12px;background:var(--yellow);color:#14123a;cursor:pointer;margin-top:8px;min-height:36px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:8px}
+.panel label{display:block;font-size:14.5px;color:var(--muted);margin-bottom:12px}
+.panel input,.panel select{display:block;width:100%;margin-top:5px;font:inherit;font-size:16px;color:#fff;background:var(--panel2);border:2px solid rgba(255,210,31,.4);border-radius:12px;padding:10px 12px;outline:none;color-scheme:dark}
+.panel input:focus,.panel select:focus{border-color:var(--yellow)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.copy.wide{width:100%}
+.note{color:var(--muted);font-size:13.5px;margin:10px 0 0}
+.plan{margin-top:16px}
+.prow{display:grid;grid-template-columns:62px minmax(0,1fr);gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:9px 10px;margin:8px 0}
+.prow .d{text-align:center;background:rgba(255,210,31,.12);border-radius:10px;padding:4px 2px;font-size:12.5px;color:var(--muted);line-height:1.3}
+.prow .d b{display:block;color:var(--yellow);font-size:20px}
+.prow .f{display:inline-block;font-size:12px;background:var(--cyan);color:#06233a;border-radius:6px;padding:0 7px;margin-bottom:2px}
+.prow .tp{font-size:15.5px}
+.row.center{justify-content:center;margin-top:12px}
+a.copy{display:inline-flex;align-items:center;text-decoration:none}
+[hidden]{display:none!important}
 footer{color:var(--muted);text-align:center;font-size:13px;margin-top:40px}
 footer img{width:28px;height:28px;border-radius:50%;border:2px solid var(--yellow);vertical-align:middle;margin-right:6px}
 @media (min-width:600px){.hero h1{font-size:36px}}
@@ -130,6 +162,7 @@ footer img{width:28px;height:28px;border-radius:50%;border:2px solid var(--yello
     <div class="brand">Pagepilot Maruf<small>Ai automation (অটো পোস্ট) কোর্স</small></div>
   </header>
 
+  <div id="vCmd" class="view">
   <section class="hero">
     <h1>কোর্সের সব <span class="k">কমান্ড</span><br>এক জায়গায়</h1>
     <p>পাঠ ধরে খুঁজুন, এক চাপে কপি করুন, তারপর Muse বা Claude-এ পেস্ট করুন।</p>
@@ -149,9 +182,53 @@ footer img{width:28px;height:28px;border-radius:50%;border:2px solid var(--yello
   </div>
 
   <main id="list"></main>
+  </div>
+
+  <div id="vFix" class="view" hidden>
+    <section class="hero">
+      <h1>সমস্যা আর <span class="k">সমাধান</span></h1>
+      <p>পাঠ করতে গিয়ে আটকে গেলে এখানে খুঁজুন। সব সমাধান কোর্সের পাঠ থেকেই নেওয়া।</p>
+    </section>
+    <div class="quick" id="quick"></div>
+    <div class="sticky">
+      <div class="search">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#ffd21f" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="M16 16l5 5"/></svg>
+        <input id="fq" type="search" inputmode="search" autocomplete="off" placeholder="খুঁজুন: লগইন, ইংরেজি, ভয়েস, ক্রেডিট…" aria-label="সমস্যা খুঁজুন">
+        <button class="clr" id="fclr" aria-label="মুছুন">×</button>
+      </div>
+      <div class="chips" id="fchips"></div>
+      <div class="result" id="fresult"></div>
+    </div>
+    <main id="flist"></main>
+  </div>
+
+  <div id="vPlan" class="view" hidden>
+    <section class="hero">
+      <h1>৩০ দিনের <span class="k">পোস্ট প্ল্যান</span></h1>
+      <p>পেজের বিষয় লিখুন, মাসের পোস্টের খসড়া তালিকা সাথে সাথে পাবেন।</p>
+    </section>
+    <form class="panel" id="pform" autocomplete="off">
+      <label>পেজের বিষয়<input id="pTopic" type="text" placeholder="যেমন: মোবাইল টিপস" required></label>
+      <label>দর্শক কারা<input id="pAud" type="text" placeholder="যেমন: বাংলাদেশের নতুন পেজ মালিক"></label>
+      <div class="two">
+        <label>সপ্তাহে কয়টা পোস্ট<select id="pPer"><option value="3">৩টা</option><option value="4">৪টা</option><option value="5" selected>৫টা</option><option value="6">৬টা</option><option value="7">৭টা (রোজ)</option></select></label>
+        <label>শুরুর তারিখ<input id="pStart" type="date" required></label>
+      </div>
+      <label>পোস্টের সময়<input id="pTime" type="text" value="রাত ৮টা"></label>
+      <button class="copy wide" type="submit">📅 প্ল্যান বানান</button>
+      <p class="note">এটা তৈরি টেমপ্লেট দিয়ে বানানো খসড়া, ইন্টারনেট বা এআই লাগে না। আসল টপিক পেতে নিচের বাটনে কপি করে Muse বা Claude-এ দিন। বিস্তারিত পাঠ ১৪-এ।</p>
+    </form>
+    <div id="pout"></div>
+  </div>
+
 
   <footer><img src="img/maruf.jpg" alt="">Pagepilot Maruf · শুধু কোর্সের ছাত্রদের জন্য</footer>
 </div>
+<nav class="tabs" id="tabs" hidden>
+  <a href="#" data-v="vCmd" class="on"><span>📋</span>কমান্ড</a>
+  <a href="#fix" data-v="vFix"><span>🛠️</span>সমস্যা</a>
+  <a href="#plan" data-v="vPlan"><span>📅</span>প্ল্যানার</a>
+</nav>
 <button class="totop" id="totop" aria-label="উপরে যান">↑</button>
 <div class="toast" id="toast">কপি হয়েছে ✓</div>
 
@@ -190,7 +267,8 @@ gform.addEventListener('submit',function(e){e.preventDefault();tryCode(gcode.val
 var saved=null; try{saved=localStorage.getItem(CODE_KEY)}catch(e){}
 if(saved) tryCode(saved,true);
 
-function start(DATA){
+function start(OBJ){
+  var DATA=OBJ.modules||OBJ, FIX=OBJ.fixes||null;
   var BN = '০১২৩৪৫৬৭৮৯';
   function bn(n){return String(n).replace(/[0-9]/g,function(d){return BN[d]})}
   function norm(s){ // lower-case, Bangla digits -> ASCII, collapse spaces
@@ -307,6 +385,100 @@ function start(DATA){
 
 
   renderChips(); render();
+  // ---------- views / tabs ----------
+  var tabs=document.getElementById('tabs'); tabs.hidden=false;
+  var VIEWS={'':'vCmd','#fix':'vFix','#plan':'vPlan'};
+  function route(){
+    var v=VIEWS[location.hash]||'vCmd';
+    ['vCmd','vFix','vPlan'].forEach(function(id){document.getElementById(id).hidden=(id!==v)});
+    Array.prototype.forEach.call(tabs.querySelectorAll('a'),function(a){a.classList.toggle('on',a.getAttribute('data-v')===v)});
+    window.scrollTo(0,0);
+  }
+  window.addEventListener('hashchange',route); route();
+
+  // ---------- problems & fixes ----------
+  var QUICK=[
+    ['কপি বাটন কাজ করছে না?','লেখার ঘরের ওপর আঙুল চেপে ধরুন, Select all তারপর Copy চাপুন। Chrome দিয়ে খুললে কপি বাটন সবচেয়ে ভালো চলে।'],
+    ['কেউ পাসওয়ার্ড বা কোড চাইছে?','কাউকে দেবেন না, এজেন্টকেও না। লগইন নিজে করুন, তারপর এজেন্টকে "চালিয়ে যাও" লিখুন। (পাঠ ৪০)'],
+    ['লিখছে আপনার দেশে চালু নেই?','টাকা দিয়ে অ্যাক্সেস কিনবেন না, VPN দিয়েও ঢুকবেন না। লেখার কাজ Claude-এ করুন, বাকিটা নিজে হাতে। (পাঠ ৪৩)'],
+    ['ফ্রি সীমা শেষ?','রিসেট পর্যন্ত অপেক্ষা করুন, বা কাজগুলো ছোট ভাগে ভাগ করুন। কোন টুলে কত ফ্রি, পাঠ ৪২-এ আছে।'],
+    ['নতুন কমান্ড দেখাচ্ছে না?','ইন্টারনেট চালু রেখে এই পাতাটা একবার রিফ্রেশ করুন।']
+  ];
+  document.getElementById('quick').innerHTML=QUICK.map(function(q){return '<div class="qcard"><b>'+esc(q[0])+'</b>'+esc(q[1])+'</div>'}).join('');
+  var fstate={c:'all',q:''}, FI=(FIX&&FIX.items)||[], FC=(FIX&&FIX.cats)||[];
+  FI.forEach(function(it){it.hay=norm(it.p+' '+it.fx.map(function(x){return x.f+' '+x.from.join(' ')}).join(' '))});
+  var fchips=document.getElementById('fchips'), flist=document.getElementById('flist'), fres=document.getElementById('fresult');
+  function renderFChips(){
+    var h='<button class="chip'+(fstate.c==='all'?' on':'')+'" data-c="all">সব<span class="n">'+bn(FI.length)+'</span></button>';
+    FC.forEach(function(c){var n=FI.filter(function(i){return i.c===c.id}).length; if(!n)return;
+      h+='<button class="chip'+(fstate.c===c.id?' on':'')+'" data-c="'+c.id+'">'+esc(c.name)+'<span class="n">'+bn(n)+'</span></button>'});
+    fchips.innerHTML=h;
+  }
+  function quoted(f){var m=f.match(/"([^"]{6,})"/)||f.match(/“([^”]{6,})”/); if(m) return m[1];
+    var k=f.indexOf('লিখুন:'); if(k<0) k=f.indexOf('লিখুন :'); return k>=0? f.slice(k+6).trim(): null}
+  function renderFix(){
+    var terms=norm(fstate.q).trim().split(' ').filter(Boolean), html='', n=0;
+    FI.forEach(function(it,ix){
+      if(fstate.c!=='all'&&it.c!==fstate.c) return;
+      for(var i=0;i<terms.length;i++){ if(it.hay.indexOf(terms[i])<0) return; }
+      n++;
+      html+='<article class="fix"><div class="q">❓ '+hl(it.p,terms)+'</div>'+it.fx.map(function(x,j){
+        var qt=quoted(x.f);
+        return '<div class="a"><span class="ar">→</span>'+hl(x.f,terms)+'<span class="from">'+esc(x.from.join(', '))+'</span>'+
+          (qt?'<button class="mini" data-fx="'+ix+'_'+j+'">📋 লেখাটা কপি</button>':'')+'</div>'}).join('')+'</article>';
+    });
+    flist.innerHTML=n?html:'<div class="empty">কিছু পাওয়া যায়নি।<br>অন্য শব্দে খুঁজুন।</div>';
+    fres.textContent=(terms.length||fstate.c!=='all')? bn(n)+'টা সমস্যা পাওয়া গেছে':'';
+  }
+  fchips.addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;fstate.c=b.getAttribute('data-c');renderFChips();renderFix()});
+  flist.addEventListener('click',function(e){var b=e.target.closest('[data-fx]');if(!b)return;var k=b.getAttribute('data-fx').split('_');
+    var t=quoted(FI[+k[0]].fx[+k[1]].f); copyText(t).then(function(){showToast('কপি হয়েছে ✓ এবার পেস্ট করুন')},function(){showToast('কপি হয়নি, লেখাটা চেপে ধরে কপি করুন')})});
+  var fq=document.getElementById('fq'), fclr=document.getElementById('fclr'), fdeb;
+  fq.addEventListener('input',function(){fclr.style.display=fq.value?'block':'none';clearTimeout(fdeb);fdeb=setTimeout(function(){fstate.q=fq.value;renderFix()},120)});
+  fclr.addEventListener('click',function(){fq.value='';fclr.style.display='none';fstate.q='';renderFix();fq.focus()});
+  renderFChips(); renderFix();
+
+  // ---------- 30-day planner ----------
+  var DAYS=['রবিবার','সোমবার','মঙ্গলবার','বুধবার','বৃহস্পতিবার','শুক্রবার','শনিবার'];
+  var MONTHS=['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
+  var FORMATS=['রিল','ছবির পোস্ট','রিল','প্রশ্ন পোস্ট','রিল','ক্যারোসেল','রিল'];
+  var TPL=['{t}: নতুনরা যে ৩টা ভুল করে','{t} শুরুর আগে যা জানা দরকার','১ মিনিটে {t}, ধাপে ধাপে','{t} নিয়ে ৫টা সহজ টিপস','{t}: আগে আর পরে',
+    '{t} নিয়ে সবচেয়ে বড় ভুল ধারণা','ফ্রি টুল দিয়ে {t}','{t}: আমার নিজের অভিজ্ঞতা','দর্শকের প্রশ্নের উত্তর: {t}','{t} নিয়ে ছোট একটা চ্যালেঞ্জ',
+    '{t}: এই সপ্তাহের সেরা টিপ','৩০ সেকেন্ডে {t}-এর একটা ট্রিক','{t}-এর জন্য দরকারি ৩টা অ্যাপ','{t}: ভুল বনাম ঠিক','যে কারণে {t} কাজ করে না',
+    '{t} নিয়ে প্রচলিত কথা বনাম সত্যি','নতুনদের জন্য {t}-এর চেকলিস্ট','{t}: কম খরচে সেরা উপায়','{t}-এর একটা বাস্তব উদাহরণ','{t} নিয়ে আপনার মত কী? (প্রশ্ন)',
+    '{t}: শুরু থেকে শেষ, ছোট গাইড','{t}-এ সময় বাঁচানোর ২টা উপায়','{t} নিয়ে এই সপ্তাহের ট্রেন্ড','{t}: আমি হলে কী করতাম','{t} নিয়ে ৩টা সাধারণ প্রশ্নের উত্তর',
+    '{t}: পর্দার পেছনে কীভাবে বানাই','মাসের রিক্যাপ: {t} নিয়ে যা শিখলাম','{t}: ৭ দিনের চ্যালেঞ্জ শুরু','{t}: সেরা পোস্টের নতুন ভার্সন','{t}: সামনের মাসে কী আসছে'];
+  var PICK={3:[0,2,4],4:[0,1,3,5],5:[0,1,2,4,5],6:[0,1,2,3,4,5],7:[0,1,2,3,4,5,6]};
+  var PK='pm_planner';
+  function iso(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+  function parseIso(v){var p=(v||'').split('-');return p.length===3?new Date(+p[0],+p[1]-1,+p[2]):null}
+  function bdate(d){return bn(d.getDate())+' '+MONTHS[d.getMonth()]}
+  var pform=document.getElementById('pform'), pout=document.getElementById('pout');
+  var tomorrow=new Date(); tomorrow.setDate(tomorrow.getDate()+1);
+  var ps={}; try{ps=JSON.parse(localStorage.getItem(PK)||'{}')}catch(e){}
+  document.getElementById('pTopic').value=ps.t||''; document.getElementById('pAud').value=ps.a||'';
+  if(ps.n) document.getElementById('pPer').value=ps.n; if(ps.tm) document.getElementById('pTime').value=ps.tm;
+  document.getElementById('pStart').value=iso(tomorrow);
+  var lastPlan='';
+  pform.addEventListener('submit',function(e){e.preventDefault();
+    var t=document.getElementById('pTopic').value.trim(), a=document.getElementById('pAud').value.trim(), n=+document.getElementById('pPer').value,
+        st=parseIso(document.getElementById('pStart').value)||tomorrow, tm=document.getElementById('pTime').value.trim();
+    if(!t) return;
+    try{localStorage.setItem(PK,JSON.stringify({t:t,a:a,n:n,tm:tm}))}catch(e){}
+    var rows=[], k=0;
+    for(var i=0;i<30;i++){ if(PICK[n].indexOf(i%7)<0) continue;
+      var d=new Date(st.getFullYear(),st.getMonth(),st.getDate()+i);
+      rows.push({d:d,f:FORMATS[k%FORMATS.length],tp:TPL[k%TPL.length].replace(/\{t\}/g,t)}); k++; }
+    var lines=rows.map(function(r,ix){return bn(ix+1)+'. '+bdate(r.d)+' ('+DAYS[r.d.getDay()]+')'+(tm?', '+tm:'')+' | '+r.f+' | '+r.tp});
+    lastPlan='নিচে আমার পেজের ৩০ দিনের পোস্ট প্ল্যানের খসড়া।\nপেজের বিষয়: '+t+(a?'\nদর্শক: '+a:'')+
+      '\nপ্রতিটা দিনের টপিক আমার পেজের জন্য নির্দিষ্ট আর নতুন করে লেখো। তারিখ আর ফরম্যাট একই রাখো। প্রতিটার পাশে প্রথম ২ সেকেন্ডের একটা হুক দাও। সব বাংলায়, টেবিল আকারে দাও। কোথাও পোস্ট বা শিডিউল করবে না।\n\n'+lines.join('\n');
+    pout.innerHTML='<div class="plan"><div class="row"><button class="copy" id="pcopy">📋 এজেন্টের জন্য কমান্ডসহ কপি</button></div>'+
+      '<p class="note">'+bn(rows.length)+'টা পোস্ট, '+bdate(rows[0].d)+' থেকে '+bdate(rows[rows.length-1].d)+'। পোস্টের সময় নিজের পেজের ডেটা দেখে ঠিক করুন (পাঠ ৩৫)।</p>'+
+      rows.map(function(r){return '<div class="prow"><div class="d"><b>'+bn(r.d.getDate())+'</b>'+MONTHS[r.d.getMonth()]+'<br>'+DAYS[r.d.getDay()]+'</div><div><span class="f">'+esc(r.f)+'</span><div class="tp">'+esc(r.tp)+'</div></div></div>'}).join('')+'</div>';
+    pout.scrollIntoView&&pout.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+  pout.addEventListener('click',function(e){if(!e.target.closest('#pcopy'))return;
+    copyText(lastPlan).then(function(){showToast('কপি হয়েছে ✓ এবার Muse বা Claude-এ পেস্ট করুন')},function(){showToast('কপি হয়নি, আবার চেষ্টা করুন')})});
 }
   if('serviceWorker' in navigator && location.protocol==='https:'){
     window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});
