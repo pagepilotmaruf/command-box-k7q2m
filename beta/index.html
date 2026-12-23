@@ -154,7 +154,7 @@ footer img{width:28px;height:28px;border-radius:50%;border:2px solid var(--yello
     <h2>কমান্ড <span class="k">বক্স</span></h2>
     <p>Ai automation কোর্সের ছাত্রদের জন্য। আপনার ফোন নম্বর আর আপনাকে দেওয়া নিজের কোডটা লিখুন। একবার লিখলেই এই ফোনে মনে থাকবে।</p>
     <input id="gphone" type="tel" inputmode="tel" autocomplete="tel" placeholder="ফোন নম্বর (০১৭…)" aria-label="ফোন নম্বর">
-    <input id="gcode" type="text" inputmode="numeric" autocomplete="one-time-code" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="আপনার কোড" aria-label="আপনার কোড" style="margin-top:10px">
+    <input id="gcode" type="text" inputmode="numeric" autocomplete="one-time-code" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="৬ অঙ্কের কোড" aria-label="আপনার কোড" style="margin-top:10px">
     <button class="copy" type="submit" id="gbtn">খুলুন</button>
     <div class="gerr" id="gerr"></div>
     <p class="gnote">এক লগইন সর্বোচ্চ ২টা ফোনে চলে। কোড কাউকে দেবেন না।</p>
@@ -255,6 +255,7 @@ function devId(){var d=ls(DEV);if(!d){var a=new Uint8Array(16);crypto.getRandomV
 var gate=document.getElementById('gate'),gform=document.getElementById('gform'),gphone=document.getElementById('gphone'),gcode=document.getElementById('gcode'),gerr=document.getElementById('gerr'),gbtn=document.getElementById('gbtn');
 var ERR={bad:'কোডটা মিলছে না। আপনাকে দেওয়া মেসেজের ৬ অঙ্কের কোডটা লিখুন। গ্রুপের পুরনো কোড এখানে চলবে না।',
   nophone:'এই নম্বরটা ছাত্র তালিকায় নেই। যে নম্বর দিয়ে ভর্তি হয়েছেন সেটা লিখুন।',
+  format:'আপনার কোড ৬ অঙ্কের সংখ্যা। অ্যাডমিন পাসওয়ার্ড বা গ্রুপের পুরনো কোড এখানে চলবে না।',
   off:'আপনার অ্যাক্সেস এখন বন্ধ আছে। Pagepilot Maruf-এর সাথে যোগাযোগ করুন।',
   devices:'এই লগইন আগেই ২টা ফোনে চালু আছে। নতুন ফোনে খুলতে Pagepilot Maruf-কে জানান।',
   wait:'অনেকবার ভুল হয়েছে। ১৫ মিনিট পরে আবার চেষ্টা করুন।',
