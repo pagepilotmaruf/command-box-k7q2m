@@ -54,6 +54,8 @@ textarea{min-height:120px;font-size:15px}
 .badge.offb{background:rgba(255,77,94,.18);color:#ff9aa4}
 .st .meta{color:var(--muted);font-size:13.5px;margin:4px 0 8px}
 .st .acts{display:flex;gap:6px;flex-wrap:wrap}
+.st .code{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:rgba(255,210,31,.08);border:1px dashed rgba(255,210,31,.5);border-radius:12px;padding:8px 10px;margin:0 0 10px;font-size:15px}
+.st .code b{color:var(--yellow);font-size:22px;letter-spacing:3px}
 .sw{position:relative;width:54px;height:30px;border-radius:999px;border:0;cursor:pointer;background:#555b8a;flex:none;transition:background .2s}
 .sw:after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .2s}
 .sw.on{background:var(--green)} .sw.on:after{left:27px}
@@ -165,7 +167,7 @@ function resultCard(s,title){
   return '<div class="result"><b class="ok">'+esc(title)+'</b><pre>'+esc(msgFor(s))+'</pre><div class="row2">'+
     '<button class="btn grn s" type="button" data-copy="'+esc(msgFor(s))+'">মেসেজ কপি</button>'+
     '<a class="btn g s" style="text-decoration:none" target="_blank" rel="noopener" href="'+esc(waLink(s))+'">WhatsApp-এ পাঠান</a></div>'+
-    '<p class="muted" style="margin:8px 0 0">কোডটা এখনই পাঠিয়ে দিন। পরে আর দেখা যাবে না, হারালে "নতুন কোড" চাপবেন।</p></div>';
+    '<p class="muted" style="margin:8px 0 0">এই ৬ অঙ্কের কোড আর ফোন নম্বর দিয়েই ছাত্র কমান্ড বক্সে ঢুকবে। কোডটা নিচের তালিকাতেও সবসময় দেখা যাবে।</p></div>';
 }
 document.addEventListener('click',function(e){var b=e.target.closest('[data-copy]');if(b)copy(b.getAttribute('data-copy'))});
 
@@ -256,6 +258,9 @@ function render(){
       '<span class="badge '+(s.active?'on">চালু':'offb">বন্ধ')+'</span>'+
       '<button class="sw'+(s.active?' on':'')+'" data-act="toggle" aria-label="চালু বা বন্ধ"></button></div>'+
       '<div class="meta">'+esc(bn(s.phone))+' · ফোন '+bn(s.devices)+'/'+bn(s.max_devices)+' · '+ago(s.last_seen)+'</div>'+
+      (s.code ? '<div class="code">লগইন কোড: <b>'+esc(s.code)+'</b><span class="row2"><button class="btn grn s" type="button" data-copy="'+esc(msgFor(s))+'">মেসেজ কপি</button>'+
+        '<a class="btn g s" style="text-decoration:none" target="_blank" rel="noopener" href="'+esc(waLink(s))+'">WhatsApp</a></span></div>'
+       : '<div class="code muted">কোডটা দেখা যাচ্ছে না। "নতুন কোড" চাপলে নতুন কোড এখানে দেখাবে।</div>')+
       '<div class="acts"><button class="btn g s" data-act="code">নতুন কোড</button><button class="btn g s" data-act="reset">ফোন রিসেট</button>'+
       '<button class="btn red s" data-act="del">মুছুন</button></div><div class="out"></div></div>';
   }).join('');
@@ -269,7 +274,7 @@ $('list').addEventListener('click',function(e){
     rpc('cb_admin_set_active',{p_token:tok(),p_id:id,p_active:!s.active}).then(function(){s.active=!s.active;render();toast(s.active?s.name+' চালু হলো':s.name+' বন্ধ হলো')},function(){b.disabled=false;toast('হয়নি, আবার চাপুন')});
   } else if(act==='code'){
     if(!confirm(s.name+'-এর নতুন কোড বানাবেন? পুরনো কোড আর চলবে না, তার ফোনগুলো থেকেও লগআউট হবে।'))return;
-    rpc('cb_admin_new_code',{p_token:tok(),p_id:id}).then(function(j){if(j.ok){out.innerHTML=resultCard(j,'নতুন কোড তৈরি');s.devices=0;card.querySelector('.meta').textContent=bn(s.phone)+' · ফোন '+bn(0)+'/'+bn(s.max_devices)+' · '+ago(s.last_seen)}},function(){toast('হয়নি, আবার চাপুন')});
+    rpc('cb_admin_new_code',{p_token:tok(),p_id:id}).then(function(j){if(j.ok){s.code=j.code;s.devices=0;render();toast('নতুন কোড: '+j.code)}},function(){toast('হয়নি, আবার চাপুন')});
   } else if(act==='reset'){
     if(!confirm(s.name+'-এর সব ফোন থেকে লগআউট করাবেন? একই কোড দিয়ে নতুন ফোনে আবার ঢুকতে পারবে।'))return;
     rpc('cb_admin_reset_devices',{p_token:tok(),p_id:id}).then(function(){toast('ফোন রিসেট হলো');load()},function(){toast('হয়নি, আবার চাপুন')});
