@@ -253,7 +253,8 @@ function devId(){var d=ls(DEV);if(!d){var a=new Uint8Array(16);crypto.getRandomV
   window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;ib.style.display='inline-block'});
   ib.addEventListener('click',function(){if(!deferred)return;deferred.prompt();deferred.userChoice.then(function(){deferred=null;ib.style.display='none'})});
 var gate=document.getElementById('gate'),gform=document.getElementById('gform'),gphone=document.getElementById('gphone'),gcode=document.getElementById('gcode'),gerr=document.getElementById('gerr'),gbtn=document.getElementById('gbtn');
-var ERR={bad:'নম্বর বা কোড মিলছে না। আপনাকে দেওয়া মেসেজটা আবার দেখে লিখুন।',
+var ERR={bad:'কোডটা মিলছে না। আপনাকে দেওয়া মেসেজের ৬ অঙ্কের কোডটা লিখুন। গ্রুপের পুরনো কোড এখানে চলবে না।',
+  nophone:'এই নম্বরটা ছাত্র তালিকায় নেই। যে নম্বর দিয়ে ভর্তি হয়েছেন সেটা লিখুন।',
   off:'আপনার অ্যাক্সেস এখন বন্ধ আছে। Pagepilot Maruf-এর সাথে যোগাযোগ করুন।',
   devices:'এই লগইন আগেই ২টা ফোনে চালু আছে। নতুন ফোনে খুলতে Pagepilot Maruf-কে জানান।',
   wait:'অনেকবার ভুল হয়েছে। ১৫ মিনিট পরে আবার চেষ্টা করুন।',
