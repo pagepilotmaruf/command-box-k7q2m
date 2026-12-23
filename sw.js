@@ -1,6 +1,6 @@
 // Pagepilot Maruf prompt app: offline cache
-const CACHE = 'pm-prompts-8d33f372d5';
-const FILES = ['./','index.html','prompts.js','manifest.webmanifest','fonts/hind-siliguri-bold.woff2','img/maruf.jpg','icons/icon-192.png','icons/icon-512.png','icons/apple-touch-icon.png'];
+const CACHE = 'pm-prompts-f11f7467cc';
+const FILES = ['./','index.html','manifest.webmanifest','fonts/hind-siliguri-bold.woff2','img/maruf.jpg','icons/icon-192.png','icons/icon-512.png','icons/apple-touch-icon.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
