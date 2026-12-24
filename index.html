@@ -743,7 +743,8 @@ function start(OBJ){
         '<div class="gerr" id="rerr"></div>'+
         '<button class="copy wide" type="submit" id="rbtn">🗺️ আমার রোডম্যাপ বানান</button>'+
         (prev&&road&&road.a&&road.a.g?'<button class="ghost wide" type="button" id="rcancel" style="margin-top:8px">বাতিল, আগেরটাই থাক</button>':'')+
-        '<p class="note">এআই লাগে না, সাথে সাথে তৈরি হয়। অগ্রগতি আপনার লগইনে সেভ থাকে, অন্য ফোনেও দেখবেন।</p></form>';
+        '<p class="note">এআই লাগে না, সাথে সাথে তৈরি হয়। অগ্রগতি আপনার লগইনে সেভ থাকে, অন্য ফোনেও দেখবেন।</p></form>'+
+        (prev?'':'<section class="rboard" id="rboard">'+boardHTML()+'</section>');
       var f=document.getElementById('rform');
       f.addEventListener('submit',function(e){e.preventDefault();
         function r(n){var x=f.querySelector('input[name="'+n+'"]:checked');return x?x.value:''}
@@ -830,19 +831,20 @@ function start(OBJ){
       location.hash=''; setTimeout(function(){var el=document.querySelector('#list [data-lk="'+k+'"]'); if(el&&el.scrollIntoView)el.scrollIntoView({block:'start'})},80);
     }
 
-    // ---- leaderboard (first name or nickname only, students can hide) ----
+    // ---- leaderboard (first name or nickname only, everyone shows) ----
     var BOARD=null, bOpen=false, bEdit=false, MEDAL=['','🥇','🥈','🥉'];
     function boardHTML(){
       var h='<div class="rbh">🏆 <b>লিডারবোর্ড</b><small>কে কতগুলো দিন শেষ করেছে, সবাই দেখে</small></div>';
       if(!BOARD) return h+'<p class="bnote">লোড হচ্ছে…</p>';
       var me=BOARD.me||{}, top=BOARD.top||[], show=bOpen?top:top.slice(0,5), mine=false;
-      if(!top.length) h+='<p class="bnote">এখনো কেউ রোডম্যাপ বানায়নি।</p>';
+      if(!top.length) h+='<p class="bnote">এখনো তালিকায় কারো নাম নেই। ছাত্ররা রোডম্যাপ বানালে নাম এখানে আসবে, আর প্রতিটা দিন শেষে টিক দিলে উপরে উঠবে।</p>';
+      else if(!me.has) h+='<p class="bnote">উপরের ৫টা প্রশ্নের উত্তর দিয়ে রোডম্যাপ বানালে আপনার নামও এখানে আসবে।</p>';
       show.forEach(function(r){ if(r.me) mine=true;
         h+='<div class="brow'+(r.me?' me':'')+'"><span class="bk">'+(MEDAL[r.r]||bn(r.r))+'</span><span>'+esc(r.n)+(r.me?' (আপনি)':'')+'</span><span class="bd">'+bn(r.d)+' দিন</span></div>'});
       if(!mine&&me.rank){ var mr=top.filter(function(r){return r.me})[0];
         h+='<div class="brow me"><span class="bk">'+bn(me.rank)+'</span><span>'+esc(mr?mr.n:(me.name||me['default']||''))+' (আপনি)</span><span class="bd">'+bn(me.done)+' দিন</span></div>'; }
       h+='<div class="bacts">'+(top.length>5?'<button type="button" data-bmore>'+(bOpen?'ছোট করুন':'সবাইকে দেখুন ('+bn(BOARD.total)+')')+'</button>':'')+
-        '<button type="button" data-bedit>'+(bEdit?'বন্ধ করুন':'ডাকনাম দিন')+'</button></div>';
+        (me.has?'<button type="button" data-bedit>'+(bEdit?'বন্ধ করুন':'ডাকনাম দিন')+'</button>':'')+'</div>';
       if(bEdit) h+='<div class="bform"><input type="text" id="bName" maxlength="20" placeholder="এখন দেখাচ্ছে: '+esc(me['default']||'')+'" value="'+esc(me.name||'')+'">'+
         '<p class="bnote" style="margin:6px 0 8px">খালি রাখলে নামের প্রথম অংশ দেখাবে।</p>'+
         '<button class="copy" type="button" data-bsave>সেভ করুন</button></div>';
