@@ -61,6 +61,19 @@ textarea{min-height:120px;font-size:15px}
 .sw.on{background:var(--green)} .sw.on:after{left:27px}
 .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,40px);opacity:0;background:var(--green);color:#03240f;font-weight:700;border-radius:999px;padding:10px 20px;z-index:20;transition:all .25s;pointer-events:none}
 .toast.show{transform:translate(-50%,0);opacity:1}
+
+.rfil{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 6px}
+.rfil button.on{background:var(--yellow);color:#1a1440}
+.pr{border:1px solid var(--line);border-left:4px solid var(--green);border-radius:14px;padding:10px 12px;margin-top:10px;background:rgba(255,255,255,.02)}
+.pr.behind{border-left-color:var(--red)} .pr.none{border-left-color:#7d84b8} .pr.fin{border-left-color:var(--yellow)} .pr.wait{border-left-color:var(--cyan)}
+.pr .top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pr .nm{font-size:16.5px;flex:1}
+.pr .tp{color:var(--muted);font-size:13.5px}
+.bar{height:9px;background:rgba(255,255,255,.1);border-radius:99px;overflow:hidden;margin:8px 0 4px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--yellow),var(--green));border-radius:99px}
+.pr .meta{color:var(--muted);font-size:13.5px;margin:2px 0 6px}
+.badge.bh{background:rgba(255,77,94,.18);color:#ff9aa4} .badge.nn{background:rgba(125,132,184,.25);color:#d5d8f5}
+.badge.fn{background:rgba(255,210,31,.18);color:var(--yellow)} .badge.wt{background:rgba(56,225,255,.15);color:var(--cyan)}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -111,6 +124,14 @@ textarea{min-height:120px;font-size:15px}
       </form>
       <div class="err" id="aerr"></div>
       <div id="aout"></div>
+    </div>
+
+    <div class="panel" id="rpanel">
+      <h2>রোডম্যাপ <span class="k">অগ্রগতি</span></h2>
+      <p class="muted" style="margin:0 0 8px">কে ৩০ দিনের রোডম্যাপের কোথায় আছে। শুধু আপনি দেখেন, ছাত্ররা একে অপরেরটা দেখে না।</p>
+      <div class="stats" id="rstats"></div>
+      <div class="rfil" id="rfil"></div>
+      <div id="rlist"><p class="muted">লোড হচ্ছে…</p></div>
     </div>
 
     <div class="panel">
@@ -244,8 +265,64 @@ $('addMany').addEventListener('submit',function(e){
 var ALL=[];
 function ago(t){if(!t)return 'এখনো খোলেনি';var d=(Date.now()-new Date(t).getTime())/60000;
   if(d<60)return bn(Math.max(1,Math.round(d)))+' মিনিট আগে খুলেছে'; d/=60; if(d<24)return bn(Math.round(d))+' ঘণ্টা আগে খুলেছে'; return bn(Math.round(d/24))+' দিন আগে খুলেছে'}
+
+// ---- roadmap progress (admin only)
+var ROADS=[], RTODAY=null, rf='all';
+var GOAL={reel:'রিল',post:'ছবির পোস্ট',both:'রিল + ছবি',yt:'ইউটিউব'}, TIME={'30':'৩০ মিনিট','60':'১ ঘণ্টা','120':'২ ঘণ্টা+'};
+function pd(v){var p=String(v||'').slice(0,10).split('-');return p.length===3?new Date(+p[0],+p[1]-1,+p[2]):null}
+function dayDiff(a,b){return Math.round((b-a)/864e5)}
+function rstate(s){
+  var r={k:'none'}; if(!s.start) return r;
+  var st=pd(s.start), td=RTODAY||new Date(), done=(s.done||[]).length, cur=dayDiff(st,td)+1;
+  var idle=s.at?Math.floor((Date.now()-new Date(s.at).getTime())/864e5):99;
+  r={k:'ok',cur:cur,done:done,idle:idle,lag:Math.min(cur-1,30)-done};
+  if(done>=30) r.k='fin'; else if(cur<1) r.k='wait';
+  else if(r.lag>=3||(idle>=3&&cur>3)) r.k='behind';
+  return r;
+}
+function idleTxt(s,r){if(!s.at)return '';if(r.idle<1)return 'আজ টিক দিয়েছে';if(r.idle===1)return 'গতকাল শেষ টিক';return 'শেষ টিক '+bn(r.idle)+' দিন আগে'}
+function nudgeMsg(s,r){
+  return r.k==='none'
+    ? 'আসসালামু আলাইকুম '+s.name+',\nকমান্ড বক্সে নতুন "রোডম্যাপ" ট্যাব এসেছে। ৫টা ছোট প্রশ্নের উত্তর দিলেই আপনার পেজের জন্য ৩০ দিনের প্ল্যান তৈরি হবে। আজই একবার খুলে দেখুন:\n'+APP
+    : 'আসসালামু আলাইকুম '+s.name+',\nআপনার রোডম্যাপের দিন '+bn(Math.min(r.cur,30))+' চলছে, শেষ হয়েছে '+bn(r.done)+'টা দিন। কোথাও আটকে থাকলে কমান্ড বক্সের "সাপোর্ট" ট্যাবে লিখুন, বা আমাকে জানান। আজ একটা দিন শেষ করে ফেলুন:\n'+APP;
+}
+function loadRoads(){
+  rpc('cb_admin_roads',{p_token:tok()}).then(function(j){ROADS=j.students||[];RTODAY=pd(j.today);renderRoads()},
+    function(){$('rlist').innerHTML='<p class="muted">অগ্রগতি আনা গেল না। পাতাটা রিফ্রেশ করুন।</p>'});
+}
+function renderRoads(){
+  var act=ROADS.filter(function(s){return s.active}), c={none:0,behind:0,fin:0,ok:0,wait:0};
+  act.forEach(function(s){s._r=rstate(s);c[s._r.k]++});
+  var made=act.length-c.none;
+  $('rstats').innerHTML='<span class="stat">বানিয়েছে <b>'+bn(made)+'/'+bn(act.length)+'</b></span><span class="stat">পিছিয়ে <b>'+bn(c.behind)+'</b></span>'+
+    '<span class="stat">ঠিক পথে <b>'+bn(c.ok+c.wait)+'</b></span><span class="stat">৩০ দিন শেষ <b>'+bn(c.fin)+'</b></span>';
+  var F=[['all','সব'],['behind','পিছিয়ে'],['none','বানায়নি'],['ok','ঠিক পথে'],['fin','শেষ']];
+  $('rfil').innerHTML=F.map(function(f){return '<button class="btn g s'+(rf===f[0]?' on':'')+'" type="button" data-rf="'+f[0]+'">'+f[1]+'</button>'}).join('');
+  var order={behind:0,none:1,ok:2,wait:3,fin:4};
+  var rows=act.filter(function(s){return rf==='all'||s._r.k===rf||(rf==='ok'&&s._r.k==='wait')})
+    .sort(function(a,b){return (order[a._r.k]-order[b._r.k])||((b._r.lag||0)-(a._r.lag||0))});
+  if(!act.length){$('rlist').innerHTML='<p class="muted">চালু কোনো ছাত্র নেই।</p>';return}
+  if(!rows.length){$('rlist').innerHTML='<p class="muted">এই ঘরে কেউ নেই।</p>';return}
+  var B={behind:['bh','পিছিয়ে'],none:['nn','রোডম্যাপ বানায়নি'],ok:['on','ঠিক পথে'],wait:['wt','শুরু হয়নি'],fin:['fn','৩০ দিন শেষ 🎉']};
+  $('rlist').innerHTML=rows.map(function(s){var r=s._r, b=B[r.k], m='';
+    if(r.k==='none') m=ago(s.last_seen);
+    else if(r.k==='wait') m='শুরু হবে '+bn(pd(s.start).getDate())+' '+['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'][pd(s.start).getMonth()];
+    else if(r.k==='fin') m='৩০/৩০ দিন শেষ'+(idleTxt(s,r)?' · '+idleTxt(s,r):'');
+    else m='দিন '+bn(Math.min(r.cur,30))+' চলছে · '+bn(r.done)+'/৩০ শেষ'+(r.lag>0&&r.k!=='fin'?' · '+bn(r.lag)+' দিন পিছিয়ে':'')+(idleTxt(s,r)?' · '+idleTxt(s,r):'');
+    var tp=s.topic?esc(s.topic)+(s.goal?' · '+(GOAL[s.goal]||''):'')+(s.time?' · দিনে '+(TIME[s.time]||''):''):'';
+    var wa='https://wa.me/'+s.phone.replace(/^0/,'880')+'?text='+encodeURIComponent(nudgeMsg(s,r));
+    return '<div class="pr '+(r.k==='ok'?'':r.k==='fin'?'fin':r.k==='wait'?'wait':r.k)+'"><div class="top"><span class="nm">'+esc(s.name)+'</span><span class="badge '+b[0]+'">'+b[1]+'</span></div>'+
+      (tp?'<div class="tp">'+tp+'</div>':'')+
+      (r.k!=='none'?'<div class="bar"><i style="width:'+Math.round((r.done||0)*100/30)+'%"></i></div>':'')+
+      '<div class="meta">'+m+'</div>'+
+      ((r.k==='behind'||r.k==='none')?'<div class="row2"><a class="btn g s" style="text-decoration:none" target="_blank" rel="noopener" href="'+esc(wa)+'">WhatsApp-এ মনে করান</a><button class="btn g s" type="button" data-copy="'+esc(nudgeMsg(s,r))+'">মেসেজ কপি</button></div>':'')+
+      '</div>';
+  }).join('');
+}
+$('rfil').addEventListener('click',function(e){var b=e.target.closest('[data-rf]');if(!b)return;rf=b.getAttribute('data-rf');renderRoads()});
 function load(){
   rpc('cb_admin_list',{p_token:tok()}).then(function(j){ALL=j.students||[];render()},function(){});
+  loadRoads();
 }
 function render(){
   var q=($('q').value||'').trim().toLowerCase().replace(/[০-৯]/g,function(d){return String(BN.indexOf(d))});
