@@ -215,6 +215,30 @@ footer img{width:28px;height:28px;border-radius:50%;border:2px solid var(--yello
 .bform input[type=text]{width:100%;font:inherit;font-size:16px;color:#fff;background:var(--panel2);border:2px solid rgba(255,210,31,.4);border-radius:10px;padding:8px 10px;outline:none}
 .bform label{display:flex;gap:8px;align-items:center;font-size:14.5px;margin:10px 0}
 .bform input[type=checkbox]{width:20px;height:20px;accent-color:#ffd21f}
+
+/* ---- video kits ---- */
+.tabs a{font-size:12.5px}
+.kitsteps{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:4px 14px;margin:10px 0}
+.kitsteps summary{cursor:pointer;padding:10px 0;font-size:16px}
+.kitsteps ol{margin:0 0 12px;padding-left:22px;color:var(--muted);font-size:14.5px}
+.kitsteps ol b{color:var(--text)}
+.kit{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--cyan);border-radius:14px;padding:14px;margin:12px 0}
+.kit h3{margin:0 0 4px;font-size:19px}
+.kit h3 small{color:var(--muted);font-size:13px;font-weight:400}
+.kit p{margin:4px 0;color:var(--muted);font-size:14.5px}
+.kit p.need b{color:var(--text)}
+.kbtns{display:flex;flex-direction:column;gap:8px;margin:12px 0 6px}
+.kbtns .copy{width:100%;justify-content:center;text-align:center}
+.copy.alt{background:transparent;color:var(--yellow);border:2px solid var(--yellow)}
+.copy.go{background:var(--cyan);color:#06213a}
+.kmore{margin-top:6px}
+.kmore summary{cursor:pointer;color:var(--yellow);padding:6px 0;font-size:15px}
+.kp{background:rgba(5,8,38,.55);border-radius:10px;padding:10px;margin:8px 0}
+.kp .pt{font-size:14.5px;margin-bottom:4px}
+.kp pre{font:inherit;font-size:14.5px;white-space:pre-wrap;word-break:break-word;margin:0 0 8px;color:#e8eaff}
+.kp .copy{font-size:14px;min-height:38px;padding:6px 14px}
+.ksrc{font-size:12.5px;color:var(--muted);margin-top:8px;word-break:break-word}
+.knote{font-size:13.5px;color:var(--muted);background:rgba(56,225,255,.08);border:1px dashed rgba(56,225,255,.35);border-radius:12px;padding:10px 12px;margin:10px 0}
 </style>
 </head>
 <body>
@@ -316,6 +340,24 @@ footer img{width:28px;height:28px;border-radius:50%;border:2px solid var(--yello
     </form>
     <div class="botmeta"><span id="botleft"></span><button type="button" id="botclear">চ্যাট মুছুন</button></div>
   </div>
+
+  <div id="vKits" class="view" hidden>
+    <section class="hero">
+      <h1>ভিডিও বানানোর <span class="k">তৈরি কিট</span></h1>
+      <p>প্রতিটা ধরনের ভিডিওর জন্য Claude-এর তৈরি সেটআপ: <b>প্রজেক্ট ইনস্ট্রাকশন</b>, <b>স্কিল ফাইল</b> আর <b>কপি করার প্রম্পট</b>। একবার বসালে প্রতিবার শুধু টপিক দিলেই হবে।</p>
+    </section>
+    <details class="kitsteps" open>
+      <summary>📌 কীভাবে বসাবেন (একবারই, ৫ মিনিট)</summary>
+      <ol>
+        <li><b>প্রজেক্ট খুলুন:</b> Claude-এ Projects → New project → নাম দিন (যেমন "টেক্সট রিল")।</li>
+        <li><b>ইনস্ট্রাকশন বসান:</b> নিচের কিট থেকে "ইনস্ট্রাকশন কপি" চাপুন → প্রজেক্টের Instructions-এ পেস্ট করে সেভ।</li>
+        <li><b>স্কিল তুলুন:</b> "স্কিল ZIP" নামান → Claude-এ Settings → Capabilities → "Code execution" চালু → Skills → Upload skill → ZIP টা দিন (ফাইল খুলবেন না)। ফোনের অ্যাপে অপশন না পেলে ফোনের ব্রাউজারে claude.ai খুলে করুন।</li>
+        <li><b>কাজ শুরু:</b> প্রজেক্টের ভেতরে নতুন চ্যাট → কিটের যেকোনো প্রম্পট কপি করে পেস্ট।</li>
+      </ol>
+    </details>
+    <div class="knote">⚡ <b>"এক ক্লিকে শুরু"</b> বোতাম Claude-এ নতুন চ্যাট খুলে কিটের নির্দেশ লিখে দেয়, আপনি শুধু পাঠান চাপবেন। এটা প্রজেক্ট বা স্কিল নিজে বানাতে পারে না (কোনো ওয়েবসাইট আপনার Claude-এ প্রজেক্ট খুলতে পারে না)। তাই নিয়মিত কাজের জন্য উপরের ৪ ধাপে প্রজেক্ট বানিয়ে নিন।<br>MP4 ভিডিও Claude নিজে বানাতে স্কিল আর "Code execution" লাগবে। ভয়েস Claude বানায় না, আপনার নিজের ভয়েস দেবেন।</div>
+    <div id="kitlist"><p style="color:var(--muted)">লোড হচ্ছে…</p></div>
+  </div>
   <footer><img src="img/maruf.jpg" alt="">Pagepilot Maruf · শুধু কোর্সের ছাত্রদের জন্য<br><span id="who"></span> <button class="out" id="logout" type="button">লগআউট</button></footer>
 </div>
 <nav class="tabs" id="tabs" hidden>
@@ -323,6 +365,7 @@ footer img{width:28px;height:28px;border-radius:50%;border:2px solid var(--yello
   <a href="#road" data-v="vRoad"><span>🗺️</span>রোডম্যাপ</a>
   <a href="#fix" data-v="vFix"><span>🛠️</span>সমস্যা</a>
   <a href="#plan" data-v="vPlan"><span>📅</span>প্ল্যানার</a>
+  <a href="#kits" data-v="vKits"><span>🎬</span>ভিডিও কিট</a>
   <a href="#bot" data-v="vBot"><span>💬</span>সাপোর্ট</a>
 </nav>
 <button class="totop" id="totop" aria-label="উপরে যান">↑</button>
@@ -354,7 +397,7 @@ var ERR={bad:'কোডটা মিলছে না। আপনাকে দ�
   net:'ইন্টারনেট পাওয়া যাচ্ছে না। নেট চালু করে আবার চাপুন।'};
 var started=false;
 function showGate(msg){gform.classList.remove('loading');gate.classList.remove('hide');gbtn.disabled=false;gbtn.textContent='খুলুন';gerr.textContent=msg||''}
-function signOut(msg){ls(TOK,null);ls(CACHE,null);ls(NAME,null);ls('pm_road',null);ls('pm_road_dirty',null);if(msg)ls(MSG,msg);location.reload()}
+function signOut(msg){ls(TOK,null);ls(CACHE,null);ls(NAME,null);ls('pm_road',null);ls('pm_road_dirty',null);ls('pm_kits',null);if(msg)ls(MSG,msg);location.reload()}
 function openBox(data,name){
   if(name){ls(NAME,name)}
   var w=document.getElementById('who'); if(w&&ls(NAME))w.textContent=ls(NAME);
@@ -507,14 +550,67 @@ function start(OBJ){
   renderChips(); render();
   // ---------- views / tabs ----------
   var tabs=document.getElementById('tabs'); tabs.hidden=false;
-  var VIEWS={'':'vCmd','#road':'vRoad','#fix':'vFix','#plan':'vPlan','#bot':'vBot'};
+  var VIEWS={'':'vCmd','#road':'vRoad','#fix':'vFix','#plan':'vPlan','#kits':'vKits','#bot':'vBot'};
   function route(){
     var v=VIEWS[location.hash]||'vCmd';
-    ['vCmd','vRoad','vFix','vPlan','vBot'].forEach(function(id){document.getElementById(id).hidden=(id!==v)});
+    ['vCmd','vRoad','vFix','vPlan','vKits','vBot'].forEach(function(id){document.getElementById(id).hidden=(id!==v)});
     Array.prototype.forEach.call(tabs.querySelectorAll('a'),function(a){a.classList.toggle('on',a.getAttribute('data-v')===v)});
     window.scrollTo(0,0);
   }
   window.addEventListener('hashchange',route); route();
+
+  // ---------- video kits ----------
+  (function(){
+    var KK='pm_kits', KITS=null, loading=false, box=document.getElementById('kitlist');
+    function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+    function kb(n){return Math.round(n/1024)+' KB'}
+    function draw(){
+      if(!KITS||!KITS.length){box.innerHTML='<p style="color:var(--muted)">কিট এখনো আসেনি। একটু পরে আবার দেখুন।</p>';return}
+      box.innerHTML=KITS.map(function(k,i){
+        var ps=(k.prompts||[]).map(function(p,j){return '<div class="kp"><div class="pt">'+esc(p.title)+'</div><pre>'+esc(p.text)+'</pre><button class="copy" type="button" data-kp="'+i+'.'+j+'">কপি</button></div>'}).join('');
+        var src=(k.sources||[]).map(function(s){return esc(s)}).join(', ');
+        var safeUrl=/^https:\/\/claude\.ai\/new\?q=/.test(k.start_url||'')?k.start_url:'';
+        return '<div class="kit" id="kit-'+esc(k.id)+'"><h3>'+(i+1).toLocaleString('bn-BD')+'. '+esc(k.title)+'</h3>'+
+          '<p>'+esc(k.short)+'</p><p class="need"><b>লাগবে:</b> '+esc(k.needs)+'</p>'+
+          '<div class="kbtns">'+
+            (safeUrl?'<a class="copy go" href="'+esc(safeUrl)+'" target="_blank" rel="noopener">⚡ এক ক্লিকে Claude-এ শুরু</a>':'')+
+            '<button class="copy" type="button" data-ki="'+i+'">📋 প্রজেক্ট ইনস্ট্রাকশন কপি</button>'+
+            '<button class="copy alt" type="button" data-kz="'+i+'">⬇️ স্কিল ZIP নামান ('+kb(k.zip_size||0)+')</button>'+
+          '</div>'+
+          '<details class="kmore"><summary>✍️ কপি করার প্রম্পট ('+(k.prompts||[]).length.toLocaleString('bn-BD')+'টা)</summary>'+ps+'</details>'+
+          '<details class="kmore"><summary>👀 ইনস্ট্রাকশনে কী লেখা আছে</summary><div class="kp"><pre>'+esc(k.instructions)+'</pre></div></details>'+
+          '<div class="ksrc">স্কিলের নাম: '+esc(k.skill)+' · ধারণা নেওয়া হয়েছে GitHub-এর ওপেন সোর্স কাজ থেকে (MIT লাইসেন্স): '+src+'</div></div>';
+      }).join('');
+    }
+    function load(){
+      if(loading)return; loading=true;
+      try{var c=JSON.parse(ls(KK)||'null'); if(c&&c.length){KITS=c;draw()}}catch(e){}
+      rpc('cb_kits',{p_token:ls(TOK)}).then(function(j){
+        loading=false;
+        if(j&&j.ok){KITS=j.kits||[];try{ls(KK,JSON.stringify(KITS))}catch(e){}draw()}
+        else if(j&&(j.err==='login'||j.err==='off')) signOut(ERR[j.err]||ERR.login);
+      },function(){loading=false; if(!KITS) box.innerHTML='<p style="color:var(--muted)">ইন্টারনেট সংযোগ দেখে আবার খুলুন।</p>'});
+    }
+    function b64blob(b64){var bin=atob(b64),n=bin.length,u=new Uint8Array(n);for(var i=0;i<n;i++)u[i]=bin.charCodeAt(i);return new Blob([u],{type:'application/zip'})}
+    box.addEventListener('click',function(e){
+      var b;
+      if((b=e.target.closest('[data-kp]'))){var ij=b.getAttribute('data-kp').split('.');var p=KITS[+ij[0]].prompts[+ij[1]];
+        copyText(p.text).then(function(){showToast('কপি হয়েছে ✓ এবার Claude-এ পেস্ট করুন')},function(){showToast('কপি হয়নি, লেখাটা চেপে ধরে কপি করুন')});return}
+      if((b=e.target.closest('[data-ki]'))){var k=KITS[+b.getAttribute('data-ki')];
+        copyText(k.instructions).then(function(){showToast('কপি হয়েছে ✓ প্রজেক্টের Instructions-এ পেস্ট করুন')},function(){showToast('কপি হয়নি, "ইনস্ট্রাকশনে কী লেখা আছে" খুলে কপি করুন')});return}
+      if((b=e.target.closest('[data-kz]'))){var k2=KITS[+b.getAttribute('data-kz')]; if(b.disabled)return;
+        var old=b.textContent; b.disabled=true; b.textContent='নামানো হচ্ছে…';
+        rpc('cb_kit_file',{p_token:ls(TOK),p_name:k2.zip_name}).then(function(j){
+          b.disabled=false; b.textContent=old;
+          if(j&&j.ok){var url=URL.createObjectURL(b64blob(j.b64));var a=document.createElement('a');a.href=url;a.download=k2.zip_name;document.body.appendChild(a);a.click();
+            setTimeout(function(){URL.revokeObjectURL(url);a.remove()},4000);showToast('ZIP নামানো হলো ✓ খুলবেন না, সরাসরি Claude-এ আপলোড করুন')}
+          else if(j&&(j.err==='login'||j.err==='off')) signOut(ERR[j.err]||ERR.login);
+          else showToast('ফাইল পাওয়া যায়নি, পরে আবার চেষ্টা করুন');
+        },function(){b.disabled=false;b.textContent=old;showToast('ইন্টারনেট দেখে আবার চেষ্টা করুন')});return}
+    });
+    function onRoute(){ if(location.hash==='#kits') load() }
+    window.addEventListener('hashchange',onRoute); onRoute();
+  })();
 
   // ---------- support chat ----------
   (function(){
