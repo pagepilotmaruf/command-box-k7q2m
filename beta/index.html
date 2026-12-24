@@ -476,7 +476,7 @@ function start(OBJ){
       var parts=String(t).split('```'), h='';
       parts.forEach(function(p,i){
         if(i%2){ p=p.replace(/^[a-zA-Z]*\n/,'').replace(/\n$/,''); h+='<pre>'+esc(p)+'</pre><button class="cp" type="button">📋 কপি</button>'; }
-        else { h+=esc(p).replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>').replace(/\*([^*\n]+)\*/g,'<b>$1</b>').replace(/\n/g,'<br>'); }
+        else { h+=esc(p).replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>').replace(/\*([^*\n]+)\*/g,'<b>$1</b>').replace(/`([^`\n]+)`/g,'$1').replace(/\n/g,'<br>'); }
       });
       return h;
     }
