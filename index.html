@@ -200,6 +200,21 @@ footer img{width:28px;height:28px;border-radius:50%;border:2px solid var(--yello
 .rfoot{margin-top:10px;gap:8px}
 .rnudge{display:block;text-decoration:none;color:#fff;margin-top:12px;background:linear-gradient(90deg,rgba(255,210,31,.18),rgba(56,225,255,.12));border:1px solid rgba(255,210,31,.5);border-radius:14px;padding:10px 12px;font-size:14.5px}
 .rnudge b{color:var(--yellow)}
+
+.rboard{background:var(--panel);border:1px solid rgba(255,210,31,.45);border-radius:16px;padding:12px 14px;margin:12px 0}
+.rbh{display:flex;align-items:baseline;gap:8px;font-size:17px}.rbh b{color:var(--yellow)}.rbh small{color:var(--muted);font-size:13px}
+.brow{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:8px;align-items:center;padding:7px 4px;border-bottom:1px solid var(--line);font-size:15px}
+.brow:last-of-type{border-bottom:0}
+.brow .bk{text-align:center;font-size:17px;color:var(--muted)}
+.brow .bd{color:var(--yellow);font-size:14px;white-space:nowrap}
+.brow.me{background:rgba(255,210,31,.12);border-radius:10px}
+.bnote{color:var(--muted);font-size:13px;margin:8px 0 0}
+.bacts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.bacts button{font:inherit;font-size:13.5px;background:none;border:0;color:var(--yellow);text-decoration:underline;cursor:pointer;padding:4px 0}
+.bform{margin-top:10px;background:rgba(5,8,38,.5);border-radius:12px;padding:10px}
+.bform input[type=text]{width:100%;font:inherit;font-size:16px;color:#fff;background:var(--panel2);border:2px solid rgba(255,210,31,.4);border-radius:10px;padding:8px 10px;outline:none}
+.bform label{display:flex;gap:8px;align-items:center;font-size:14.5px;margin:10px 0}
+.bform input[type=checkbox]{width:20px;height:20px;accent-color:#ffd21f}
 </style>
 </head>
 <body>
@@ -791,6 +806,7 @@ function start(OBJ){
         (tn<1?'<p class="note">আপনার রোডম্যাপ '+bd(pdate(road.start))+' থেকে শুরু। চাইলে আগেই দিন ১ দেখে রাখুন।</p>':'')+
         (dn===30?'<div class="qcard"><b>🎉 ৩০ দিন শেষ!</b>পুরো রোডম্যাপ শেষ করেছেন। মারুফ ভাইকে জানান, আর পরের মাসের জন্য "প্ল্যানার" ট্যাবে নতুন প্ল্যান বানান।</div>':'')+
         '<p class="note">পাঠ এখনো গ্রুপে না এলে আগের দিনের কাজটা আরেকবার অনুশীলন করুন। কোনো দিন বাদ গেলে চিন্তা নেই, যেখানে ছিলেন সেখান থেকে চালিয়ে যান।</p></section>';
+      h+='<section class="rboard" id="rboard">'+boardHTML()+'</section>';
       h+=days.map(function(d){return dayHTML(d,a,tn)}).join('');
       box.innerHTML=h;
     }
@@ -802,7 +818,7 @@ function start(OBJ){
       if((b=e.target.closest('[data-rmore]'))){var pre=b.closest('.rcmd').querySelector('pre'); pre.classList.toggle('clip'); b.textContent=pre.classList.contains('clip')?'পুরোটা দেখুন':'ছোট করুন'; return}
       if((b=e.target.closest('[data-rdone]'))){var n2=+b.getAttribute('data-rdone'), ix=road.done.indexOf(n2);
         if(ix>=0)road.done.splice(ix,1); else {road.done.push(n2); road.done.sort(function(x,y){return x-y}); delete open[n2]; if(n2<30)open[n2+1]=1; showToast('দারুণ! দিন '+bn(n2)+' শেষ ✓')}
-        save(); draw(); pushDone(); return}
+        save(); draw(); var pd0=pushDone(); if(pd0&&pd0.then)pd0.then(function(){setTimeout(loadBoard,50)}); return}
       if((b=e.target.closest('[data-rhelp]'))){var n3=+b.getAttribute('data-rhelp'), dd=build(road.a)[n3-1], ln='';
         if(dd&&dd.keys&&dd.keys.length) ln=' ('+dd.keys.map(function(k){return LES[k]?LES[k].l.label:''}).join(', ')+')';
         location.hash='#bot'; setTimeout(function(){var t=document.getElementById('botq'); if(t){t.value='রোডম্যাপের দিন '+bn(n3)+ln+'-এ আটকে গেছি: '; t.focus()}},60); return}
@@ -813,11 +829,43 @@ function start(OBJ){
       state.mod=L.m.id; state.q=''; q.value=''; clr.style.display='none'; renderChips(); render();
       location.hash=''; setTimeout(function(){var el=document.querySelector('#list [data-lk="'+k+'"]'); if(el&&el.scrollIntoView)el.scrollIntoView({block:'start'})},80);
     }
+
+    // ---- leaderboard (first name or nickname only, students can hide) ----
+    var BOARD=null, bOpen=false, bEdit=false, MEDAL=['','🥇','🥈','🥉'];
+    function boardHTML(){
+      var h='<div class="rbh">🏆 <b>লিডারবোর্ড</b><small>কে কতগুলো দিন শেষ করেছে, সবাই দেখে</small></div>';
+      if(!BOARD) return h+'<p class="bnote">লোড হচ্ছে…</p>';
+      var me=BOARD.me||{}, top=BOARD.top||[], show=bOpen?top:top.slice(0,5), mine=false;
+      if(!top.length) h+='<p class="bnote">এখনো কেউ রোডম্যাপ বানায়নি।</p>';
+      show.forEach(function(r){ if(r.me) mine=true;
+        h+='<div class="brow'+(r.me?' me':'')+'"><span class="bk">'+(MEDAL[r.r]||bn(r.r))+'</span><span>'+esc(r.n)+(r.me?' (আপনি)':'')+'</span><span class="bd">'+bn(r.d)+' দিন</span></div>'});
+      if(!mine&&me.rank){ var mr=top.filter(function(r){return r.me})[0];
+        h+='<div class="brow me"><span class="bk">'+bn(me.rank)+'</span><span>'+esc(mr?mr.n:(me.name||me['default']||''))+' (আপনি)</span><span class="bd">'+bn(me.done)+' দিন</span></div>'; }
+      h+='<div class="bacts">'+(top.length>5?'<button type="button" data-bmore>'+(bOpen?'ছোট করুন':'সবাইকে দেখুন ('+bn(BOARD.total)+')')+'</button>':'')+
+        '<button type="button" data-bedit>'+(bEdit?'বন্ধ করুন':'ডাকনাম দিন')+'</button></div>';
+      if(bEdit) h+='<div class="bform"><input type="text" id="bName" maxlength="20" placeholder="এখন দেখাচ্ছে: '+esc(me['default']||'')+'" value="'+esc(me.name||'')+'">'+
+        '<p class="bnote" style="margin:6px 0 8px">খালি রাখলে নামের প্রথম অংশ দেখাবে।</p>'+
+        '<button class="copy" type="button" data-bsave>সেভ করুন</button></div>';
+      h+='<p class="bnote">শুধু নামের প্রথম অংশ বা আপনার দেওয়া ডাকনাম দেখায়। ফোন নম্বর কেউ দেখে না।</p>';
+      return h;
+    }
+    function paintBoard(){var el=document.getElementById('rboard'); if(el) el.innerHTML=boardHTML()}
+    function loadBoard(){ rpc('cb_board',{p_token:ls(TOK)}).then(function(j){ if(j&&j.ok){BOARD=j;paintBoard()} },function(){}) }
+    box.addEventListener('click',function(e){
+      var b;
+      if(e.target.closest('[data-bmore]')){bOpen=!bOpen;paintBoard();return}
+      if(e.target.closest('[data-bedit]')){bEdit=!bEdit;paintBoard();return}
+      if((b=e.target.closest('[data-bsave]'))){ b.disabled=true;
+        rpc('cb_board_set',{p_token:ls(TOK),p_name:(document.getElementById('bName').value||'').trim(),p_hide:false}).then(function(j){
+          if(j&&j.ok){bEdit=false;showToast('সেভ হয়েছে ✓');loadBoard()} else {b.disabled=false;showToast('সেভ হলো না, আবার চাপুন')}
+        },function(){b.disabled=false;showToast('ইন্টারনেট পাওয়া যাচ্ছে না')});
+      }
+    });
     // small nudge on the command tab until a roadmap exists
     var nudge=document.getElementById('roadnudge');
     function nudgeShow(){if(nudge)nudge.hidden=!!road}
     var _draw=draw; draw=function(){_draw();nudgeShow()};
-    draw(); sync();
+    draw(); sync(); loadBoard();
   })();
 
   // ---------- problems & fixes ----------
