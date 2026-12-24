@@ -499,15 +499,16 @@ function start(OBJ){
       q.value=''; q.style.height=''; add('user',t); hist.push({role:'user',text:t}); save();
       var wait=add('model','ভাবছি'); wait.classList.add('typing'); scroll(); busy(true);
       var turns=hist.filter(function(m){return m.role==='user'||m.role==='model'}).slice(-7);
-      fetch(FN,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:ls(TOK),turns:turns})})
+      var ac=('AbortController' in window)?new AbortController():null; var tm=setTimeout(function(){if(ac)ac.abort()},75000);
+      fetch(FN,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:ls(TOK),turns:turns}),signal:ac?ac.signal:undefined})
         .then(function(r){return r.json()}).then(function(j){
           wait.remove();
           if(j&&j.ok){ add('model',j.text); hist.push({role:'model',text:j.text}); save();
             if(j.left!=null) left.textContent='আজ আরো '+bn(j.left)+'টা প্রশ্ন করতে পারবেন'; }
           else if(j&&(j.err==='login'||j.err==='off')){ signOut(ERR[j.err]||ERR.login) }
           else { hist.pop(); save(); add('err',BERR[j&&j.err]||BERR.ai); q.value=t; }
-        },function(){ wait.remove(); hist.pop(); save(); add('err',BERR.net); q.value=t; })
-        .then(function(){busy(false); scroll()});
+        },function(e){ wait.remove(); hist.pop(); save(); add('err',(e&&e.name==='AbortError')?BERR.busy:BERR.net); q.value=t; })
+        .then(function(){clearTimeout(tm); busy(false); scroll()});
     }
     form.addEventListener('submit',function(e){e.preventDefault(); ask()});
     q.addEventListener('input',function(){q.style.height='';q.style.height=Math.min(q.scrollHeight,140)+'px'});
