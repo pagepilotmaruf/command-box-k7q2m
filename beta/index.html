@@ -145,6 +145,25 @@ a.copy{display:inline-flex;align-items:center;text-decoration:none}
 footer{color:var(--muted);text-align:center;font-size:13px;margin-top:40px}
 footer img{width:28px;height:28px;border-radius:50%;border:2px solid var(--yellow);vertical-align:middle;margin-right:6px}
 @media (min-width:600px){.hero h1{font-size:36px}}
+
+.chatlog{display:flex;flex-direction:column;gap:10px;margin:10px 0 0}
+.msg{max-width:92%;padding:10px 13px;border-radius:16px;font-size:15.5px;line-height:1.6;word-wrap:break-word;white-space:normal}
+.msg.u{align-self:flex-end;background:rgba(255,210,31,.16);border:1px solid rgba(255,210,31,.4);border-bottom-right-radius:5px}
+.msg.b{align-self:flex-start;background:var(--panel);border:1px solid var(--line);border-bottom-left-radius:5px}
+.msg.e{align-self:center;background:rgba(255,77,94,.12);border:1px solid rgba(255,77,94,.4);font-size:14.5px}
+.msg pre{white-space:pre-wrap;background:var(--panel2);border:1px solid rgba(56,225,255,.35);border-radius:10px;padding:9px 10px;margin:8px 0 4px;font:inherit;font-size:14.5px}
+.msg .cp{font:inherit;font-size:13px;border:0;border-radius:8px;padding:4px 10px;background:var(--cyan);color:#0b0f2e;cursor:pointer;margin-bottom:4px}
+.typing{opacity:.75}
+.typing:after{content:"";display:inline-block;width:1.2em;text-align:left;animation:dots 1.2s steps(4) infinite}
+@keyframes dots{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
+.botbar{position:sticky;bottom:calc(70px + env(safe-area-inset-bottom));z-index:5;display:flex;gap:8px;align-items:flex-end;margin-top:12px;padding:8px;background:rgba(9,12,40,.94);border:1px solid var(--line);border-radius:16px}
+.botbar textarea{flex:1;font:inherit;font-size:16px;color:#fff;background:var(--panel2);border:2px solid rgba(255,210,31,.4);border-radius:12px;padding:9px 11px;resize:none;outline:none;min-height:46px;max-height:140px}
+.botbar textarea:focus{border-color:var(--yellow)}
+.botbar .copy{padding:10px 14px}
+.botmeta{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--muted);margin-top:6px}
+.botmeta button{font:inherit;font-size:13px;background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;padding:0}
+.sugg{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.sugg button{font:inherit;font-size:14px;color:#fff;background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:7px 12px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -227,12 +246,27 @@ footer img{width:28px;height:28px;border-radius:50%;border:2px solid var(--yello
   </div>
 
 
+  <div id="vBot" class="view" hidden>
+    <section class="hero">
+      <h1>২৪ ঘণ্টার <span class="k">সাপোর্ট</span></h1>
+      <p>কোর্সের কোনো ধাপে আটকে গেলে এখানে লিখুন, যেকোনো সময়। কোন পাঠ, কোন অ্যাপ (Muse না Claude), আর স্ক্রিনে কী লেখা আসছে, লিখে দিলে ভালো উত্তর পাবেন।</p>
+      <p style="font-size:13.5px;color:var(--muted)">এটা এআই সহকারী, মারুফ ভাই নিজে নন। মাঝে মাঝে ভুল হতে পারে। পাসওয়ার্ড বা কোনো কোড এখানে লিখবেন না।</p>
+    </section>
+    <div class="sugg" id="sugg"></div>
+    <div class="chatlog" id="chatlog"></div>
+    <form class="botbar" id="botform" autocomplete="off">
+      <textarea id="botq" rows="1" maxlength="800" placeholder="আপনার প্রশ্ন লিখুন…" aria-label="প্রশ্ন"></textarea>
+      <button class="copy" type="submit" id="botsend">পাঠান</button>
+    </form>
+    <div class="botmeta"><span id="botleft"></span><button type="button" id="botclear">চ্যাট মুছুন</button></div>
+  </div>
   <footer><img src="img/maruf.jpg" alt="">Pagepilot Maruf · শুধু কোর্সের ছাত্রদের জন্য<br><span id="who"></span> <button class="out" id="logout" type="button">লগআউট</button></footer>
 </div>
 <nav class="tabs" id="tabs" hidden>
   <a href="#" data-v="vCmd" class="on"><span>📋</span>কমান্ড</a>
   <a href="#fix" data-v="vFix"><span>🛠️</span>সমস্যা</a>
   <a href="#plan" data-v="vPlan"><span>📅</span>প্ল্যানার</a>
+  <a href="#bot" data-v="vBot"><span>💬</span>সাপোর্ট</a>
 </nav>
 <button class="totop" id="totop" aria-label="উপরে যান">↑</button>
 <div class="toast" id="toast">কপি হয়েছে ✓</div>
@@ -416,14 +450,70 @@ function start(OBJ){
   renderChips(); render();
   // ---------- views / tabs ----------
   var tabs=document.getElementById('tabs'); tabs.hidden=false;
-  var VIEWS={'':'vCmd','#fix':'vFix','#plan':'vPlan'};
+  var VIEWS={'':'vCmd','#fix':'vFix','#plan':'vPlan','#bot':'vBot'};
   function route(){
     var v=VIEWS[location.hash]||'vCmd';
-    ['vCmd','vFix','vPlan'].forEach(function(id){document.getElementById(id).hidden=(id!==v)});
+    ['vCmd','vFix','vPlan','vBot'].forEach(function(id){document.getElementById(id).hidden=(id!==v)});
     Array.prototype.forEach.call(tabs.querySelectorAll('a'),function(a){a.classList.toggle('on',a.getAttribute('data-v')===v)});
     window.scrollTo(0,0);
   }
   window.addEventListener('hashchange',route); route();
+
+  // ---------- support chat ----------
+  (function(){
+    var FN='https://mwwfqppokywmzbluxzyz.supabase.co/functions/v1/support-bot', HK='pm_bot';
+    var log=document.getElementById('chatlog'), form=document.getElementById('botform'), q=document.getElementById('botq'),
+        send=document.getElementById('botsend'), left=document.getElementById('botleft');
+    var BERR={limit:'আজকের প্রশ্নের সীমা শেষ। কাল আবার প্রশ্ন করতে পারবেন। জরুরি হলে মারুফ ভাইকে ইনবক্সে জানান।',
+      busy:'এখন অনেকে প্রশ্ন করছেন। এক মিনিট পর আবার পাঠান।',
+      nokey:'সহকারী এখনো চালু হয়নি। একটু পরে চেষ্টা করুন।', badkey:'সহকারী এখন বন্ধ আছে। মারুফ ভাইকে জানান।',
+      model:'সহকারী এখন উত্তর দিতে পারছে না। একটু পরে চেষ্টা করুন।', ai:'উত্তর আনা গেল না। আবার পাঠান।',
+      server:'সার্ভারে সমস্যা হচ্ছে। একটু পরে চেষ্টা করুন।', closed:'সহকারী এখন বন্ধ আছে।',
+      net:'ইন্টারনেট পাওয়া যাচ্ছে না। নেট চালু করে আবার পাঠান।', bad:'প্রশ্নটা আবার লিখে পাঠান।'};
+    var hist=[]; try{hist=JSON.parse(localStorage.getItem(HK)||'[]')}catch(e){}
+    function save(){try{localStorage.setItem(HK,JSON.stringify(hist.slice(-30)))}catch(e){}}
+    function fmt(t){
+      var parts=String(t).split('```'), h='';
+      parts.forEach(function(p,i){
+        if(i%2){ p=p.replace(/^[a-zA-Z]*\n/,'').replace(/\n$/,''); h+='<pre>'+esc(p)+'</pre><button class="cp" type="button">📋 কপি</button>'; }
+        else { h+=esc(p).replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>').replace(/\*([^*\n]+)\*/g,'<b>$1</b>').replace(/\n/g,'<br>'); }
+      });
+      return h;
+    }
+    function add(role,text){
+      var d=document.createElement('div'); d.className='msg '+(role==='user'?'u':role==='err'?'e':'b');
+      d.innerHTML=role==='model'?fmt(text):esc(text).replace(/\n/g,'<br>'); log.appendChild(d); return d;
+    }
+    function scroll(){window.scrollTo(0,document.body.scrollHeight)}
+    hist.forEach(function(m){add(m.role,m.text)});
+    log.addEventListener('click',function(e){
+      var b=e.target.closest('.cp'); if(!b)return; var pre=b.previousElementSibling; if(pre)copyText(pre.textContent).then(function(){showToast('কপি হয়েছে ✓')});
+    });
+    var SUG=['Claude-এ Connectors পাচ্ছি না','উত্তর ইংরেজিতে আসছে','থাম্বনেইলে বাংলা লেখা ভেঙে যাচ্ছে','রিলের হুক লেখার কমান্ড দিন'];
+    var sg=document.getElementById('sugg');
+    sg.innerHTML=SUG.map(function(x){return '<button type="button">'+esc(x)+'</button>'}).join('');
+    sg.addEventListener('click',function(e){var b=e.target.closest('button'); if(!b)return; q.value=b.textContent; ask()});
+    function busy(on){send.disabled=on; send.textContent=on?'…':'পাঠান'}
+    function ask(){
+      var t=(q.value||'').trim(); if(!t||send.disabled)return;
+      q.value=''; q.style.height=''; add('user',t); hist.push({role:'user',text:t}); save();
+      var wait=add('model','ভাবছি'); wait.classList.add('typing'); scroll(); busy(true);
+      var turns=hist.filter(function(m){return m.role==='user'||m.role==='model'}).slice(-7);
+      fetch(FN,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:ls(TOK),turns:turns})})
+        .then(function(r){return r.json()}).then(function(j){
+          wait.remove();
+          if(j&&j.ok){ add('model',j.text); hist.push({role:'model',text:j.text}); save();
+            if(j.left!=null) left.textContent='আজ আরো '+bn(j.left)+'টা প্রশ্ন করতে পারবেন'; }
+          else if(j&&(j.err==='login'||j.err==='off')){ signOut(ERR[j.err]||ERR.login) }
+          else { hist.pop(); save(); add('err',BERR[j&&j.err]||BERR.ai); q.value=t; }
+        },function(){ wait.remove(); hist.pop(); save(); add('err',BERR.net); q.value=t; })
+        .then(function(){busy(false); scroll()});
+    }
+    form.addEventListener('submit',function(e){e.preventDefault(); ask()});
+    q.addEventListener('input',function(){q.style.height='';q.style.height=Math.min(q.scrollHeight,140)+'px'});
+    document.getElementById('botclear').addEventListener('click',function(){ if(!confirm('এই ফোনের চ্যাট মুছবেন?'))return; hist=[]; save(); log.innerHTML=''; });
+  })();
+
 
   // ---------- problems & fixes ----------
   var QUICK=[
