@@ -704,8 +704,9 @@ function start(OBJ){
       if(ls(RD)&&road){pushDone();return}
       rpc('cb_road_get',{p_token:ls(TOK)}).then(function(j){
         if(!j||!j.ok)return;
+        var before=JSON.stringify(road);
         if(j.road){road={a:j.road.a,start:String(j.road.start).slice(0,10),done:j.road.done||[]}} else road=null;
-        save(); draw();
+        save(); if(JSON.stringify(road)!==before) draw();
       },function(){});
     }
 
