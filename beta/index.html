@@ -726,7 +726,7 @@ function start(OBJ){
         '<label>কবে থেকে শুরু<input id="rS" type="date" value="'+(prev&&road?road.start:iso(st))+'"></label>'+
         '<div class="gerr" id="rerr"></div>'+
         '<button class="copy wide" type="submit" id="rbtn">🗺️ আমার রোডম্যাপ বানান</button>'+
-        (prev?'<button class="ghost wide" type="button" id="rcancel" style="margin-top:8px">বাতিল, আগেরটাই থাক</button>':'')+
+        (prev&&road&&road.a&&road.a.g?'<button class="ghost wide" type="button" id="rcancel" style="margin-top:8px">বাতিল, আগেরটাই থাক</button>':'')+
         '<p class="note">এআই লাগে না, সাথে সাথে তৈরি হয়। অগ্রগতি আপনার লগইনে সেভ থাকে, অন্য ফোনেও দেখবেন।</p></form>';
       var f=document.getElementById('rform');
       f.addEventListener('submit',function(e){e.preventDefault();
@@ -775,16 +775,17 @@ function start(OBJ){
     }
     function draw(){
       if(!road){drawForm();return}
+      if(!road.a||!road.a.t||!road.a.g||!road.a.tm||!road.a.ag){drawForm(road.a||{});return}
       var a=road.a, days=build(a), tn=todayN(), dn=road.done.length; CMD={}; cmdN=0;
       var cur=Math.min(Math.max(tn,1),30);
       if(!Object.keys(open).length){ // open the first unfinished day near today
-        var f=null; for(var i=1;i<=30;i++){if(road.done.indexOf(i)<0){f=i;break}} open[(f&&f<cur)?f:cur]=1; }
+        var f=null; for(var i=1;i<=30;i++){if(road.done.indexOf(i)<0){f=i;break}} open[(road.done.indexOf(cur)<0||!f)?cur:f]=1; }
       var pct=Math.round(dn*100/30);
       var h='<section class="hero"><h1>আপনার <span class="k">৩০ দিনের রোডম্যাপ</span></h1>'+
         '<div class="rsum"><div class="rsl"><b>'+esc(a.t)+'</b>'+(a.p?' · '+esc(a.p):'')+'</div>'+
         '<div class="rbar"><i style="width:'+pct+'%"></i></div><div class="rsl2"><span>'+bn(dn)+'/৩০ দিন শেষ</span><span>'+
         (tn<1?'শুরু '+bd(pdate(road.start)):tn>30?'৩০ দিন পার হয়েছে':'আজ দিন '+bn(tn))+'</span></div>'+
-        '<div class="rtags"><span>'+esc(lab(GOALS,a.g))+'</span><span>দিনে '+esc(lab(TIMES,a.tm))+'</span><span>'+esc(lab(AGENTS,a.ag))+'</span><span>'+esc(lab(DEVS,a.dv))+'</span></div>'+
+        '<div class="rtags">'+[lab(GOALS,a.g),'দিনে '+lab(TIMES,a.tm),lab(AGENTS,a.ag),lab(DEVS,a.dv)].filter(function(x){return x&&x!=='দিনে '}).map(function(x){return '<span>'+esc(x)+'</span>'}).join('')+'</div>'+
         '<button class="out" id="redit" type="button">উত্তর বদলান</button></div>'+
         (tn<1?'<p class="note">আপনার রোডম্যাপ '+bd(pdate(road.start))+' থেকে শুরু। চাইলে আগেই দিন ১ দেখে রাখুন।</p>':'')+
         (dn===30?'<div class="qcard"><b>🎉 ৩০ দিন শেষ!</b>পুরো রোডম্যাপ শেষ করেছেন। মারুফ ভাইকে জানান, আর পরের মাসের জন্য "প্ল্যানার" ট্যাবে নতুন প্ল্যান বানান।</div>':'')+
