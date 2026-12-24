@@ -833,20 +833,18 @@ function start(OBJ){
     // ---- leaderboard (first name or nickname only, students can hide) ----
     var BOARD=null, bOpen=false, bEdit=false, MEDAL=['','🥇','🥈','🥉'];
     function boardHTML(){
-      var h='<div class="rbh">🏆 <b>লিডারবোর্ড</b><small>কে কতগুলো দিন শেষ করেছে</small></div>';
+      var h='<div class="rbh">🏆 <b>লিডারবোর্ড</b><small>কে কতগুলো দিন শেষ করেছে, সবাই দেখে</small></div>';
       if(!BOARD) return h+'<p class="bnote">লোড হচ্ছে…</p>';
       var me=BOARD.me||{}, top=BOARD.top||[], show=bOpen?top:top.slice(0,5), mine=false;
-      if(!top.length) h+='<p class="bnote">এখনো কেউ দিন শেষ করেনি। প্রথম দিন শেষ করে আপনিই ১ নম্বরে উঠুন!</p>';
+      if(!top.length) h+='<p class="bnote">এখনো কেউ রোডম্যাপ বানায়নি।</p>';
       show.forEach(function(r){ if(r.me) mine=true;
         h+='<div class="brow'+(r.me?' me':'')+'"><span class="bk">'+(MEDAL[r.r]||bn(r.r))+'</span><span>'+esc(r.n)+(r.me?' (আপনি)':'')+'</span><span class="bd">'+bn(r.d)+' দিন</span></div>'});
       if(!mine&&me.rank){ var mr=top.filter(function(r){return r.me})[0];
         h+='<div class="brow me"><span class="bk">'+bn(me.rank)+'</span><span>'+esc(mr?mr.n:(me.name||me['default']||''))+' (আপনি)</span><span class="bd">'+bn(me.done)+' দিন</span></div>'; }
-      if(me.hide) h+='<p class="bnote">আপনি লিডারবোর্ডে লুকানো আছেন, অন্যরা আপনার নাম দেখে না।</p>';
-      else if(!me.rank) h+='<p class="bnote">একটা দিন শেষ করলেই আপনার নাম এখানে আসবে।</p>';
       h+='<div class="bacts">'+(top.length>5?'<button type="button" data-bmore>'+(bOpen?'ছোট করুন':'সবাইকে দেখুন ('+bn(BOARD.total)+')')+'</button>':'')+
-        '<button type="button" data-bedit>'+(bEdit?'বন্ধ করুন':'নাম বদলান বা লুকান')+'</button></div>';
+        '<button type="button" data-bedit>'+(bEdit?'বন্ধ করুন':'ডাকনাম দিন')+'</button></div>';
       if(bEdit) h+='<div class="bform"><input type="text" id="bName" maxlength="20" placeholder="এখন দেখাচ্ছে: '+esc(me['default']||'')+'" value="'+esc(me.name||'')+'">'+
-        '<label><input type="checkbox" id="bHide"'+(me.hide?' checked':'')+'> লিডারবোর্ডে আমাকে দেখাবেন না</label>'+
+        '<p class="bnote" style="margin:6px 0 8px">খালি রাখলে নামের প্রথম অংশ দেখাবে।</p>'+
         '<button class="copy" type="button" data-bsave>সেভ করুন</button></div>';
       h+='<p class="bnote">শুধু নামের প্রথম অংশ বা আপনার দেওয়া ডাকনাম দেখায়। ফোন নম্বর কেউ দেখে না।</p>';
       return h;
@@ -858,7 +856,7 @@ function start(OBJ){
       if(e.target.closest('[data-bmore]')){bOpen=!bOpen;paintBoard();return}
       if(e.target.closest('[data-bedit]')){bEdit=!bEdit;paintBoard();return}
       if((b=e.target.closest('[data-bsave]'))){ b.disabled=true;
-        rpc('cb_board_set',{p_token:ls(TOK),p_name:(document.getElementById('bName').value||'').trim(),p_hide:document.getElementById('bHide').checked}).then(function(j){
+        rpc('cb_board_set',{p_token:ls(TOK),p_name:(document.getElementById('bName').value||'').trim(),p_hide:false}).then(function(j){
           if(j&&j.ok){bEdit=false;showToast('সেভ হয়েছে ✓');loadBoard()} else {b.disabled=false;showToast('সেভ হলো না, আবার চাপুন')}
         },function(){b.disabled=false;showToast('ইন্টারনেট পাওয়া যাচ্ছে না')});
       }
