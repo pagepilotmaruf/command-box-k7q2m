@@ -67,6 +67,26 @@ header.top{display:flex;align-items:center;gap:10px;padding:14px 2px 6px}
 .seg button.on{background:var(--cyan);color:#0b0f2e}
 .seg button .n{display:block;font-size:12px;opacity:.75}
 .more{display:block;width:100%;margin:14px 0 30px}
+.fillbtn{background:rgba(56,225,255,.14)!important;border-color:rgba(56,225,255,.6)!important;color:#bff4ff!important}
+.fsheet{position:fixed;inset:0;z-index:70;background:rgba(3,5,25,.78);display:flex;align-items:flex-end;justify-content:center}
+.fsheet[hidden]{display:none}
+.fbox{width:100%;max-width:640px;max-height:92vh;display:flex;flex-direction:column;background:#141a52;border:1px solid var(--line);border-radius:20px 20px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.5)}
+.fhead{display:flex;align-items:center;gap:8px;padding:12px 14px 8px;border-bottom:1px solid var(--line)}
+.fhead b{flex:1;font-size:16px;line-height:1.3}
+.fhead .fx{font:inherit;font-size:26px;line-height:1;background:transparent;border:0;color:#fff;min-width:44px;min-height:44px;cursor:pointer}
+.fbody{overflow-y:auto;padding:10px 14px;-webkit-overflow-scrolling:touch}
+.fhint{color:var(--muted);font-size:13.5px;margin:0 0 8px}
+.ffield{margin:0 0 10px}
+.ffield label{display:block;font-size:14px;color:var(--cyan);margin:0 0 4px}
+.ffield textarea{width:100%;box-sizing:border-box;font:inherit;font-size:16px;color:#fff;background:rgba(5,8,38,.7);border:1.5px solid var(--line);border-radius:12px;padding:9px 11px;resize:vertical;min-height:46px}
+.ffield textarea:focus{outline:none;border-color:var(--yellow)}
+.fprevh{font-size:14px;color:var(--muted);margin:12px 0 4px}
+.fprev{font:inherit;font-weight:500;font-size:14.5px;white-space:pre-wrap;word-break:break-word;margin:0;background:rgba(5,8,38,.55);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.fprev .fv{color:#7dff9b}
+.fprev .fe{color:#38e1ff}
+.ffoot{display:flex;gap:8px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.ffoot .copy{flex:1}
+
 .libnote{background:rgba(56,225,255,.1);border:1px solid rgba(56,225,255,.35);border-radius:12px;padding:9px 12px;margin-top:10px;font-size:14px}
 
 .result{color:var(--muted);font-size:14px;margin:6px 2px 0;min-height:20px}
@@ -563,6 +583,7 @@ function start(OBJ){
       (p.context?'<div class="ctx">'+hl(p.context,terms)+'</div>':'')+
       '<pre class="'+(long&&!terms.length?'clip':'')+'">'+fillMark(hl(p.text,terms))+'</pre>'+
       '<div class="row"><button class="copy" data-copy="'+p.id+'">📋 কপি করুন</button>'+
+      (hasFill?'<button class="ghost fillbtn" data-fill="'+p.id+'">✏️ ঘর পূরণ করুন</button>':'')+
       (long&&!terms.length?'<button class="ghost" data-more="'+p.id+'">পুরোটা দেখুন</button>':'')+'</div></article>';
   }
   function appendPage(){
@@ -605,7 +626,8 @@ function start(OBJ){
     }
     result.textContent = (terms.length||state.mod!=='all'||state.src!=='all') ? bn(matches.length)+'টা কমান্ড পাওয়া গেছে' : '';
   }
-  list.addEventListener('click',function(e){ if(e.target.closest('#moreBtn')) appendPage(); });
+  list.addEventListener('click',function(e){ if(e.target.closest('#moreBtn')) appendPage();
+    var fb=e.target.closest('[data-fill]'); if(fb){var it=byId[fb.getAttribute('data-fill')]; if(it) openFill(it.p.text,it.p.title);} });
   document.getElementById('seg').addEventListener('click',function(e){var b=e.target.closest('[data-s]'); if(!b)return;
     state.src=b.getAttribute('data-s'); state.mod='all';
     Array.prototype.forEach.call(this.querySelectorAll('[data-s]'),function(x){x.classList.toggle('on',x===b)});
@@ -665,6 +687,7 @@ function start(OBJ){
         (/\[[^\]\n]+\]/.test(m.text)?' <span class="fill">নিজের কথা বসান</span>':'')+'</div></div>'+
         '<pre class="'+(long?'clip':'')+'">'+fillMark(esc(m.text))+'</pre>'+
         '<div class="row"><button class="copy" data-mcopy="'+i+'">📋 কপি করুন</button>'+
+        (/\[[^\]\n]+\]/.test(m.text)?'<button class="ghost fillbtn" data-mfill="'+i+'">✏️ ঘর পূরণ করুন</button>':'')+
         (long?'<button class="ghost" data-mmore>পুরোটা দেখুন</button>':'')+'</div></article>';
     }).join('');
     function setMin(on){box.classList.toggle('min',on);tog.textContent=on?'খুলুন ▼':'ছোট করুন ▲';ls('pm_magic_min',on?'1':null)}
@@ -674,11 +697,67 @@ function start(OBJ){
       var b=e.target.closest('[data-mcopy]');
       if(b){copyText(MAGIC[+b.getAttribute('data-mcopy')].text).then(function(){b.classList.add('done');b.textContent='✓ কপি হয়েছে';showToast('কপি হয়েছে ✓ এবার Muse-এ পেস্ট করুন');
         setTimeout(function(){b.classList.remove('done');b.textContent='📋 কপি করুন'},2200)},function(){showToast('কপি হয়নি, লেখাটা চেপে ধরে কপি করুন')});return}
+      var mf=e.target.closest('[data-mfill]'); if(mf){var mm=MAGIC[+mf.getAttribute('data-mfill')]; openFill(mm.text,'কমান্ড '+bn(mm.n)+' · '+mm.title); return}
       var mo=e.target.closest('[data-mmore]');
       if(mo){mo.closest('.card').querySelector('pre').classList.remove('clip');mo.remove();return}
       if(box.classList.contains('min')&&e.target.closest('.card')) setMin(false);
     });
   })();
+
+  // ---------- fill-in form: every [ ] becomes its own box ----------
+  var FILLKEY='pm_fill', fillMem={}; try{fillMem=JSON.parse(ls(FILLKEY)||'{}')||{}}catch(e){fillMem={}}
+  var fs=null, fCur=null;
+  function fillUI(){
+    if(fs) return fs;
+    fs=document.createElement('div'); fs.className='fsheet'; fs.hidden=true;
+    fs.innerHTML='<div class="fbox" role="dialog" aria-modal="true"><div class="fhead"><b id="fTitle"></b><button class="fx" id="fClose" type="button" aria-label="বন্ধ করুন">×</button></div>'+
+      '<div class="fbody"><p class="fhint">প্রতিটা ঘরে নিজের তথ্য লিখুন। খালি রাখলে সেই জায়গায় [ ] থেকে যাবে। আপনার লেখা এই ফোনে মনে থাকবে, পরের কমান্ডে একই ঘর নিজে থেকে ভরে যাবে।</p>'+
+      '<div id="fFields"></div><div class="fprevh">👀 পূরণ করা কমান্ড</div><pre class="fprev" id="fPrev"></pre></div>'+
+      '<div class="ffoot"><button class="copy" id="fCopy" type="button">📋 পূরণ করা কমান্ড কপি</button><button class="ghost" id="fClear" type="button">মুছুন</button></div></div>';
+    document.body.appendChild(fs);
+    fs.addEventListener('click',function(e){ if(e.target===fs) closeFill(); });
+    fs.querySelector('#fClose').addEventListener('click',closeFill);
+    fs.querySelector('#fFields').addEventListener('input',function(e){ var t=e.target; if(t.tagName!=='TEXTAREA')return;
+      t.style.height='auto'; t.style.height=Math.min(t.scrollHeight,220)+'px'; drawPrev(); });
+    fs.querySelector('#fCopy').addEventListener('click',function(){ if(!fCur)return; var v=vals(), out=filled(v,false), b=this;
+      // remember short answers for next time (not long pasted text)
+      fCur.keys.forEach(function(k,i){ var x=v[k]; if(x&&x.length<=120&&!fCur.paste[i]) fillMem[k]=x; });
+      try{ls(FILLKEY,JSON.stringify(fillMem))}catch(e){}
+      var left=fCur.keys.filter(function(k){return !v[k]}).length;
+      copyText(out).then(function(){ b.textContent='✓ কপি হয়েছে'; setTimeout(function(){b.textContent='📋 পূরণ করা কমান্ড কপি'},2200);
+        showToast(left?'কপি হয়েছে ✓ '+bn(left)+'টা ঘর খালি ছিল':'কপি হয়েছে ✓ এবার পেস্ট করুন'); },
+        function(){ showToast('কপি হয়নি, লেখাটা চেপে ধরে কপি করুন') });
+    });
+    fs.querySelector('#fClear').addEventListener('click',function(){ Array.prototype.forEach.call(fs.querySelectorAll('#fFields textarea'),function(t){t.value='';t.style.height='auto'}); drawPrev(); });
+    document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&fs&&!fs.hidden) closeFill(); });
+    return fs;
+  }
+  var FRE=/\[([^\]\n]{0,80})\]/g;
+  function openFill(text,title){
+    fillUI();
+    var keys=[], seen={}, m; FRE.lastIndex=0;
+    while((m=FRE.exec(text))){ var k=m[1]; if(!(k in seen)){seen[k]=1; keys.push(k);} }
+    if(!keys.length) return;
+    var paste=keys.map(function(k){return /পেস্ট|paste/i.test(k)});
+    fCur={text:text,keys:keys,paste:paste};
+    fs.querySelector('#fTitle').textContent='✏️ '+(title||'ঘর পূরণ');
+    var n=0;
+    fs.querySelector('#fFields').innerHTML=keys.map(function(k,i){ var lab=k.trim()||('ঘর '+bn(++n)); var pre=paste[i]?'':(fillMem[k]||'');
+      var hint=(k.match(/যেমন[:ঃ]?\s*(.+)/)||[])[1]||'';
+      return '<div class="ffield"><label for="ff'+i+'">'+esc(lab)+'</label><textarea id="ff'+i+'" data-k="'+i+'" rows="'+(paste[i]?4:1)+'" placeholder="'+esc(hint?('যেমন: '+hint):'এখানে লিখুন')+'">'+esc(pre)+'</textarea></div>'; }).join('');
+    drawPrev(); fs.hidden=false; document.body.style.overflow='hidden';
+    setTimeout(function(){ var first=fs.querySelector('#fFields textarea'); if(first&&!first.value) try{first.focus({preventScroll:true})}catch(e){} },60);
+  }
+  function closeFill(){ if(fs){fs.hidden=true; document.body.style.overflow='';} }
+  function vals(){ var v={}; Array.prototype.forEach.call(fs.querySelectorAll('#fFields textarea'),function(t){ v[fCur.keys[+t.getAttribute('data-k')]]=t.value.trim(); }); return v; }
+  function filled(v,html){
+    var out='', last=0, m; FRE.lastIndex=0;
+    while((m=FRE.exec(fCur.text))){ var seg=fCur.text.slice(last,m.index); out+=html?esc(seg):seg;
+      var x=v[m[1]]; if(x) out+=html?'<span class="fv">'+esc(x)+'</span>':x; else out+=html?'<span class="fe">'+esc(m[0])+'</span>':m[0];
+      last=FRE.lastIndex; }
+    var tail=fCur.text.slice(last); return out+(html?esc(tail):tail);
+  }
+  function drawPrev(){ if(fCur) fs.querySelector('#fPrev').innerHTML=filled(vals(),true); }
   // ---------- views / tabs ----------
   var tabs=document.getElementById('tabs'); tabs.hidden=false;
   var VIEWS={'':'vCmd','#road':'vRoad','#fix':'vFix','#plan':'vPlan','#kits':'vKits','#bot':'vBot'};
