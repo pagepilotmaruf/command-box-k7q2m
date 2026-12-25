@@ -14,6 +14,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="কমান্ড বক্স">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style>
 @font-face{font-family:"HS";src:url("fonts/hind-siliguri-bold.woff2") format("woff2");font-weight:400 800;font-display:swap}
 :root{
@@ -90,6 +91,24 @@ mark{background:rgba(255,210,31,.85);color:#14123a;border-radius:3px;padding:0 1
 .tip{background:rgba(56,225,255,.08);border:1px solid rgba(56,225,255,.35);border-radius:14px;padding:10px 12px;font-size:14px;color:#dff8ff;margin-top:12px}
 .tip b{color:var(--yellow)}
 .install{display:none;margin-top:10px}
+.pwa{display:flex;align-items:center;gap:10px;margin:6px 0 10px;padding:10px 8px 10px 10px;background:linear-gradient(135deg,rgba(56,225,255,.16),rgba(123,60,255,.22));border:2px solid rgba(56,225,255,.55);border-radius:16px;box-shadow:0 8px 24px rgba(3,5,30,.4)}
+.pwa[hidden]{display:none}
+.pwa img{width:46px;height:46px;border-radius:12px;flex:none;border:2px solid var(--yellow)}
+.pwa .pt{flex:1;min-width:0;line-height:1.3}
+.pwa .pt b{display:block;font-size:16px;color:#fff}
+.pwa .pt small{display:block;font-size:13px;color:var(--muted)}
+.pwa .pgo{font:inherit;font-size:15px;font-weight:700;background:var(--yellow);color:#14123a;border:0;border-radius:12px;padding:9px 14px;min-height:44px;cursor:pointer;flex:none}
+.pwa .px{font:inherit;font-size:22px;line-height:1;background:transparent;border:0;color:var(--muted);min-width:36px;min-height:44px;cursor:pointer;flex:none}
+.psheet{position:fixed;inset:0;z-index:60;background:rgba(3,5,25,.72);display:flex;align-items:flex-end;justify-content:center;padding:12px 12px calc(12px + env(safe-area-inset-bottom))}
+.psheet[hidden]{display:none}
+.psheet .pbox{width:100%;max-width:520px;background:#141a52;border:2px solid rgba(255,210,31,.6);border-radius:20px;padding:16px 16px 14px;box-shadow:0 -10px 40px rgba(0,0,0,.5)}
+.psheet h3{margin:0 0 4px;font-size:20px;color:var(--yellow)}
+.psheet .psub{margin:0 0 8px;color:var(--muted);font-size:14px}
+.psheet ol{margin:0 0 12px;padding-left:24px}
+.psheet li{margin:8px 0;font-size:16px;line-height:1.45}
+.psheet li b{color:var(--yellow)}
+.psheet .pnote{background:rgba(56,225,255,.08);border:1px solid rgba(56,225,255,.35);border-radius:12px;padding:8px 10px;font-size:14px;color:#dff8ff;margin:0 0 12px}
+.psheet .pok{width:100%;font:inherit;font-size:17px;font-weight:700;background:var(--yellow);color:#14123a;border:0;border-radius:14px;min-height:48px;cursor:pointer}
 .magic{margin:8px 0 14px;background:linear-gradient(160deg,rgba(255,210,31,.14),rgba(123,60,255,.16));border:2px solid rgba(255,210,31,.6);border-radius:18px;padding:14px 12px 6px;box-shadow:0 10px 30px rgba(3,5,30,.45)}
 .magic .mh{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
 .magic h2{margin:0;font-size:22px;line-height:1.3}
@@ -272,6 +291,12 @@ footer img{width:28px;height:28px;border-radius:50%;border:2px solid var(--yello
     <img class="avatar" src="img/maruf.jpg" alt="Pagepilot Maruf">
     <div class="brand">Pagepilot Maruf<small>Ai automation (অটো পোস্ট) কোর্স</small></div>
   </header>
+  <div class="pwa" id="pwaBar" hidden>
+    <img src="icons/icon-192.png" alt="">
+    <div class="pt"><b>📲 হোম স্ক্রিনে রাখুন</b><small>অ্যাপের মতো এক চাপে খুলবে</small></div>
+    <button class="pgo" id="pwaGo" type="button">রাখুন</button>
+    <button class="px" id="pwaX" type="button" aria-label="এখন না">×</button>
+  </div>
 
   <div id="vCmd" class="view">
   <section class="magic" id="magic">
@@ -288,7 +313,6 @@ footer img{width:28px;height:28px;border-radius:50%;border:2px solid var(--yello
     <div class="stats"><span class="stat"><b id="sPrompts">০</b>টা কমান্ড</span><span class="stat"><b id="sLessons">০</b>টা পাঠ</span><span class="stat">ইন্টারনেট ছাড়াও চলে</span></div>
     <div class="tip"><b>[ ]</b> চিহ্নের জায়গায় নিজের কথা বসাবেন, যেমন আপনার পেজের নাম বা টপিক। বাকি লেখা যেমন আছে তেমন রাখুন।</div>
     <a class="rnudge" id="roadnudge" href="#road" hidden>🗺️ <b>নতুন: নিজের ৩০ দিনের রোডম্যাপ</b><br>৫টা প্রশ্নের উত্তর দিন, কোন দিন কোন পাঠ আর কমান্ড, সাজিয়ে দেব →</a>
-    <button class="ghost install" id="installBtn">📲 ফোনের হোম স্ক্রিনে রাখুন</button>
   </section>
 
   <div class="sticky">
@@ -389,6 +413,15 @@ footer img{width:28px;height:28px;border-radius:50%;border:2px solid var(--yello
   <a href="#bot" data-v="vBot"><span>💬</span>সাপোর্ট</a>
 </nav>
 <button class="totop" id="totop" aria-label="উপরে যান">↑</button>
+<div class="psheet" id="pwaSheet" hidden role="dialog" aria-modal="true" aria-labelledby="pwaH">
+  <div class="pbox">
+    <h3 id="pwaH">হোম স্ক্রিনে রাখার নিয়ম</h3>
+    <p class="psub" id="pwaSub"></p>
+    <ol id="pwaSteps"></ol>
+    <p class="pnote" id="pwaNote" hidden></p>
+    <button class="pok" id="pwaOk" type="button">বুঝেছি</button>
+  </div>
+</div>
 <div class="toast" id="toast">কপি হয়েছে ✓</div>
 
 <script>
@@ -402,10 +435,6 @@ function rpc(fn,body){
     .then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error((j&&j.message)||'server');return j})});
 }
 function devId(){var d=ls(DEV);if(!d){var a=new Uint8Array(16);crypto.getRandomValues(a);d=Array.prototype.map.call(a,function(x){return ('0'+x.toString(16)).slice(-2)}).join('');ls(DEV,d)}return d}
-// install to home screen (Android Chrome)
-  var deferred=null, ib=document.getElementById('installBtn');
-  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;ib.style.display='inline-block'});
-  ib.addEventListener('click',function(){if(!deferred)return;deferred.prompt();deferred.userChoice.then(function(){deferred=null;ib.style.display='none'})});
 var gate=document.getElementById('gate'),gform=document.getElementById('gform'),gphone=document.getElementById('gphone'),gcode=document.getElementById('gcode'),gerr=document.getElementById('gerr'),gbtn=document.getElementById('gbtn');
 var ERR={bad:'কোডটা মিলছে না। আপনাকে দেওয়া মেসেজের ৬ অঙ্কের কোডটা লিখুন। গ্রুপের পুরনো কোড এখানে চলবে না।',
   nophone:'এই নম্বরটা ছাত্র তালিকায় নেই। যে নম্বর দিয়ে ভর্তি হয়েছেন সেটা লিখুন।',
@@ -1095,8 +1124,55 @@ function start(OBJ){
   pout.addEventListener('click',function(e){if(!e.target.closest('#pcopy'))return;
     copyText(lastPlan).then(function(){showToast('কপি হয়েছে ✓ এবার Muse বা Claude-এ পেস্ট করুন')},function(){showToast('কপি হয়নি, আবার চেষ্টা করুন')})});
 }
+// home screen install: Android uses the browser prompt, iPhone and in-app browsers get short steps
+(function(){
+  var bar=document.getElementById('pwaBar'),go=document.getElementById('pwaGo'),x=document.getElementById('pwaX'),
+      sheet=document.getElementById('pwaSheet'),steps=document.getElementById('pwaSteps'),sub=document.getElementById('pwaSub'),
+      note=document.getElementById('pwaNote'),ok=document.getElementById('pwaOk');
+  if(!bar||!sheet)return;
+  function st(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+  function standalone(){return (window.matchMedia&&(matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||matchMedia('(display-mode: minimal-ui)').matches))||navigator.standalone===true}
+  if(standalone()){st('pm_pwa_on','1');return}
+  var ua=navigator.userAgent||'';
+  var ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  var android=/Android/i.test(ua);
+  var inapp=/FBAN|FBAV|FB_IAB|FBIOS|Instagram|Messenger|WhatsApp|Line\/|Snapchat|TikTok|musical_ly|; wv\)/i.test(ua);
+  var samsung=/SamsungBrowser/i.test(ua);
+  var deferred=null;
+  function snoozed(){var t=+st('pm_pwa_x')||0;return Date.now()-t<3*864e5}
+  function show(){if(!standalone()&&!snoozed())bar.hidden=false}
+  if(ios||android)show();
+  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;show()});
+  window.addEventListener('appinstalled',function(){deferred=null;bar.hidden=true;sheet.hidden=true;st('pm_pwa_on','1')});
+  x.addEventListener('click',function(){st('pm_pwa_x',String(Date.now()));bar.hidden=true});
+  function open(subT,list,noteT){sub.textContent=subT;steps.innerHTML=list.map(function(s){return '<li>'+s+'</li>'}).join('');
+    if(noteT){note.textContent=noteT;note.hidden=false}else note.hidden=true;sheet.hidden=false}
+  function close(){sheet.hidden=true}
+  ok.addEventListener('click',close);
+  sheet.addEventListener('click',function(e){if(e.target===sheet)close()});
+  go.addEventListener('click',function(){
+    if(deferred){var d=deferred;deferred=null;d.prompt();d.userChoice.then(function(c){if(c&&c.outcome==='accepted')bar.hidden=true},function(){});return}
+    if(ios&&inapp){
+      open('এই অ্যাপের ভেতরের ব্রাউজার থেকে রাখা যায় না। আগে Safari-তে খুলুন:',
+        ['উপরে বা নিচে <b>···</b> অথবা <b>↗</b> চিহ্নে চাপুন','<b>Open in Safari</b> (Safari-তে খুলুন) চাপুন','Safari-তে পেজ খুললে আবার <b>রাখুন</b> চাপুন']);
+    }else if(ios){
+      open('iPhone বা iPad-এ ৩টা ধাপ:',
+        ['স্ক্রিনের নিচে (iPad-এ উপরে) <b>শেয়ার বোতাম</b> চাপুন, যেটা একটা বাক্স থেকে উপরে তীর ↑','একটু নিচে নেমে <b>Add to Home Screen</b> (হোম স্ক্রিনে যোগ করুন) চাপুন। না দেখলে <b>View More</b> বা <b>আরও</b> চাপুন','উপরে ডানে <b>Add</b> চাপুন'],
+        'হোম স্ক্রিনের আইকন থেকে প্রথমবার খুললে আপনার ফোন নম্বর আর কোড দিয়ে আরেকবার লগইন করতে হবে।');
+    }else if(android&&inapp){
+      open('এই অ্যাপের ভেতরের ব্রাউজার থেকে রাখা যায় না। আগে Chrome-এ খুলুন:',
+        ['উপরে ডানে <b>⋮</b> (তিন ফোঁটা) চাপুন','<b>Open in Chrome</b> বা <b>ব্রাউজারে খুলুন</b> চাপুন','Chrome-এ পেজ খুললে আবার <b>রাখুন</b> চাপুন']);
+    }else if(samsung){
+      open('Samsung ব্রাউজারে ৩টা ধাপ:',
+        ['নিচে <b>☰</b> মেনু চাপুন','<b>Add page to</b> (পেজ যোগ করুন) চাপুন','<b>Home screen</b> (হোম স্ক্রিন) বেছে <b>Add</b> চাপুন']);
+    }else{
+      open('Chrome-এ ৩টা ধাপ:',
+        ['উপরে ডানে <b>⋮</b> (তিন ফোঁটা) চাপুন','<b>Add to Home screen</b> বা <b>Install app</b> (অ্যাপ ইনস্টল) চাপুন','<b>Install</b> বা <b>Add</b> চাপুন']);
+    }
+  });
+})();
   if('serviceWorker' in navigator && location.protocol==='https:'){
-    window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});
+    window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(function(r){r.update&&r.update()}).catch(function(){})});
   }
 })();
 </script>
