@@ -99,6 +99,8 @@ mark{background:rgba(255,210,31,.85);color:#14123a;border-radius:3px;padding:0 1
 .pwa .pt small{display:block;font-size:13px;color:var(--muted)}
 .pwa .pgo{font:inherit;font-size:15px;font-weight:700;background:var(--yellow);color:#14123a;border:0;border-radius:12px;padding:9px 14px;min-height:44px;cursor:pointer;flex:none}
 .pwa .px{font:inherit;font-size:22px;line-height:1;background:transparent;border:0;color:var(--muted);min-width:36px;min-height:44px;cursor:pointer;flex:none}
+.pglink{display:block;width:100%;margin:12px 0 0;font:inherit;font-size:14px;color:var(--cyan);background:transparent;border:1px dashed rgba(56,225,255,.5);border-radius:12px;padding:9px 10px;min-height:44px;cursor:pointer}
+.pglink[hidden]{display:none}
 .psheet{position:fixed;inset:0;z-index:60;background:rgba(3,5,25,.72);display:flex;align-items:flex-end;justify-content:center;padding:12px 12px calc(12px + env(safe-area-inset-bottom))}
 .psheet[hidden]{display:none}
 .psheet .pbox{width:100%;max-width:520px;background:#141a52;border:2px solid rgba(255,210,31,.6);border-radius:20px;padding:16px 16px 14px;box-shadow:0 -10px 40px rgba(0,0,0,.5)}
@@ -283,6 +285,7 @@ footer img{width:28px;height:28px;border-radius:50%;border:2px solid var(--yello
     <button class="copy" type="submit" id="gbtn">খুলুন</button>
     <div class="gerr" id="gerr"></div>
     <p class="gnote">এক লগইন সর্বোচ্চ ২টা ফোনে চলে। কোড কাউকে দেবেন না।</p>
+    <button class="pglink" id="pwaGate" type="button" hidden>📲 ফোনের হোম স্ক্রিনে অ্যাপের মতো রাখবেন? নিয়ম দেখুন</button>
   </form>
 </div>
 <div class="bgfx"><div class="glow g1"></div><div class="glow g2"></div></div>
@@ -1128,7 +1131,7 @@ function start(OBJ){
 (function(){
   var bar=document.getElementById('pwaBar'),go=document.getElementById('pwaGo'),x=document.getElementById('pwaX'),
       sheet=document.getElementById('pwaSheet'),steps=document.getElementById('pwaSteps'),sub=document.getElementById('pwaSub'),
-      note=document.getElementById('pwaNote'),ok=document.getElementById('pwaOk');
+      note=document.getElementById('pwaNote'),ok=document.getElementById('pwaOk'),gl=document.getElementById('pwaGate');
   if(!bar||!sheet)return;
   function st(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
   function standalone(){return (window.matchMedia&&(matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||matchMedia('(display-mode: minimal-ui)').matches))||navigator.standalone===true}
@@ -1140,17 +1143,17 @@ function start(OBJ){
   var samsung=/SamsungBrowser/i.test(ua);
   var deferred=null;
   function snoozed(){var t=+st('pm_pwa_x')||0;return Date.now()-t<3*864e5}
-  function show(){if(!standalone()&&!snoozed())bar.hidden=false}
+  function show(){if(standalone())return;if(gl)gl.hidden=false;if(!snoozed())bar.hidden=false}
   if(ios||android)show();
   window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;show()});
-  window.addEventListener('appinstalled',function(){deferred=null;bar.hidden=true;sheet.hidden=true;st('pm_pwa_on','1')});
+  window.addEventListener('appinstalled',function(){deferred=null;bar.hidden=true;if(gl)gl.hidden=true;sheet.hidden=true;st('pm_pwa_on','1')});
   x.addEventListener('click',function(){st('pm_pwa_x',String(Date.now()));bar.hidden=true});
   function open(subT,list,noteT){sub.textContent=subT;steps.innerHTML=list.map(function(s){return '<li>'+s+'</li>'}).join('');
     if(noteT){note.textContent=noteT;note.hidden=false}else note.hidden=true;sheet.hidden=false}
   function close(){sheet.hidden=true}
   ok.addEventListener('click',close);
   sheet.addEventListener('click',function(e){if(e.target===sheet)close()});
-  go.addEventListener('click',function(){
+  function doInstall(){
     if(deferred){var d=deferred;deferred=null;d.prompt();d.userChoice.then(function(c){if(c&&c.outcome==='accepted')bar.hidden=true},function(){});return}
     if(ios&&inapp){
       open('এই অ্যাপের ভেতরের ব্রাউজার থেকে রাখা যায় না। আগে Safari-তে খুলুন:',
@@ -1158,7 +1161,7 @@ function start(OBJ){
     }else if(ios){
       open('iPhone বা iPad-এ ৩টা ধাপ:',
         ['স্ক্রিনের নিচে (iPad-এ উপরে) <b>শেয়ার বোতাম</b> চাপুন, যেটা একটা বাক্স থেকে উপরে তীর ↑','একটু নিচে নেমে <b>Add to Home Screen</b> (হোম স্ক্রিনে যোগ করুন) চাপুন। না দেখলে <b>View More</b> বা <b>আরও</b> চাপুন','উপরে ডানে <b>Add</b> চাপুন'],
-        'হোম স্ক্রিনের আইকন থেকে প্রথমবার খুললে আপনার ফোন নম্বর আর কোড দিয়ে আরেকবার লগইন করতে হবে।');
+        'iPhone-এ আইকন থেকে খুলে ফোন নম্বর আর কোড দিয়ে লগইন করুন। সম্ভব হলে আগে আইকন বানিয়ে তারপর লগইন করুন, তাহলে আপনার ২টা ফোনের একটাই খরচ হবে।');
     }else if(android&&inapp){
       open('এই অ্যাপের ভেতরের ব্রাউজার থেকে রাখা যায় না। আগে Chrome-এ খুলুন:',
         ['উপরে ডানে <b>⋮</b> (তিন ফোঁটা) চাপুন','<b>Open in Chrome</b> বা <b>ব্রাউজারে খুলুন</b> চাপুন','Chrome-এ পেজ খুললে আবার <b>রাখুন</b> চাপুন']);
@@ -1169,7 +1172,9 @@ function start(OBJ){
       open('Chrome-এ ৩টা ধাপ:',
         ['উপরে ডানে <b>⋮</b> (তিন ফোঁটা) চাপুন','<b>Add to Home screen</b> বা <b>Install app</b> (অ্যাপ ইনস্টল) চাপুন','<b>Install</b> বা <b>Add</b> চাপুন']);
     }
-  });
+  }
+  go.addEventListener('click',doInstall);
+  if(gl)gl.addEventListener('click',doInstall);
 })();
   if('serviceWorker' in navigator && location.protocol==='https:'){
     window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(function(r){r.update&&r.update()}).catch(function(){})});
