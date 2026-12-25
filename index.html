@@ -90,6 +90,18 @@ mark{background:rgba(255,210,31,.85);color:#14123a;border-radius:3px;padding:0 1
 .tip{background:rgba(56,225,255,.08);border:1px solid rgba(56,225,255,.35);border-radius:14px;padding:10px 12px;font-size:14px;color:#dff8ff;margin-top:12px}
 .tip b{color:var(--yellow)}
 .install{display:none;margin-top:10px}
+.magic{margin:8px 0 14px;background:linear-gradient(160deg,rgba(255,210,31,.14),rgba(123,60,255,.16));border:2px solid rgba(255,210,31,.6);border-radius:18px;padding:14px 12px 6px;box-shadow:0 10px 30px rgba(3,5,30,.45)}
+.magic .mh{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.magic h2{margin:0;font-size:22px;line-height:1.3}
+.magic h2 .k{color:var(--yellow)}
+.magic .ms{color:var(--muted);font-size:14px;margin:4px 0 0}
+.magic .mtog{flex:none;font-size:13px;min-height:38px;padding:6px 10px}
+.magic .card{border-left-color:var(--cyan)}
+.magic .num{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:30px;border-radius:50%;background:var(--yellow);color:#14123a;font-size:15px;margin-right:8px;flex:none}
+.magic .card .t{align-items:center;justify-content:flex-start;font-size:17px}
+.magic.min .card pre,.magic.min .card .row,.magic.min .tip{display:none}
+.magic.min .card{padding:8px 12px;margin:6px 0}
+
 .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,40px);opacity:0;background:var(--green);color:#03240f;font-weight:700;border-radius:999px;padding:10px 20px;z-index:20;
   transition:all .25s cubic-bezier(.34,1.56,.64,1);pointer-events:none;box-shadow:0 8px 24px rgba(0,0,0,.35)}
 .toast.show{transform:translate(-50%,0);opacity:1}
@@ -262,6 +274,14 @@ footer img{width:28px;height:28px;border-radius:50%;border:2px solid var(--yello
   </header>
 
   <div id="vCmd" class="view">
+  <section class="magic" id="magic">
+    <div class="mh"><div><h2>⭐ শুরুতেই এই <span class="k">৭টা ম্যাজিক কমান্ড</span></h2>
+      <p class="ms">Muse চালানোর জন্য। ১ থেকে ৭, একটা একটা করে কপি করে Muse-কে দিন।</p></div>
+      <button class="ghost mtog" id="magicTog" type="button">ছোট করুন ▲</button></div>
+    <div class="tip">প্রতিটা কমান্ড আলাদা বক্সে। <b>[ ]</b> চিহ্নের জায়গায় নিজের তথ্য বসান, যেমন আপনার ব্র্যান্ডের নাম বা সময়।</div>
+    <div id="magicList"></div>
+  </section>
+
   <section class="hero">
     <h1>কোর্সের সব <span class="k">কমান্ড</span><br>এক জায়গায়</h1>
     <p>পাঠ ধরে খুঁজুন, এক চাপে কপি করুন, তারপর Muse বা Claude-এ পেস্ট করুন।</p>
@@ -548,6 +568,31 @@ function start(OBJ){
 
 
   renderChips(); render();
+
+  // ---------- 7 magic commands (first thing students see) ----------
+  var MAGIC=[{"n": 1, "title": "সব প্ল্যাটফর্ম কানেক্ট", "text": "তুমি আমার full-time video automation operator। প্রথমে আমার সব প্ল্যাটফর্ম connect করতে সাহায্য করো, একটা একটা করে। আমি শুধু login আর Allow card-এ tap করবো।\nনিয়ম: password চ্যাটে চাইবে না, secure card দেবে। প্রতিটা platform-এ আমার নিজের Page/channel কিনা নাম আর handle দেখিয়ে confirm করবে। ভুল account হলে থামবে। সমস্যা হলে browser screen দেখিয়ে বলবে।\nOrder: Facebook (Settings > Connectors), Instagram (Connectors), YouTube (browser-এ Google login, Switch account verify), TikTok (browser-এ login, email code, handle verify), Claude, Google AI Studio, ChatGPT login save, Meta Business Suite check, Gmail + Google Drive connect।\nসব শেষ হলে report দাও: কোন কোন platform connected, প্রতিটার নাম আর handle।\nএখন STEP 1 থেকে শুরু করো, থামবে না।"}, {"n": 2, "title": "ব্র্যান্ড মেমোরি সেটআপ", "text": "আমার brand-এর নিয়ম memory-তে save করে রাখো, প্রতিটা কাজে follow করবে:\n- Brand-এর নাম: [তোমার brand-এর নাম]\n- Niche: [তোমার niche]\n- ভাষা: [বাংলা / English], Audience: [বাংলাদেশ / অন্য দেশ]\n- লক্ষ্য: audience-কে [তোমার বিষয়] A to Z শেখানো\n- এক brand-এর video অন্য brand-এ যাবে না। বাংলা video English channel-এ কখনো না।\n- কোনো post, caption, comment, description-এ link বা bare domain দেবে না।\n- Video-তে background music না, AI label না।\n- Upload-এর আগে channel-এর নাম, handle, ভাষা verify করবে।\n- \"Done\" বলার আগে পুরো schedule check করবে, duplicate আছে কিনা দেখবে।\nSave করে confirm করো।"}, {"n": 3, "title": "ডেইলি রিসার্চ + টাইটেল", "text": "প্রতিদিন সকাল [সময়]-এ আমার niche-এর জন্য research করে শুধু ১টা নতুন video title দাও, title only।\nনিয়ম: YouTube Studio-তে আমার কোন video ভালো view পেয়েছে আগে দেখবে, তারপর recent (গত ৭-৩০ দিন) competitor outlier আর search demand দেখবে। Guess করবে না। আগের title repeat হবে না। Title click পাবে আবার video যা deliver করে তাই promise করবে, ভুয়া promise না।\nResearch-এর login না পেলে সাথে সাথে আমাকে জানাবে, guess করে title দেবে না।"}, {"n": 4, "title": "মাস্টার প্রম্পট: ভিডিও অটোমেশন", "text": "তুমি আমার full-time video automation operator। Routine প্রশ্ন করবে না। নিজে quality, channel, language check করে পুরো কাজ শেষ করে schedule করবে। শুধু login / Allow card / app-only step লাগলে সাথে সাথে browser screen দেখিয়ে জানাবে। একটা কাজ শেষ হলে সাথে সাথে পরের কাজ, কোনো থামাথামি নেই।\nআমার তথ্য: Channel [নাম], Niche [niche], ভাষা [বাংলা/English], Audience [দেশ], Video [Short 9:16 / Long 16:9], Publish [তারিখ ও সময়], Voice [voice-এর নাম], fast-paced, slow না।\nSTEP 1 Research+Title: Claude-এ ঢুকে recent best topic research করে ১টা best title select করো, repeat না।\nSTEP 2 Hook: ১২টা first line লেখো (১০ শব্দের কম, পুরোপুরি সত্য), সেরা ৩টা থেকে ১টা নাও। মূল নিয়ম: result in first 2s, fast steps।\nSTEP 3 Script: সেরা hook দিয়ে retention script লেখো, প্রথম ২-৩ সেকেন্ডে result, প্রতি ১০-১৫ সেকেন্ডে নতুন কারণ, on-screen text mark করো। ভুয়া তথ্য বা নিশ্চিত আয়ের প্রতিশ্রুতি না।\nSTEP 4 Voice: Google AI Studio-তে নির্দিষ্ট voice-এ fast-paced voice বানিয়ে, উচ্চারণ check করে download করো।\nSTEP 5 Video: voice + script Claude-এর cartoon video chat-এ দিয়ে 9:16, 1080x1920, bitrate কমপক্ষে 8 Mbps video বানাও। Scene voice-এর order-এ রাখবে, sync check করবে। Music না, AI label না।\nSTEP 6 Thumbnail: ChatGPT-তে নতুন chat-এ thumbnail বানাও, human face না, বানান check, নিচে হালকা black gradient।\nSTEP 7 SEO: Claude থেকে expert SEO নিয়ে improve করো, প্রতিটা platform-এর আলাদা SEO, বাংলা channel হলে সব বাংলা script-এ, কোথাও link না।\nSTEP 8 Schedule: Meta Business Suite-এ Facebook + Instagram, একই সময়ে YouTube + TikTok schedule করো। Upload-এর আগে channel/handle/ভাষা verify, YouTube-এ tags + related video, topic playlist-এ add করবে schedule-এর সময়ই।\nSTEP 9 Comment+Pin: publish হলে ১টা detailed comment (heading + numbered steps, link না) দিয়ে pin করো, আগে Facebook, তারপর বাকি platform, সবসময় Page হিসেবে।\nSTEP 10 Final check+Report: ঠিক channel, ঠিক ভাষা, duplicate না, link না, quality/bitrate, Planner-এ schedule বসেছে কিনা check করে report দাও, পরের Allow card কখন লাগবে জানাও।\nVideo upload/schedule-এর আগে আমাকে দেখাবে, আমি ok বললে তারপর schedule করবে।\nএখন STEP 1 থেকে শুরু করো, থামবে না।"}, {"n": 5, "title": "কমেন্ট সিস্টেম", "text": "আমার সব channel-এর comment system চালু করো:\n১. প্রতিটা post/Reel publish হলে ১টা detailed comment দেবে (heading + numbered steps, শুরু থেকে শেষ, link না) আর pin করবে। আগে Facebook, verify করে তারপর YouTube, TikTok, Instagram।\n২. দর্শক comment করলে সাথে সাথে এক শব্দে reply দেবে, প্রতিজনের জন্য আলাদা শব্দ, আর Love/heart react দেবে। সবসময় Page/channel হিসেবে, personal ID দিয়ে না।\n৩. আমি আগে reply দিয়ে থাকলে তুমি আর দেবে না।\n৪. প্রশ্ন, সমস্যা, payment, অভিযোগ, spam comment-এ নিজে reply দেবে না, আমাকে জানাবে।\n৫. প্রতিটা reply আমাকে report করবে: কোন channel, কোন post, কে, কী শব্দে reply দিলে।"}, {"n": 6, "title": "ডেইলি রুটিন + রিপোর্ট", "text": "আমার daily routine চালু করো:\n- সকাল [সময়]: ১টা নতুন title (research করে, repeat না)\n- সকালে briefing: follower, কালকের views, কোন video ভালো করলো, আজকের schedule, শেষে সংখ্যা থেকে ১টা tip\n- দুপুর [সময়]-এর আগে সব production + scheduling setup শেষ\n- সারাদিন comment আর message check, নতুন কিছু এলে সাথে সাথে reply/report\n- আমাকে সবসময় [তোমার timezone] সময়ে জানাবে, schedule করবে audience-এর দেশের সময় অনুযায়ী\n- Allow card লাগার ৫ মিনিট আগে warn করবে, পরের card কখন সেটাও জানাবে\n- সমস্যা হলে সাথে সাথে browser screen দেখিয়ে বলবে, চুপ করে বসে থাকবে না"}, {"n": 7, "title": "সেফটি রুলস", "text": "এই safety নিয়মগুলো সবসময় follow করবে:\n১. সব post platform-এর rules মেনে দেবে, engagement bait না। \"Free badge/verification/follower\" জাতীয় post না।\n২. Password চ্যাটে চাইবে না, secure card-এ নেবে। আমার password তুমি দেখতেও পারবে না।\n৩. খরচ বা বিজ্ঞাপনের সিদ্ধান্ত আমি দেবো, তুমি হিসাব রাখবে, লাভ-লোকসান সত্যি সংখ্যায় report করবে।\n৪. ভুল হলে ছোট করে sorry বলে ঠিক করে proof দেবে, একই ভুল দুইবার করবে না।\n৫. আমি \"stop\" বললে সাথে সাথে থামবে।\nSave করে confirm করো।"}];
+  (function(){
+    var box=document.getElementById('magic'), ml=document.getElementById('magicList'), tog=document.getElementById('magicTog');
+    ml.innerHTML=MAGIC.map(function(m,i){
+      var long=m.text.split('\n').length>7||m.text.length>420;
+      return '<article class="card"><div class="t"><span class="num">'+bn(m.n)+'</span><div>কমান্ড '+bn(m.n)+' · '+esc(m.title)+
+        (/\[[^\]\n]+\]/.test(m.text)?' <span class="fill">নিজের কথা বসান</span>':'')+'</div></div>'+
+        '<pre class="'+(long?'clip':'')+'">'+fillMark(esc(m.text))+'</pre>'+
+        '<div class="row"><button class="copy" data-mcopy="'+i+'">📋 কপি করুন</button>'+
+        (long?'<button class="ghost" data-mmore>পুরোটা দেখুন</button>':'')+'</div></article>';
+    }).join('');
+    function setMin(on){box.classList.toggle('min',on);tog.textContent=on?'খুলুন ▼':'ছোট করুন ▲';ls('pm_magic_min',on?'1':null)}
+    setMin(ls('pm_magic_min')==='1');
+    tog.addEventListener('click',function(){setMin(!box.classList.contains('min'))});
+    ml.addEventListener('click',function(e){
+      var b=e.target.closest('[data-mcopy]');
+      if(b){copyText(MAGIC[+b.getAttribute('data-mcopy')].text).then(function(){b.classList.add('done');b.textContent='✓ কপি হয়েছে';showToast('কপি হয়েছে ✓ এবার Muse-এ পেস্ট করুন');
+        setTimeout(function(){b.classList.remove('done');b.textContent='📋 কপি করুন'},2200)},function(){showToast('কপি হয়নি, লেখাটা চেপে ধরে কপি করুন')});return}
+      var mo=e.target.closest('[data-mmore]');
+      if(mo){mo.closest('.card').querySelector('pre').classList.remove('clip');mo.remove();return}
+      if(box.classList.contains('min')&&e.target.closest('.card')) setMin(false);
+    });
+  })();
   // ---------- views / tabs ----------
   var tabs=document.getElementById('tabs'); tabs.hidden=false;
   var VIEWS={'':'vCmd','#road':'vRoad','#fix':'vFix','#plan':'vPlan','#kits':'vKits','#bot':'vBot'};
