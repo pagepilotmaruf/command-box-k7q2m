@@ -62,8 +62,8 @@ header.top{display:flex;align-items:center;gap:10px;padding:14px 2px 6px}
 .chip{flex:none;font:inherit;font-size:14.5px;color:#fff;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer;white-space:nowrap}
 .chip.on{background:var(--yellow);color:#14123a;border-color:var(--yellow)}
 .chip .n{opacity:.7;font-size:12.5px;margin-left:4px}
-.seg{display:flex;gap:6px;margin-top:10px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:4px}
-.seg button{flex:1;font:inherit;font-size:14px;color:#fff;background:transparent;border:0;border-radius:10px;padding:8px 4px;cursor:pointer;min-height:40px}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:4px}
+.seg button{flex:1 1 30%;font:inherit;font-size:14px;color:#fff;background:transparent;border:0;border-radius:10px;padding:8px 4px;cursor:pointer;min-height:40px}
 .seg button.on{background:var(--cyan);color:#0b0f2e}
 .seg button .n{display:block;font-size:12px;opacity:.75}
 .more{display:block;width:100%;margin:14px 0 30px}
@@ -101,6 +101,7 @@ header.top{display:flex;align-items:center;gap:10px;padding:14px 2px 6px}
 @keyframes pop{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
 .card .t{font-size:15.5px;display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
 .card .ctx{color:var(--muted);font-size:13.5px;margin-top:2px}
+.card .skhow{margin-top:10px;font-size:12.5px}
 .card pre{font:inherit;font-weight:500;font-size:15.5px;white-space:pre-wrap;word-break:break-word;margin:10px 0 10px;background:rgba(5,8,38,.55);
   border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:10px 12px;color:#f3f4ff;max-height:none}
 .card pre.clip{max-height:230px;overflow:hidden;position:relative;-webkit-mask-image:linear-gradient(180deg,#000 75%,transparent);mask-image:linear-gradient(180deg,#000 75%,transparent)}
@@ -340,7 +341,7 @@ footer img{width:28px;height:28px;border-radius:50%;border:2px solid var(--yello
   <section class="hero">
     <h1>কোর্সের সব <span class="k">কমান্ড</span><br>এক জায়গায়</h1>
     <p>পাঠ ধরে খুঁজুন, এক চাপে কপি করুন, তারপর Muse বা Claude-এ পেস্ট করুন।</p>
-    <div class="libnote">✨ <b>নতুন: কমান্ড লাইব্রেরি</b><br>হুক, স্ক্রিপ্ট, থাম্বনেইল, ভয়েস, SEO, ক্যাপশন, পেজ গ্রোথ, কার্টুন, ক্লায়েন্টের কাজ, ভুল ঠিক করা সহ ১৬ বিভাগে নতুন কমান্ড। নিচে "লাইব্রেরি" চাপুন।<br>🖼️ <b>নতুন: ChatGPT-এ ছবি বানানোর মাস্টার প্রম্পট</b><br>নিজের ছবি বদলানো, প্রোফাইল ছবি, উৎসব, থাম্বনেইল, লোগো, প্রোডাক্ট সহ ১৬ বিভাগ। নিচে "ছবি" চাপুন।</div>
+    <div class="libnote">✨ <b>নতুন: কমান্ড লাইব্রেরি</b><br>হুক, স্ক্রিপ্ট, থাম্বনেইল, ভয়েস, SEO, ক্যাপশন, পেজ গ্রোথ, কার্টুন, ক্লায়েন্টের কাজ, ভুল ঠিক করা সহ ১৬ বিভাগে নতুন কমান্ড। নিচে "লাইব্রেরি" চাপুন।<br>🖼️ <b>নতুন: ChatGPT-এ ছবি বানানোর মাস্টার প্রম্পট</b><br>নিজের ছবি বদলানো, প্রোফাইল ছবি, উৎসব, থাম্বনেইল, লোগো, প্রোডাক্ট সহ ১৬ বিভাগ। নিচে "ছবি" চাপুন।<br>🎬 <b>নতুন: এআই ভিডিও প্রম্পট</b><br>প্রোডাক্ট অ্যাড, সিনেমাটিক, কার্টুন, নিজের ছবি নড়ানো, বি-রোল, আর একই কার্টুন চরিত্র পুরো গল্পে ধরে রাখার প্যাক। নিচে "ভিডিও" চাপুন।<br>🧩 <b>নতুন: Claude স্কিল লাইব্রেরি</b><br>রেডি স্কিল, প্রতিটার ZIP নামিয়ে Claude-এ আপলোড করুন। নিচে "স্কিল" চাপুন।</div>
     <div class="stats"><span class="stat"><b id="sPrompts">০</b>টা কমান্ড</span><span class="stat"><b id="sLessons">০</b>টা পাঠ</span><span class="stat">ইন্টারনেট ছাড়াও চলে</span></div>
     <div class="tip"><b>[ ]</b> চিহ্নের জায়গায় নিজের কথা বসাবেন, যেমন আপনার পেজের নাম বা টপিক। বাকি লেখা যেমন আছে তেমন রাখুন।</div>
     <a class="rnudge" id="roadnudge" href="#road" hidden>🗺️ <b>নতুন: নিজের ৩০ দিনের রোডম্যাপ</b><br>৫টা প্রশ্নের উত্তর দিন, কোন দিন কোন পাঠ আর কমান্ড, সাজিয়ে দেব →</a>
@@ -352,7 +353,7 @@ footer img{width:28px;height:28px;border-radius:50%;border:2px solid var(--yello
       <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="খুঁজুন: হুক, থাম্বনেইল, ভয়েস, পাঠ ১৫…" aria-label="কমান্ড খুঁজুন">
       <button class="clr" id="clr" aria-label="মুছুন">×</button>
     </div>
-    <div class="seg" id="seg"><button type="button" data-s="all" class="on">সব<span class="n" id="segAll"></span></button><button type="button" data-s="course">কোর্স<span class="n" id="segCourse"></span></button><button type="button" data-s="lib">✨ লাইব্রেরি<span class="n" id="segLib">আসছে…</span></button><button type="button" data-s="img">🖼️ ছবি<span class="n" id="segImg">আসছে…</span></button></div>
+    <div class="seg" id="seg"><button type="button" data-s="all" class="on">সব<span class="n" id="segAll"></span></button><button type="button" data-s="course">কোর্স<span class="n" id="segCourse"></span></button><button type="button" data-s="lib">✨ লাইব্রেরি<span class="n" id="segLib">আসছে…</span></button><button type="button" data-s="img">🖼️ ছবি<span class="n" id="segImg">আসছে…</span></button><button type="button" data-s="vid">🎬 ভিডিও<span class="n" id="segVid">আসছে…</span></button><button type="button" data-s="skill">🧩 স্কিল<span class="n" id="segSkill">আসছে…</span></button></div>
     <div class="chips" id="chips"></div>
     <div class="result" id="result"></div>
   </div>
@@ -478,7 +479,7 @@ var ERR={bad:'কোডটা মিলছে না। আপনাকে দ�
   net:'ইন্টারনেট পাওয়া যাচ্ছে না। নেট চালু করে আবার চাপুন।'};
 var started=false;
 function showGate(msg){gform.classList.remove('loading');gate.classList.remove('hide');gbtn.disabled=false;gbtn.textContent='খুলুন';gerr.textContent=msg||''}
-function signOut(msg){ls(TOK,null);ls(CACHE,null);ls(NAME,null);ls('pm_road',null);ls('pm_road_dirty',null);ls('pm_kits',null);ls('pm_lib',null);ls('pm_lib_ver',null);ls('pm_img',null);ls('pm_img_ver',null);if(msg)ls(MSG,msg);location.reload()}
+function signOut(msg){ls(TOK,null);ls(CACHE,null);ls(NAME,null);ls('pm_road',null);ls('pm_road_dirty',null);ls('pm_kits',null);ls('pm_lib',null);ls('pm_lib_ver',null);ls('pm_img',null);ls('pm_img_ver',null);ls('pm_more',null);ls('pm_more_ver',null);if(msg)ls(MSG,msg);location.reload()}
 function openBox(data,name){
   if(name){ls(NAME,name)}
   var w=document.getElementById('who'); if(w&&ls(NAME))w.textContent=ls(NAME);
@@ -524,14 +525,14 @@ function start(OBJ){
   function saveFavs(){try{localStorage.setItem(FAV_KEY,JSON.stringify(favs))}catch(e){}}
 
   // flatten (course modules + library modules, library comes from cb_lib and is cached on the phone)
-  var BASE=DATA, LIB=[], IMG=[];
-  var all=[], byId={}, totalLessons=0, nCourse=0, nLib=0, nImg=0;
+  var BASE=DATA, LIB=[], IMG=[], MORE=[];
+  var all=[], byId={}, totalLessons=0, nCourse=0, nLib=0, nImg=0, nVid=0, nSkill=0;
   function rebuildAll(){
-    DATA=BASE.concat(LIB,IMG); all=[]; byId={}; totalLessons=0; nCourse=0; nLib=0; nImg=0;
+    DATA=BASE.concat(LIB,IMG,MORE); all=[]; byId={}; totalLessons=0; nCourse=0; nLib=0; nImg=0; nVid=0; nSkill=0;
     DATA.forEach(function(m){ m.lessons.forEach(function(l){ if(!m.lib) totalLessons++;
       l.prompts.forEach(function(p){
         var it={m:m,l:l,p:p,hay:norm([p.text,p.title,p.context,l.title,l.label,m.label,m.name].join(' '))};
-        all.push(it); byId[p.id]=it; if(m.img) nImg++; else if(m.lib) nLib++; else nCourse++;
+        all.push(it); byId[p.id]=it; if(m.skill) nSkill++; else if(m.vid) nVid++; else if(m.img) nImg++; else if(m.lib) nLib++; else nCourse++;
       });
     });});
     document.getElementById('sPrompts').textContent=bn(all.length);
@@ -540,18 +541,20 @@ function start(OBJ){
     document.getElementById('segCourse').textContent=bn(nCourse);
     if(LIB.length) document.getElementById('segLib').textContent=bn(nLib);
     if(IMG.length) document.getElementById('segImg').textContent=bn(nImg);
+    if(MORE.length){ document.getElementById('segVid').textContent=bn(nVid); document.getElementById('segSkill').textContent=bn(nSkill); }
   }
   try{var lc=JSON.parse(ls('pm_lib')||'null'); if(lc&&lc.length) LIB=lc}catch(e){}
   try{var ic=JSON.parse(ls('pm_img')||'null'); if(ic&&ic.length) IMG=ic}catch(e){}
+  try{var mc=JSON.parse(ls('pm_more')||'null'); if(mc&&mc.length) MORE=mc}catch(e){}
   rebuildAll();
 
   var state={src:'all',mod:'all',q:''};
-  function srcOk(m){ if(state.src==='all')return true; if(state.src==='img')return !!m.img; if(state.src==='lib')return !!m.lib&&!m.img; return !m.lib }
+  function srcOk(m){ if(state.src==='all')return true; if(state.src==='img')return !!m.img; if(state.src==='vid')return !!m.vid; if(state.src==='skill')return !!m.skill; if(state.src==='lib')return !!m.lib&&!m.img&&!m.vid&&!m.skill; return !m.lib }
   var chipsEl=document.getElementById('chips');
   function chipHTML(id,label,n){return '<button class="chip'+(state.mod===id?' on':'')+'" data-m="'+id+'">'+esc(label)+(n!=null?'<span class="n">'+bn(n)+'</span>':'')+'</button>'}
   function renderChips(){
     var favN=Object.keys(favs).filter(function(k){return byId[k]&&srcOk(byId[k].m)}).length;
-    var tot=state.src==='all'?all.length:(state.src==='lib'?nLib:(state.src==='img'?nImg:nCourse));
+    var tot=state.src==='all'?all.length:(state.src==='lib'?nLib:(state.src==='img'?nImg:(state.src==='vid'?nVid:(state.src==='skill'?nSkill:nCourse))));
     var h=chipHTML('all','সব',tot)+chipHTML('fav','★ প্রিয়',favN);
     DATA.forEach(function(m){ if(!srcOk(m))return; var n=0;m.lessons.forEach(function(l){n+=l.prompts.length});h+=chipHTML(m.id,m.lib?(m.icon?m.icon+' ':'')+m.name:m.label+': '+m.name,n)});
     chipsEl.innerHTML=h;
@@ -578,15 +581,15 @@ function start(OBJ){
   function cardHTML(it){
     var p=it.p;
     var long=p.text.split('\n').length>9 || p.text.length>520;
-    var hasFill=/\[[^\]\n]+\]/.test(p.text);
+    var isSk=!!p.skill, hasFill=!isSk&&/\[[^\]\n]+\]/.test(p.text);
     return '<article class="card" data-id="'+p.id+'">'+
       '<div class="t"><div>'+hl(p.title,terms)+(hasFill?' <span class="fill">নিজের কথা বসান</span>':'')+'</div>'+
       '<button class="star'+(favs[p.id]?' on':'')+'" data-star="'+p.id+'" aria-label="প্রিয়তে রাখুন">'+(favs[p.id]?'★':'☆')+'</button></div>'+
       (p.context?'<div class="ctx">'+hl(p.context,terms)+'</div>':'')+
       '<pre class="'+(long&&!terms.length?'clip':'')+'">'+fillMark(hl(p.text,terms))+'</pre>'+
-      '<div class="row"><button class="copy" data-copy="'+p.id+'">📋 কপি করুন</button>'+
+      '<div class="row">'+(isSk?'<button class="copy" data-zip="'+p.id+'">⬇️ ZIP ডাউনলোড</button>':'')+'<button class="'+(isSk?'ghost':'copy')+'" data-copy="'+p.id+'">📋 কপি করুন</button>'+
       (hasFill?'<button class="ghost fillbtn" data-fill="'+p.id+'">✏️ ঘর পূরণ করুন</button>':'')+
-      (long&&!terms.length?'<button class="ghost" data-more="'+p.id+'">পুরোটা দেখুন</button>':'')+'</div></article>';
+      (long&&!terms.length?'<button class="ghost" data-more="'+p.id+'">পুরোটা দেখুন</button>':'')+'</div>'+(isSk?'<div class="ctx skhow">কম্পিউটার বা ফোনের ব্রাউজারে claude.ai খুলে Settings → Capabilities → Skills → Upload skill-এ এই ZIP দিন।</div>':'')+'</article>';
   }
   function appendPage(){
     var end=Math.min(matches.length,shownN+PAGE), html='';
@@ -635,6 +638,14 @@ function start(OBJ){
     Array.prototype.forEach.call(this.querySelectorAll('[data-s]'),function(x){x.classList.toggle('on',x===b)});
     renderChips(); render(); window.scrollTo({top:document.querySelector('.sticky').offsetTop-2,behavior:'smooth'});
   });
+  function loadMore(){ // video prompts + Claude skills, downloaded once and when they change
+    var t=ls(TOK); if(!t) return;
+    rpc('cb_more',{p_token:t,p_ver:MORE.length?(ls('pm_more_ver')||''):''}).then(function(j){
+      if(!j||!j.ok||j.same||!j.data) return;
+      MORE=j.data; try{ls('pm_more',JSON.stringify(j.data));ls('pm_more_ver',j.ver)}catch(e){}
+      rebuildAll(); renderChips(); render();
+    },function(){});
+  }
   function loadImg(){ // image prompts, downloaded once and when they change
     var t=ls(TOK); if(!t) return;
     rpc('cb_imgs',{p_token:t,p_ver:IMG.length?(ls('pm_img_ver')||''):''}).then(function(j){
@@ -662,7 +673,31 @@ function start(OBJ){
     return new Promise(function(res,rej){var ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';
       document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,t.length);var ok=false;try{ok=document.execCommand('copy')}catch(e){}document.body.removeChild(ta);ok?res():rej()});
   }
+  var CRCT=null;
+  function crc32(u){ if(!CRCT){CRCT=[];for(var n=0;n<256;n++){var c=n;for(var k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;CRCT[n]=c>>>0}}
+    var c=0xFFFFFFFF; for(var i=0;i<u.length;i++)c=CRCT[(c^u[i])&255]^(c>>>8); return (c^0xFFFFFFFF)>>>0 }
+  function makeZip(files){ // files: [{name, data(Uint8Array)}]
+    var parts=[], cen=[], off=0, enc=new TextEncoder();
+    function u16(v){return [v&255,(v>>>8)&255]} function u32(v){return [v&255,(v>>>8)&255,(v>>>16)&255,(v>>>24)&255]}
+    files.forEach(function(f){ var nm=enc.encode(f.name), d=f.data, c=crc32(d);
+      var lh=[].concat([0x50,0x4b,3,4],u16(20),u16(0x0800),u16(0),u16(0),u16(0x21),u32(c),u32(d.length),u32(d.length),u16(nm.length),u16(0));
+      parts.push(new Uint8Array(lh),nm,d);
+      cen.push([].concat([0x50,0x4b,1,2],u16(20),u16(20),u16(0x0800),u16(0),u16(0),u16(0x21),u32(c),u32(d.length),u32(d.length),u16(nm.length),u16(0),u16(0),u16(0),u16(0),u32(f.dir?16:0),u32(off)),nm);
+      off+=lh.length+nm.length+d.length; });
+    var cs=0; cen.forEach(function(x){var a=Array.isArray(x)?new Uint8Array(x):x; parts.push(a); cs+=a.length});
+    parts.push(new Uint8Array([].concat([0x50,0x4b,5,6],u16(0),u16(0),u16(files.length),u16(files.length),u32(cs),u32(off),u16(0))));
+    return new Blob(parts,{type:'application/zip'});
+  }
+  function skillZip(p){ var enc=new TextEncoder();
+    return makeZip([{name:p.skill+'/',data:new Uint8Array(0),dir:1},{name:p.skill+'/SKILL.md',data:enc.encode(p.text)}]); }
+  window.__skillZip=skillZip;
   list.addEventListener('click',function(e){
+    var z=e.target.closest('[data-zip]');
+    if(z){ var sp=byId[z.getAttribute('data-zip')].p;
+      try{ var url=URL.createObjectURL(skillZip(sp)), a=document.createElement('a'); a.href=url; a.download=sp.skill+'.zip';
+        document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){URL.revokeObjectURL(url)},4000);
+        showToast('ZIP নামানো হলো ✓ এবার Claude-এ আপলোড করুন'); }catch(er){ showToast('ZIP নামানো গেল না, কপি করে নিন'); }
+      return }
     var b=e.target.closest('[data-copy]');
     if(b){var p=byId[b.getAttribute('data-copy')].p;
       copyText(p.text).then(function(){b.classList.add('done');b.textContent='✓ কপি হয়েছে';showToast('কপি হয়েছে ✓ এবার পেস্ট করুন');
@@ -685,7 +720,7 @@ function start(OBJ){
   totop.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
 
 
-  renderChips(); render(); loadLib(); setTimeout(loadImg,400);
+  renderChips(); render(); loadLib(); setTimeout(loadImg,400); setTimeout(loadMore,900);
 
   // ---------- 7 magic commands (first thing students see) ----------
   var MAGIC=[{"n": 1, "title": "সব প্ল্যাটফর্ম কানেক্ট", "text": "তুমি আমার full-time video automation operator। প্রথমে আমার সব প্ল্যাটফর্ম connect করতে সাহায্য করো, একটা একটা করে। আমি শুধু login আর Allow card-এ tap করবো।\nনিয়ম: password চ্যাটে চাইবে না, secure card দেবে। প্রতিটা platform-এ আমার নিজের Page/channel কিনা নাম আর handle দেখিয়ে confirm করবে। ভুল account হলে থামবে। সমস্যা হলে browser screen দেখিয়ে বলবে।\nOrder: Facebook (Settings > Connectors), Instagram (Connectors), YouTube (browser-এ Google login, Switch account verify), TikTok (browser-এ login, email code, handle verify), Claude, Google AI Studio, ChatGPT login save, Meta Business Suite check, Gmail + Google Drive connect।\nসব শেষ হলে report দাও: কোন কোন platform connected, প্রতিটার নাম আর handle।\nএখন STEP 1 থেকে শুরু করো, থামবে না।"}, {"n": 2, "title": "ব্র্যান্ড মেমোরি সেটআপ", "text": "আমার brand-এর নিয়ম memory-তে save করে রাখো, প্রতিটা কাজে follow করবে:\n- Brand-এর নাম: [তোমার brand-এর নাম]\n- Niche: [তোমার niche]\n- ভাষা: [বাংলা / English], Audience: [বাংলাদেশ / অন্য দেশ]\n- লক্ষ্য: audience-কে [তোমার বিষয়] A to Z শেখানো\n- এক brand-এর video অন্য brand-এ যাবে না। বাংলা video English channel-এ কখনো না।\n- কোনো post, caption, comment, description-এ link বা bare domain দেবে না।\n- Video-তে background music না, AI label না।\n- Upload-এর আগে channel-এর নাম, handle, ভাষা verify করবে।\n- \"Done\" বলার আগে পুরো schedule check করবে, duplicate আছে কিনা দেখবে।\nSave করে confirm করো।"}, {"n": 3, "title": "ডেইলি রিসার্চ + টাইটেল", "text": "প্রতিদিন সকাল [সময়]-এ আমার niche-এর জন্য research করে শুধু ১টা নতুন video title দাও, title only।\nনিয়ম: YouTube Studio-তে আমার কোন video ভালো view পেয়েছে আগে দেখবে, তারপর recent (গত ৭-৩০ দিন) competitor outlier আর search demand দেখবে। Guess করবে না। আগের title repeat হবে না। Title click পাবে আবার video যা deliver করে তাই promise করবে, ভুয়া promise না।\nResearch-এর login না পেলে সাথে সাথে আমাকে জানাবে, guess করে title দেবে না।"}, {"n": 4, "title": "মাস্টার প্রম্পট: ভিডিও অটোমেশন", "text": "তুমি আমার full-time video automation operator। Routine প্রশ্ন করবে না। নিজে quality, channel, language check করে পুরো কাজ শেষ করে schedule করবে। শুধু login / Allow card / app-only step লাগলে সাথে সাথে browser screen দেখিয়ে জানাবে। একটা কাজ শেষ হলে সাথে সাথে পরের কাজ, কোনো থামাথামি নেই।\nআমার তথ্য: Channel [নাম], Niche [niche], ভাষা [বাংলা/English], Audience [দেশ], Video [Short 9:16 / Long 16:9], Publish [তারিখ ও সময়], Voice [voice-এর নাম], fast-paced, slow না।\nSTEP 1 Research+Title: Claude-এ ঢুকে recent best topic research করে ১টা best title select করো, repeat না।\nSTEP 2 Hook: ১২টা first line লেখো (১০ শব্দের কম, পুরোপুরি সত্য), সেরা ৩টা থেকে ১টা নাও। মূল নিয়ম: result in first 2s, fast steps।\nSTEP 3 Script: সেরা hook দিয়ে retention script লেখো, প্রথম ২-৩ সেকেন্ডে result, প্রতি ১০-১৫ সেকেন্ডে নতুন কারণ, on-screen text mark করো। ভুয়া তথ্য বা নিশ্চিত আয়ের প্রতিশ্রুতি না।\nSTEP 4 Voice: Google AI Studio-তে নির্দিষ্ট voice-এ fast-paced voice বানিয়ে, উচ্চারণ check করে download করো।\nSTEP 5 Video: voice + script Claude-এর cartoon video chat-এ দিয়ে 9:16, 1080x1920, bitrate কমপক্ষে 8 Mbps video বানাও। Scene voice-এর order-এ রাখবে, sync check করবে। Music না, AI label না।\nSTEP 6 Thumbnail: ChatGPT-তে নতুন chat-এ thumbnail বানাও, human face না, বানান check, নিচে হালকা black gradient।\nSTEP 7 SEO: Claude থেকে expert SEO নিয়ে improve করো, প্রতিটা platform-এর আলাদা SEO, বাংলা channel হলে সব বাংলা script-এ, কোথাও link না।\nSTEP 8 Schedule: Meta Business Suite-এ Facebook + Instagram, একই সময়ে YouTube + TikTok schedule করো। Upload-এর আগে channel/handle/ভাষা verify, YouTube-এ tags + related video, topic playlist-এ add করবে schedule-এর সময়ই।\nSTEP 9 Comment+Pin: publish হলে ১টা detailed comment (heading + numbered steps, link না) দিয়ে pin করো, আগে Facebook, তারপর বাকি platform, সবসময় Page হিসেবে।\nSTEP 10 Final check+Report: ঠিক channel, ঠিক ভাষা, duplicate না, link না, quality/bitrate, Planner-এ schedule বসেছে কিনা check করে report দাও, পরের Allow card কখন লাগবে জানাও।\nVideo upload/schedule-এর আগে আমাকে দেখাবে, আমি ok বললে তারপর schedule করবে।\nএখন STEP 1 থেকে শুরু করো, থামবে না।"}, {"n": 5, "title": "কমেন্ট সিস্টেম", "text": "আমার সব channel-এর comment system চালু করো:\n১. প্রতিটা post/Reel publish হলে ১টা detailed comment দেবে (heading + numbered steps, শুরু থেকে শেষ, link না) আর pin করবে। আগে Facebook, verify করে তারপর YouTube, TikTok, Instagram।\n২. দর্শক comment করলে সাথে সাথে এক শব্দে reply দেবে, প্রতিজনের জন্য আলাদা শব্দ, আর Love/heart react দেবে। সবসময় Page/channel হিসেবে, personal ID দিয়ে না।\n৩. আমি আগে reply দিয়ে থাকলে তুমি আর দেবে না।\n৪. প্রশ্ন, সমস্যা, payment, অভিযোগ, spam comment-এ নিজে reply দেবে না, আমাকে জানাবে।\n৫. প্রতিটা reply আমাকে report করবে: কোন channel, কোন post, কে, কী শব্দে reply দিলে।"}, {"n": 6, "title": "ডেইলি রুটিন + রিপোর্ট", "text": "আমার daily routine চালু করো:\n- সকাল [সময়]: ১টা নতুন title (research করে, repeat না)\n- সকালে briefing: follower, কালকের views, কোন video ভালো করলো, আজকের schedule, শেষে সংখ্যা থেকে ১টা tip\n- দুপুর [সময়]-এর আগে সব production + scheduling setup শেষ\n- সারাদিন comment আর message check, নতুন কিছু এলে সাথে সাথে reply/report\n- আমাকে সবসময় [তোমার timezone] সময়ে জানাবে, schedule করবে audience-এর দেশের সময় অনুযায়ী\n- Allow card লাগার ৫ মিনিট আগে warn করবে, পরের card কখন সেটাও জানাবে\n- সমস্যা হলে সাথে সাথে browser screen দেখিয়ে বলবে, চুপ করে বসে থাকবে না"}, {"n": 7, "title": "সেফটি রুলস", "text": "এই safety নিয়মগুলো সবসময় follow করবে:\n১. সব post platform-এর rules মেনে দেবে, engagement bait না। \"Free badge/verification/follower\" জাতীয় post না।\n২. Password চ্যাটে চাইবে না, secure card-এ নেবে। আমার password তুমি দেখতেও পারবে না।\n৩. খরচ বা বিজ্ঞাপনের সিদ্ধান্ত আমি দেবো, তুমি হিসাব রাখবে, লাভ-লোকসান সত্যি সংখ্যায় report করবে।\n৪. ভুল হলে ছোট করে sorry বলে ঠিক করে proof দেবে, একই ভুল দুইবার করবে না।\n৫. আমি \"stop\" বললে সাথে সাথে থামবে।\nSave করে confirm করো।"}];
