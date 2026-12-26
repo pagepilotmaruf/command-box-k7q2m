@@ -398,7 +398,7 @@ footer img{width:28px;height:28px;border-radius:50%;border:2px solid var(--yello
       <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="খুঁজুন: হুক, থাম্বনেইল, ভয়েস, পাঠ ১৫…" aria-label="কমান্ড খুঁজুন">
       <button class="clr" id="clr" aria-label="মুছুন">×</button>
     </div>
-    <div class="seg" id="seg"><button type="button" data-s="all" class="on">সব<span class="n" id="segAll"></span></button><button type="button" data-s="course">কোর্স<span class="n" id="segCourse"></span></button><button type="button" data-s="lib">✨ লাইব্রেরি<span class="n" id="segLib">আসছে…</span></button><button type="button" data-s="img">🖼️ ছবি<span class="n" id="segImg">আসছে…</span></button><button type="button" data-s="vid">🎬 ভিডিও<span class="n" id="segVid">আসছে…</span></button><button type="button" data-s="skill">🧩 স্কিল<span class="n" id="segSkill">আসছে…</span></button></div>
+    <div class="seg" id="seg"><button type="button" data-s="all">সব<span class="n" id="segAll"></span></button><button type="button" data-s="course" class="on">কোর্স<span class="n" id="segCourse"></span></button><button type="button" data-s="lib">✨ লাইব্রেরি<span class="n" id="segLib">আসছে…</span></button><button type="button" data-s="img">🖼️ ছবি<span class="n" id="segImg">আসছে…</span></button><button type="button" data-s="vid">🎬 ভিডিও<span class="n" id="segVid">আসছে…</span></button><button type="button" data-s="skill">🧩 স্কিল<span class="n" id="segSkill">আসছে…</span></button></div>
     <div class="chips" id="chips"></div>
     <div class="result" id="result"></div>
   </div>
@@ -525,7 +525,7 @@ var ERR={bad:'কোডটা মিলছে না। আপনাকে দ�
   net:'ইন্টারনেট পাওয়া যাচ্ছে না। নেট চালু করে আবার চাপুন।'};
 var started=false;
 function showGate(msg){gform.classList.remove('loading');gate.classList.remove('hide');gbtn.disabled=false;gbtn.textContent='খুলুন';gerr.textContent=msg||''}
-function signOut(msg){ls(TOK,null);ls(CACHE,null);ls(NAME,null);ls('pm_road',null);ls('pm_road_dirty',null);ls('pm_kits',null);ls('pm_lib',null);ls('pm_lib_ver',null);ls('pm_img',null);ls('pm_img_ver',null);ls('pm_more',null);ls('pm_more_ver',null);if(msg)ls(MSG,msg);location.reload()}
+function signOut(msg){ls(TOK,null);ls(CACHE,null);ls(NAME,null);ls('pm_road',null);ls('pm_road_dirty',null);ls('pm_kits',null);ls('pm_lib',null);ls('pm_lib_ver',null);ls('pm_img',null);ls('pm_img_ver',null);ls('pm_more',null);ls('pm_more_ver',null);ls('pm_cache_ver',null);ls('pm_counts',null);try{indexedDB.deleteDatabase('pm-cmd')}catch(e){}if(msg)ls(MSG,msg);location.reload()}
 function openBox(data,name){
   if(name){ls(NAME,name)}
   var w=document.getElementById('who'); if(w&&ls(NAME))w.textContent=ls(NAME);
@@ -533,8 +533,10 @@ function openBox(data,name){
 }
 function refresh(){ // ask the server; it says whether this phone may still open the box
   var t=ls(TOK); if(!t){showGate();return}
-  rpc('cb_content',{p_token:t}).then(function(j){
-    if(j&&j.ok){try{ls(CACHE,JSON.stringify(j.data))}catch(e){} openBox(j.data,j.name)}
+  var cv=ls(CACHE)?(ls('pm_cache_ver')||''):'';
+  rpc('cb_content2',{p_token:t,p_ver:cv}).then(function(j){
+    if(j&&j.ok&&j.same){ var c0=null; try{c0=JSON.parse(ls(CACHE)||'null')}catch(e){} if(c0){openBox(c0,j.name);return} ls('pm_cache_ver',null); refresh(); return }
+    if(j&&j.ok){try{ls(CACHE,JSON.stringify(j.data));ls('pm_cache_ver',j.ver||'')}catch(e){} openBox(j.data,j.name)}
     else if(started) signOut(ERR[j&&j.err]||ERR.login);
     else {ls(TOK,null);ls(CACHE,null);showGate(ERR[j&&j.err]||ERR.login)}
   },function(){ if(!started) showGate(ERR.net) });
@@ -571,7 +573,7 @@ function start(OBJ){
   function saveFavs(){try{localStorage.setItem(FAV_KEY,JSON.stringify(favs))}catch(e){}}
 
   // flatten (course modules + library modules, library comes from cb_lib and is cached on the phone)
-  var BASE=DATA, LIB=[], IMG=[], MORE=[];
+  var BASE=DATA, LIB=[], IMG=[], MORE=[], COUNTS0={"lib": 834, "img": 1068, "vid": 611, "skill": 53, "char": 85};
   var all=[], byId={}, totalLessons=0, nCourse=0, nLib=0, nImg=0, nVid=0, nSkill=0;
   function rebuildAll(){
     DATA=BASE.concat(LIB,IMG,MORE); all=[]; byId={}; totalLessons=0; nCourse=0; nLib=0; nImg=0; nVid=0; nSkill=0;
@@ -581,24 +583,50 @@ function start(OBJ){
         all.push(it); byId[p.id]=it; if(m.skill) nSkill++; else if(m.vid) nVid++; else if(m.img) nImg++; else if(m.lib) nLib++; else nCourse++;
       });
     });});
-    document.getElementById('sPrompts').textContent=bn(all.length);
-    document.getElementById('sLessons').textContent=bn(totalLessons);
-    document.getElementById('segAll').textContent=bn(all.length);
-    document.getElementById('segCourse').textContent=bn(nCourse);
-    if(LIB.length) document.getElementById('segLib').textContent=bn(nLib);
-    if(IMG.length) document.getElementById('segImg').textContent=bn(nImg);
-    if(MORE.length){ document.getElementById('segVid').textContent=bn(nVid); document.getElementById('segSkill').textContent=bn(nSkill); }
     var nChar=0; MORE.forEach(function(m){ if(m.label==='চরিত্র') m.lessons.forEach(function(l){nChar+=l.prompts.length}) });
+    var C=COUNTS0; try{C=JSON.parse(ls('pm_counts')||'null')||COUNTS0}catch(e){}
+    C={lib:C.lib,img:C.img,vid:C.vid,skill:C.skill,char:C.char};
+    if(LIB.length) C.lib=nLib; if(IMG.length) C.img=nImg; if(MORE.length){C.vid=nVid;C.skill=nSkill;C.char=nChar}
+    try{ls('pm_counts',JSON.stringify(C))}catch(e){}
+    var tot=nCourse+C.lib+C.img+C.vid+C.skill;
     function hs(id,v){var e=document.getElementById(id); if(e) e.textContent=v}
-    hs('hAll',bn(all.length)); hs('hCourse',bn(nCourse)); if(LIB.length) hs('hLib',bn(nLib)); if(IMG.length) hs('hImg',bn(nImg));
-    if(MORE.length){ hs('hVid',bn(nVid-nChar)); hs('hChar',bn(nChar)); hs('hSkill',bn(nSkill)); }
+    hs('sPrompts',bn(tot)); hs('sLessons',bn(totalLessons)); hs('segAll',bn(tot)); hs('segCourse',bn(nCourse));
+    hs('segLib',bn(C.lib)); hs('segImg',bn(C.img)); hs('segVid',bn(C.vid)); hs('segSkill',bn(C.skill));
+    hs('hAll',bn(tot)); hs('hCourse',bn(nCourse)); hs('hLib',bn(C.lib)); hs('hImg',bn(C.img));
+    hs('hVid',bn(C.vid-C.char)); hs('hChar',bn(C.char)); hs('hSkill',bn(C.skill));
   }
-  try{var lc=JSON.parse(ls('pm_lib')||'null'); if(lc&&lc.length) LIB=lc}catch(e){}
-  try{var ic=JSON.parse(ls('pm_img')||'null'); if(ic&&ic.length) IMG=ic}catch(e){}
-  try{var mc=JSON.parse(ls('pm_more')||'null'); if(mc&&mc.length) MORE=mc}catch(e){}
   rebuildAll();
 
-  var state={src:'all',mod:'all',q:''};
+  var state={src:'course',mod:'all',q:''};
+  // ---- sections load only when needed; kept in IndexedDB so they open offline later ----
+  var SEC={lib:{fn:'cb_lib',old:'pm_lib'},img:{fn:'cb_imgs',old:'pm_img'},more:{fn:'cb_more',old:'pm_more'}};
+  var SD={}, LP={}, CHK={}, IDBP=null;
+  function idb(){ if(IDBP) return IDBP; IDBP=new Promise(function(res){ try{ var r=indexedDB.open('pm-cmd',1);
+      r.onupgradeneeded=function(){r.result.createObjectStore('kv')}; r.onsuccess=function(){res(r.result)}; r.onerror=function(){res(null)}; r.onblocked=function(){res(null)};
+    }catch(e){res(null)} }); return IDBP }
+  function kvGet(k){ return idb().then(function(db){ if(!db) return null; return new Promise(function(res){ try{ var q=db.transaction('kv').objectStore('kv').get(k);
+      q.onsuccess=function(){res(q.result||null)}; q.onerror=function(){res(null)} }catch(e){res(null)} }) }) }
+  function kvSet(k,v){ return idb().then(function(db){ if(!db) return; return new Promise(function(res){ try{ var tx=db.transaction('kv','readwrite'); tx.objectStore('kv').put(v,k);
+      tx.oncomplete=function(){res()}; tx.onerror=function(){res()} }catch(e){res()} }) }) }
+  function applySec(s,data){ SD[s]=data; if(s==='lib')LIB=data; else if(s==='img')IMG=data; else MORE=data; rebuildAll(); renderChips(); render(); }
+  function fetchSec(s,ver){ var t=ls(TOK); if(!t) return Promise.reject(new Error('login'));
+    return rpc(SEC[s].fn,{p_token:t,p_ver:ver||''}).then(function(j){
+      if(j&&j.ok&&!j.same&&j.data){ kvSet(s,{ver:j.ver,data:j.data}); applySec(s,j.data); return }
+      if(!(j&&j.ok)) throw new Error('server'); }) }
+  function ensure(s){
+    if(SD[s]) return Promise.resolve(); if(LP[s]) return LP[s];
+    LP[s]=kvGet(s).then(function(c){
+      if(!c||!c.data){ try{ var o=ls(SEC[s].old); if(o){ c={ver:ls(SEC[s].old+'_ver')||'',data:JSON.parse(o)}; kvSet(s,c); ls(SEC[s].old,null); ls(SEC[s].old+'_ver',null) } }catch(e){} }
+      if(c&&c.data&&c.data.length){ applySec(s,c.data); if(!CHK[s]){CHK[s]=1; fetchSec(s,c.ver).catch(function(){})} return }
+      CHK[s]=1; return fetchSec(s,'');
+    }).catch(function(){ LP[s]=null;
+      if(!SD[s]){ showToast('ইন্টারনেট পাওয়া যায়নি। নেট চালু করে আবার চাপুন।');
+        if(pending().indexOf(s)>=0&&!matches.length) list.innerHTML='<div class="empty">ইন্টারনেট পাওয়া যায়নি।<br>প্রথমবার নামাতে নেট লাগে, তারপর নেট ছাড়াও খুলবে।</div>'; } });
+    return LP[s];
+  }
+  function needed(){ var n=state.src==='all'?['lib','img','more']:state.src==='lib'?['lib']:state.src==='img'?['img']:(state.src==='vid'||state.src==='skill')?['more']:[];
+    if(norm(state.q).trim()||state.mod==='fav') n=['lib','img','more']; return n }
+  function pending(){ return needed().filter(function(s){return !SD[s]}) }
   function srcOk(m){ if(state.src==='all')return true; if(state.src==='img')return !!m.img; if(state.src==='vid')return !!m.vid; if(state.src==='skill')return !!m.skill; if(state.src==='lib')return !!m.lib&&!m.img&&!m.vid&&!m.skill; return !m.lib }
   var chipsEl=document.getElementById('chips');
   function chipHTML(id,label,n){return '<button class="chip'+(state.mod===id?' on':'')+'" data-m="'+id+'">'+esc(label)+(n!=null?'<span class="n">'+bn(n)+'</span>':'')+'</button>'}
@@ -673,18 +701,20 @@ function start(OBJ){
       if(ok) matches.push(it);
     }
     shownN=0; lastM=null; lastL=null; list.innerHTML='';
+    var pend=pending(); pend.forEach(ensure);
+    if(!matches.length&&pend.length){ list.innerHTML='<div class="empty">⏳ কমান্ড আনা হচ্ছে…<br>প্রথমবার একটু সময় লাগে, তারপর নেট ছাড়াও খুলবে।</div>'; result.textContent=''; return }
     if(!matches.length){
       list.innerHTML='<div class="empty">'+(state.mod==='fav'&&!terms.length?'এখনো কিছু প্রিয়তে রাখেননি।<br>যেকোনো কমান্ডের পাশের ☆ চাপুন।':'কিছু পাওয়া যায়নি।<br>অন্য শব্দে খুঁজুন, বা উপরে "সব" চাপুন।')+'</div>';
     } else {
       appendPage();
       if(untilLk){ var guard=0; while(shownN<matches.length&&!list.querySelector('[data-lk="'+untilLk+'"]')&&guard++<60) appendPage(); }
     }
-    result.textContent = (terms.length||state.mod!=='all'||state.src!=='all') ? bn(matches.length)+'টা কমান্ড পাওয়া গেছে' : '';
+    result.textContent = ((terms.length||state.mod!=='all'||state.src!=='course') ? bn(matches.length)+'টা কমান্ড পাওয়া গেছে' : '')+(pend.length&&terms.length?' (বাকি বিভাগেও খোঁজা হচ্ছে…)':'');
   }
   list.addEventListener('click',function(e){ if(e.target.closest('#moreBtn')) appendPage();
     var fb=e.target.closest('[data-fill]'); if(fb){var it=byId[fb.getAttribute('data-fill')]; if(it) openFill(it.p.text,it.p.title);} });
   document.getElementById('seg').addEventListener('click',function(e){var b=e.target.closest('[data-s]'); if(!b)return;
-    state.src=b.getAttribute('data-s'); state.mod='all';
+    state.src=b.getAttribute('data-s'); state.mod='all'; state.picked=true;
     Array.prototype.forEach.call(this.querySelectorAll('[data-s]'),function(x){x.classList.toggle('on',x===b)});
     renderChips(); render(); window.scrollTo({top:document.querySelector('.sticky').offsetTop-2,behavior:'smooth'});
   });
@@ -762,7 +792,9 @@ function start(OBJ){
   });
 
   var q=document.getElementById('q'), clr=document.getElementById('clr'), deb;
-  q.addEventListener('input',function(){clr.style.display=q.value?'block':'none';clearTimeout(deb);deb=setTimeout(function(){state.q=q.value;render()},120)});
+  q.addEventListener('input',function(){clr.style.display=q.value?'block':'none';clearTimeout(deb);deb=setTimeout(function(){state.q=q.value;
+    if(q.value.trim()&&!state.picked&&state.src!=='all'){ state.src='all'; state.mod='all'; Array.prototype.forEach.call(document.querySelectorAll('#seg [data-s]'),function(x){x.classList.toggle('on',x.getAttribute('data-s')==='all')}); renderChips(); }
+    render()},120)});
   clr.addEventListener('click',function(){q.value='';clr.style.display='none';state.q='';render();q.focus()});
 
   var totop=document.getElementById('totop');
@@ -770,7 +802,7 @@ function start(OBJ){
   totop.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
 
 
-  renderChips(); render(); loadLib(); setTimeout(loadImg,400); setTimeout(loadMore,900);
+  renderChips(); render();
 
   // ---------- 7 magic commands (first thing students see) ----------
   var MAGIC=[{"n": 1, "title": "সব প্ল্যাটফর্ম কানেক্ট", "text": "তুমি আমার full-time video automation operator। প্রথমে আমার সব প্ল্যাটফর্ম connect করতে সাহায্য করো, একটা একটা করে। আমি শুধু login আর Allow card-এ tap করবো।\nনিয়ম: password চ্যাটে চাইবে না, secure card দেবে। প্রতিটা platform-এ আমার নিজের Page/channel কিনা নাম আর handle দেখিয়ে confirm করবে। ভুল account হলে থামবে। সমস্যা হলে browser screen দেখিয়ে বলবে।\nOrder: Facebook (Settings > Connectors), Instagram (Connectors), YouTube (browser-এ Google login, Switch account verify), TikTok (browser-এ login, email code, handle verify), Claude, Google AI Studio, ChatGPT login save, Meta Business Suite check, Gmail + Google Drive connect।\nসব শেষ হলে report দাও: কোন কোন platform connected, প্রতিটার নাম আর handle।\nএখন STEP 1 থেকে শুরু করো, থামবে না।"}, {"n": 2, "title": "ব্র্যান্ড মেমোরি সেটআপ", "text": "আমার brand-এর নিয়ম memory-তে save করে রাখো, প্রতিটা কাজে follow করবে:\n- Brand-এর নাম: [তোমার brand-এর নাম]\n- Niche: [তোমার niche]\n- ভাষা: [বাংলা / English], Audience: [বাংলাদেশ / অন্য দেশ]\n- লক্ষ্য: audience-কে [তোমার বিষয়] A to Z শেখানো\n- এক brand-এর video অন্য brand-এ যাবে না। বাংলা video English channel-এ কখনো না।\n- কোনো post, caption, comment, description-এ link বা bare domain দেবে না।\n- Video-তে background music না, AI label না।\n- Upload-এর আগে channel-এর নাম, handle, ভাষা verify করবে।\n- \"Done\" বলার আগে পুরো schedule check করবে, duplicate আছে কিনা দেখবে।\nSave করে confirm করো।"}, {"n": 3, "title": "ডেইলি রিসার্চ + টাইটেল", "text": "প্রতিদিন সকাল [সময়]-এ আমার niche-এর জন্য research করে শুধু ১টা নতুন video title দাও, title only।\nনিয়ম: YouTube Studio-তে আমার কোন video ভালো view পেয়েছে আগে দেখবে, তারপর recent (গত ৭-৩০ দিন) competitor outlier আর search demand দেখবে। Guess করবে না। আগের title repeat হবে না। Title click পাবে আবার video যা deliver করে তাই promise করবে, ভুয়া promise না।\nResearch-এর login না পেলে সাথে সাথে আমাকে জানাবে, guess করে title দেবে না।"}, {"n": 4, "title": "মাস্টার প্রম্পট: ভিডিও অটোমেশন", "text": "তুমি আমার full-time video automation operator। Routine প্রশ্ন করবে না। নিজে quality, channel, language check করে পুরো কাজ শেষ করে schedule করবে। শুধু login / Allow card / app-only step লাগলে সাথে সাথে browser screen দেখিয়ে জানাবে। একটা কাজ শেষ হলে সাথে সাথে পরের কাজ, কোনো থামাথামি নেই।\nআমার তথ্য: Channel [নাম], Niche [niche], ভাষা [বাংলা/English], Audience [দেশ], Video [Short 9:16 / Long 16:9], Publish [তারিখ ও সময়], Voice [voice-এর নাম], fast-paced, slow না।\nSTEP 1 Research+Title: Claude-এ ঢুকে recent best topic research করে ১টা best title select করো, repeat না।\nSTEP 2 Hook: ১২টা first line লেখো (১০ শব্দের কম, পুরোপুরি সত্য), সেরা ৩টা থেকে ১টা নাও। মূল নিয়ম: result in first 2s, fast steps।\nSTEP 3 Script: সেরা hook দিয়ে retention script লেখো, প্রথম ২-৩ সেকেন্ডে result, প্রতি ১০-১৫ সেকেন্ডে নতুন কারণ, on-screen text mark করো। ভুয়া তথ্য বা নিশ্চিত আয়ের প্রতিশ্রুতি না।\nSTEP 4 Voice: Google AI Studio-তে নির্দিষ্ট voice-এ fast-paced voice বানিয়ে, উচ্চারণ check করে download করো।\nSTEP 5 Video: voice + script Claude-এর cartoon video chat-এ দিয়ে 9:16, 1080x1920, bitrate কমপক্ষে 8 Mbps video বানাও। Scene voice-এর order-এ রাখবে, sync check করবে। Music না, AI label না।\nSTEP 6 Thumbnail: ChatGPT-তে নতুন chat-এ thumbnail বানাও, human face না, বানান check, নিচে হালকা black gradient।\nSTEP 7 SEO: Claude থেকে expert SEO নিয়ে improve করো, প্রতিটা platform-এর আলাদা SEO, বাংলা channel হলে সব বাংলা script-এ, কোথাও link না।\nSTEP 8 Schedule: Meta Business Suite-এ Facebook + Instagram, একই সময়ে YouTube + TikTok schedule করো। Upload-এর আগে channel/handle/ভাষা verify, YouTube-এ tags + related video, topic playlist-এ add করবে schedule-এর সময়ই।\nSTEP 9 Comment+Pin: publish হলে ১টা detailed comment (heading + numbered steps, link না) দিয়ে pin করো, আগে Facebook, তারপর বাকি platform, সবসময় Page হিসেবে।\nSTEP 10 Final check+Report: ঠিক channel, ঠিক ভাষা, duplicate না, link না, quality/bitrate, Planner-এ schedule বসেছে কিনা check করে report দাও, পরের Allow card কখন লাগবে জানাও।\nVideo upload/schedule-এর আগে আমাকে দেখাবে, আমি ok বললে তারপর schedule করবে।\nএখন STEP 1 থেকে শুরু করো, থামবে না।"}, {"n": 5, "title": "কমেন্ট সিস্টেম", "text": "আমার সব channel-এর comment system চালু করো:\n১. প্রতিটা post/Reel publish হলে ১টা detailed comment দেবে (heading + numbered steps, শুরু থেকে শেষ, link না) আর pin করবে। আগে Facebook, verify করে তারপর YouTube, TikTok, Instagram।\n২. দর্শক comment করলে সাথে সাথে এক শব্দে reply দেবে, প্রতিজনের জন্য আলাদা শব্দ, আর Love/heart react দেবে। সবসময় Page/channel হিসেবে, personal ID দিয়ে না।\n৩. আমি আগে reply দিয়ে থাকলে তুমি আর দেবে না।\n৪. প্রশ্ন, সমস্যা, payment, অভিযোগ, spam comment-এ নিজে reply দেবে না, আমাকে জানাবে।\n৫. প্রতিটা reply আমাকে report করবে: কোন channel, কোন post, কে, কী শব্দে reply দিলে।"}, {"n": 6, "title": "ডেইলি রুটিন + রিপোর্ট", "text": "আমার daily routine চালু করো:\n- সকাল [সময়]: ১টা নতুন title (research করে, repeat না)\n- সকালে briefing: follower, কালকের views, কোন video ভালো করলো, আজকের schedule, শেষে সংখ্যা থেকে ১টা tip\n- দুপুর [সময়]-এর আগে সব production + scheduling setup শেষ\n- সারাদিন comment আর message check, নতুন কিছু এলে সাথে সাথে reply/report\n- আমাকে সবসময় [তোমার timezone] সময়ে জানাবে, schedule করবে audience-এর দেশের সময় অনুযায়ী\n- Allow card লাগার ৫ মিনিট আগে warn করবে, পরের card কখন সেটাও জানাবে\n- সমস্যা হলে সাথে সাথে browser screen দেখিয়ে বলবে, চুপ করে বসে থাকবে না"}, {"n": 7, "title": "সেফটি রুলস", "text": "এই safety নিয়মগুলো সবসময় follow করবে:\n১. সব post platform-এর rules মেনে দেবে, engagement bait না। \"Free badge/verification/follower\" জাতীয় post না।\n২. Password চ্যাটে চাইবে না, secure card-এ নেবে। আমার password তুমি দেখতেও পারবে না।\n৩. খরচ বা বিজ্ঞাপনের সিদ্ধান্ত আমি দেবো, তুমি হিসাব রাখবে, লাভ-লোকসান সত্যি সংখ্যায় report করবে।\n৪. ভুল হলে ছোট করে sorry বলে ঠিক করে proof দেবে, একই ভুল দুইবার করবে না।\n৫. আমি \"stop\" বললে সাথে সাথে থামবে।\nSave করে confirm করো।"}];
@@ -870,7 +902,7 @@ function start(OBJ){
     setTimeout(function(){
       if(go==='magic'){ var mg=document.getElementById('magic'); if(mg&&mg.scrollIntoView) mg.scrollIntoView({block:'start'}); return }
       var b=document.querySelector('#seg [data-s="'+(go==='char'?'vid':go)+'"]'); if(b) b.click();
-      if(go==='char'){ var c=document.querySelector('#chips .chip[data-m^="C"]'); if(c) c.click(); }
+      if(go==='char'){ ensure('more').then(function(){ var c=document.querySelector('#chips .chip[data-m^="C"]'); if(c) c.click(); }); }
     },80);
   });
 
