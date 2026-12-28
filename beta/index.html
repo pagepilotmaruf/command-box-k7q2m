@@ -346,6 +346,7 @@ footer img{width:28px;height:28px;border-radius:50%;border:2px solid var(--yello
 .tbox .tsrc{display:block;margin-top:10px;font-size:12.5px;color:var(--muted)}
 .tbox .tsrc a{color:var(--muted)}
 .tmore{display:block;width:100%;margin:12px 0}
+#tseg button{flex:1 1 22%;font-size:14px;padding-left:4px;padding-right:4px}
 </style>
 </head>
 <body>
@@ -1038,7 +1039,8 @@ function start(OBJ){
     sheet.addEventListener('click',function(ev){
       if(ev.target===sheet||ev.target.closest('[data-tx]')){ closeG(); return }
       var c=ev.target.closest('[data-tc]'); if(c){ var w=c.getAttribute('data-tc'); closeG(); location.hash='#cmd';
-        setTimeout(function(){ var q=document.getElementById('q'); if(!q) return; q.value=w; q.dispatchEvent(new Event('input',{bubbles:true})); },120) } });
+        setTimeout(function(){ var q=document.getElementById('q'); if(!q) return; q.value=w; q.dispatchEvent(new Event('input',{bubbles:true}));
+          setTimeout(function(){ var st=document.querySelector('#vCmd .sticky'); if(st&&st.scrollIntoView) st.scrollIntoView({block:'start'}) },250); },120) } });
     list.addEventListener('click',function(ev){
       if(ev.target.closest('.tmore')){ more(); return }
       var b=ev.target.closest('[data-th]'); if(b){ var ol=b.closest('.tcard').querySelector('.tsteps'); ol.hidden=!ol.hidden; b.textContent=ol.hidden?'কীভাবে চালাবেন ▾':'কীভাবে চালাবেন ▴'; return }
