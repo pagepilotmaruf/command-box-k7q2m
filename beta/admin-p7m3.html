@@ -513,15 +513,17 @@ var C={items:[],ov:[]};
 function loadC(){ rpc('cb_admin_custom').then(function(j){ C=j; drawC() },fail($('cErr'))) }
 function items(k){ return (C.items||[]).filter(function(x){return x.kind===k}) }
 function onoff(x){ return '<button class="btn '+(x.active?'red':'grn')+' s" data-cact="'+(x.active?'off':'on')+'" data-id="'+x.id+'">'+(x.active?'সরান':'আবার দেখান')+'</button>' }
+function split(arr,fn,empty){ var on=arr.filter(function(x){return x.active}), off=arr.filter(function(x){return !x.active});
+  return (on.length?on.map(fn).join(''):'<p class="muted">'+empty+'</p>')+(off.length?'<details style="margin-top:8px"><summary class="muted">সরানো ('+bn(off.length)+'টা)</summary>'+off.map(fn).join('')+'</details>':'') }
 function drawC(){
-  $('nList').innerHTML=items('note').map(function(x){var d=x.data||{};return '<div class="ci'+(x.active?'':' off')+'"><div class="top"><span class="nm">'+(d.pin?'📌 ':'')+esc(d.title||'(শিরোনাম নেই)')+'</span><span class="badge '+(x.active?'on">দেখাচ্ছে':'offb">সরানো')+'</span></div>'+(d.body?'<pre>'+esc(d.body)+'</pre>':'')+
-    '<div class="acts"><button class="btn g s" data-cedit="note" data-id="'+x.id+'">বদলান</button>'+onoff(x)+'</div></div>'}).join('')||'<p class="muted">এখনো কোনো নোটিশ নেই।</p>';
+  $('nList').innerHTML=split(items('note'),function(x){var d=x.data||{};return '<div class="ci'+(x.active?'':' off')+'"><div class="top"><span class="nm">'+(d.pin?'📌 ':'')+esc(d.title||'(শিরোনাম নেই)')+'</span><span class="badge '+(x.active?'on">দেখাচ্ছে':'offb">সরানো')+'</span></div>'+(d.body?'<pre>'+esc(d.body)+'</pre>':'')+
+    '<div class="acts"><button class="btn g s" data-cedit="note" data-id="'+x.id+'">বদলান</button>'+onoff(x)+'</div></div>'},'এখনো কোনো নোটিশ নেই।');
   var cats={}; items('cmd').forEach(function(x){var c=(x.data||{}).cat; if(c) cats[c]=1});
   $('cCats').innerHTML=Object.keys(cats).map(function(c){return '<option value="'+esc(c)+'">'}).join('');
-  $('cList').innerHTML=items('cmd').map(function(x){var d=x.data||{};return '<div class="ci'+(x.active?'':' off')+'"><div class="top"><span class="nm">'+esc(d.title)+'</span><span class="badge '+(x.active?'on">দেখাচ্ছে':'offb">সরানো')+'</span></div><div class="muted">'+esc(d.cat||'নতুন কমান্ড')+'</div><pre>'+esc(d.text)+'</pre>'+
-    '<div class="acts"><button class="btn g s" data-cedit="cmd" data-id="'+x.id+'">বদলান</button>'+onoff(x)+'</div></div>'}).join('')||'<p class="muted">এখনো কোনো নতুন কমান্ড যোগ করেননি।</p>';
-  $('tList').innerHTML=items('tool').map(function(x){var d=x.data||{}, c=CN[(d.c||[])[0]];return '<div class="ci'+(x.active?'':' off')+'"><div class="top"><span class="nm">'+esc(d.n)+'</span><span class="badge '+(x.active?'on">দেখাচ্ছে':'offb">সরানো')+'</span></div><div class="muted">'+esc(d.d)+(c?' · '+c[1]+' '+esc(c[2]):'')+'</div>'+
-    '<div class="acts"><button class="btn g s" data-cedit="tool" data-id="'+x.id+'">বদলান</button>'+onoff(x)+'</div></div>'}).join('')||'<p class="muted">এখনো কোনো নতুন টুল যোগ করেননি।</p>';
+  $('cList').innerHTML=split(items('cmd'),function(x){var d=x.data||{};return '<div class="ci'+(x.active?'':' off')+'"><div class="top"><span class="nm">'+esc(d.title)+'</span><span class="badge '+(x.active?'on">দেখাচ্ছে':'offb">সরানো')+'</span></div><div class="muted">'+esc(d.cat||'নতুন কমান্ড')+'</div><pre>'+esc(d.text)+'</pre>'+
+    '<div class="acts"><button class="btn g s" data-cedit="cmd" data-id="'+x.id+'">বদলান</button>'+onoff(x)+'</div></div>'},'এখনো কোনো নতুন কমান্ড যোগ করেননি।');
+  $('tList').innerHTML=split(items('tool'),function(x){var d=x.data||{}, c=CN[(d.c||[])[0]];return '<div class="ci'+(x.active?'':' off')+'"><div class="top"><span class="nm">'+esc(d.n)+'</span><span class="badge '+(x.active?'on">দেখাচ্ছে':'offb">সরানো')+'</span></div><div class="muted">'+esc(d.d)+(c?' · '+c[1]+' '+esc(c[2]):'')+'</div>'+
+    '<div class="acts"><button class="btn g s" data-cedit="tool" data-id="'+x.id+'">বদলান</button>'+onoff(x)+'</div></div>'},'এখনো কোনো নতুন টুল যোগ করেননি।');
   $('oList').innerHTML=(C.ov||[]).map(function(o){var st=o.setv||{}, nm=st.title||st.n||((o.kind==='cmd'?'কমান্ড #':'টুল #')+o.item_id);
     return '<div class="ci"><div class="top"><span class="nm">'+esc(nm)+'</span><span class="badge '+(o.hide?'offb">লুকানো':'on">বদলানো')+'</span></div><div class="muted">'+(o.kind==='cmd'?'কমান্ড':'এআই টুল')+' #'+esc(o.item_id)+' · '+when(o.updated_at)+'</div>'+
       '<div class="acts"><button class="btn g s" data-orestore="'+esc(o.kind)+'|'+esc(o.item_id)+'">আগের মতো করুন</button></div></div>'}).join('')||'<p class="muted">কিছু বদলানো বা লুকানো নেই।</p>';
