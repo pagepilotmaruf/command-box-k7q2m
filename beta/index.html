@@ -1104,7 +1104,7 @@ function start(OBJ){
     function sec(s,i,rule){
       var b='';
       if(s.p) b+='<p>'+e(s.p)+'</p>';
-      if((s.steps||[]).length) b+=(rule?'':'<h5>🪜 ধাপে ধাপে</h5>')+'<ol>'+li(s.steps)+'</ol>';
+      if((s.steps||[]).length) b+=(rule?'':'<h5>'+e(s.sh||'🪜 ধাপে ধাপে')+'</h5>')+'<ol>'+li(s.steps)+'</ol>';
       if((s.fb||[]).length) b+='<h5>📘 ফেসবুক কী বলে</h5><ul>'+li(s.fb)+'</ul>';
       if((s.yt||[]).length) b+='<h5>▶️ ইউটিউব কী বলে</h5><ul>'+li(s.yt)+'</ul>';
       if((s.tips||[]).length) b+='<h5>💡 জেনে রাখুন</h5><ul>'+li(s.tips)+'</ul>';

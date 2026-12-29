@@ -347,6 +347,30 @@ footer img{width:28px;height:28px;border-radius:50%;border:2px solid var(--yello
 .tbox .tsrc a{color:var(--muted)}
 .tmore{display:block;width:100%;margin:12px 0}
 #tseg button{flex:1 1 22%;font-size:14px;padding-left:4px;padding-right:4px}
+
+.hguide{border-color:rgba(56,225,255,.55)!important;background:linear-gradient(160deg,rgba(56,225,255,.16),var(--panel) 60%)!important}
+#gseg button{font-size:14.5px}
+.gintro{color:var(--muted);font-size:15px;margin:12px 2px 4px;line-height:1.5}
+.gsec{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--cyan);border-radius:14px;margin:10px 0;padding:0 14px}
+.gsec.rule{border-left-color:var(--red)}
+.gsec summary{cursor:pointer;list-style:none;padding:13px 0;font-size:16.5px;font-weight:700;display:flex;gap:10px;align-items:flex-start;line-height:1.35}
+.gsec summary::-webkit-details-marker{display:none}
+.gsec summary .gn{flex:none;min-width:28px;height:28px;border-radius:50%;background:rgba(56,225,255,.16);color:var(--cyan);display:flex;align-items:center;justify-content:center;font-size:14px}
+.gsec.rule summary .gn{background:rgba(255,77,94,.16);color:#ff9aa5}
+.gsec summary .ga{margin-left:auto;color:var(--muted);font-weight:400;transition:transform .2s}
+.gsec[open] summary .ga{transform:rotate(180deg)}
+.gbody{padding:0 0 14px}
+.gbody p{margin:0 0 8px;font-size:15px;line-height:1.55}
+.gbody h5{margin:12px 0 4px;font-size:15px;color:var(--yellow)}
+.gbody ol,.gbody ul{margin:0;padding-left:22px}
+.gbody li{margin:6px 0;font-size:15px;line-height:1.5}
+.gbody ol li::marker{color:var(--cyan);font-weight:700}
+.gbody .gdo{background:rgba(37,211,102,.08);border:1px solid rgba(37,211,102,.35);border-radius:12px;padding:6px 12px 6px 30px;margin-top:10px}
+.gbody .gdo h5{color:#7dffb0;margin-left:-18px}
+.gwarn{background:rgba(255,210,31,.08);border:1px solid rgba(255,210,31,.4);border-radius:12px;padding:8px 10px;font-size:13.5px;color:#fff3c4;margin-top:10px;line-height:1.45}
+.gsrc{margin-top:10px;font-size:12.5px;color:var(--muted);line-height:1.6}
+.gsrc a{color:var(--muted)}
+.gfoot{color:var(--muted);font-size:13px;text-align:center;margin:16px 4px 30px;line-height:1.5}
 </style>
 </head>
 <body>
@@ -384,6 +408,7 @@ footer img{width:28px;height:28px;border-radius:50%;border:2px solid var(--yello
   </section>
   <a class="hmagic" href="#cmd" data-go="magic">⭐ <b>শুরুতেই ৭টা ম্যাজিক কমান্ড</b><span>Muse চালানোর জন্য, ১ থেকে ৭ একটা একটা করে →</span></a>
   <a class="hmagic htools" href="#tools">🤖 <b>নতুন: ৬২৯টা এআই টুল এক জায়গায়</b><span>কাজ লিখে খুঁজুন: ভিডিও, ছবি, ভয়েস, সাবটাইটেল, ওয়েবসাইট। ১০০টায় ধাপে ধাপে পুরো গাইড →</span></a>
+  <a class="hmagic hguide" href="#guide">📘 <b>নতুন: পেজ আর চ্যানেল খোলার পুরো গাইড</b><span>ফেসবুক পেজ আর ইউটিউব চ্যানেল শুরু থেকে ধাপে ধাপে, সাথে কোন কাজে মনিটাইজেশন ঝুঁকিতে পড়ে →</span></a>
   <h2 class="hsec">নতুন যা এসেছে</h2>
   <div class="hgrid">
     <a class="hcard new" href="#cmd" data-go="vid"><i>🎬</i><b>এআই ভিডিও প্রম্পট</b><span>প্রোডাক্ট অ্যাড, সিনেমাটিক, কার্টুন, নিজের ছবি নড়ানো, রিলের বি-রোল</span><em><b id="hVid">…</b>টা</em></a>
@@ -396,6 +421,7 @@ footer img{width:28px;height:28px;border-radius:50%;border:2px solid var(--yello
   <h2 class="hsec">আরো যা আছে</h2>
   <div class="hrow">
     <a href="#tools"><i>🤖</i>এআই টুল ডিরেক্টরি</a>
+    <a href="#guide"><i>📘</i>পেজ ও চ্যানেল গাইড</a>
     <a href="#road"><i>🗺️</i>৩০ দিনের রোডম্যাপ</a>
     <a href="#kits"><i>🎬</i>ভিডিও কিট</a>
     <a href="#fix"><i>🛠️</i>সমস্যার সমাধান</a>
@@ -453,6 +479,18 @@ footer img{width:28px;height:28px;border-radius:50%;border:2px solid var(--yello
     <div class="result" id="tres"></div>
   </div>
   <main id="toolList"></main>
+  </div>
+
+  <div id="vGuide" class="view" hidden>
+  <section class="hero">
+    <h1>📘 <span class="k">পেজ আর চ্যানেল</span><br>শুরু থেকে শেষ</h1>
+    <p>ফেসবুক পেজ আর ইউটিউব চ্যানেল খোলা, সাজানো, নিরাপদ রাখা, মনিটাইজেশন আর নিয়ম। সব মোবাইল দিয়েই।</p>
+    <div class="tip" id="gnote">ধাপগুলো ফেসবুক, Meta আর ইউটিউবের অফিসিয়াল পেজ থেকে মেলানো।</div>
+  </section>
+  <div class="sticky">
+    <div class="seg" id="gseg"><button type="button" data-g="fb" class="on">📘 ফেসবুক পেজ</button><button type="button" data-g="yt">▶️ ইউটিউব চ্যানেল</button><button type="button" data-g="rules">⚠️ নিয়ম</button></div>
+  </div>
+  <main id="guideList"></main>
   </div>
 
   <div id="vRoad" class="view" hidden>
@@ -940,11 +978,12 @@ function start(OBJ){
   function drawPrev(){ if(fCur) fs.querySelector('#fPrev').innerHTML=filled(vals(),true); }
   // ---------- views / tabs ----------
   var tabs=document.getElementById('tabs'); tabs.hidden=false;
-  var VIEWS={'':'vHome','#home':'vHome','#cmd':'vCmd','#road':'vRoad','#fix':'vFix','#plan':'vPlan','#kits':'vKits','#bot':'vBot','#tools':'vTools'};
+  var VIEWS={'':'vHome','#home':'vHome','#cmd':'vCmd','#road':'vRoad','#fix':'vFix','#plan':'vPlan','#kits':'vKits','#bot':'vBot','#tools':'vTools','#guide':'vGuide'};
   function route(){
     var v=VIEWS[location.hash]||'vHome';
-    ['vHome','vCmd','vRoad','vFix','vPlan','vKits','vBot','vTools'].forEach(function(id){document.getElementById(id).hidden=(id!==v)});
+    ['vHome','vCmd','vRoad','vFix','vPlan','vKits','vBot','vTools','vGuide'].forEach(function(id){document.getElementById(id).hidden=(id!==v)});
     if(v==='vTools'&&window.__toolsLoad) window.__toolsLoad();
+    if(v==='vGuide'&&window.__guideLoad) window.__guideLoad();
     Array.prototype.forEach.call(tabs.querySelectorAll('a'),function(a){a.classList.toggle('on',a.getAttribute('data-v')===v)});
     window.scrollTo(0,0);
   }
@@ -1052,6 +1091,43 @@ function start(OBJ){
     var td; tq.addEventListener('input',function(){ tclr.style.display=tq.value?'block':'none'; clearTimeout(td); td=setTimeout(function(){ ST.q=tq.value; render() },150) });
     tclr.addEventListener('click',function(){ tq.value=''; ST.q=''; tclr.style.display='none'; render(); tq.focus() });
     if(location.hash==='#tools') load();
+  })();
+
+  // ---------- page & channel guide ----------
+  (function(){
+    var G=null, loading=false, tab='fb';
+    try{ var st=sessionStorage.getItem('pm_gtab'); if(st) tab=st }catch(e){}
+    var list=document.getElementById('guideList'), seg=document.getElementById('gseg'), note=document.getElementById('gnote');
+    function e(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+    function safeU(u){return /^https:\/\/[^\s"'<>]+$/.test(u||'')?u:''}
+    function li(a){return (a||[]).map(function(x){return '<li>'+e(x)+'</li>'}).join('')}
+    function sec(s,i,rule){
+      var b='';
+      if(s.p) b+='<p>'+e(s.p)+'</p>';
+      if((s.steps||[]).length) b+=(rule?'':'<h5>'+e(s.sh||'🪜 ধাপে ধাপে')+'</h5>')+'<ol>'+li(s.steps)+'</ol>';
+      if((s.fb||[]).length) b+='<h5>📘 ফেসবুক কী বলে</h5><ul>'+li(s.fb)+'</ul>';
+      if((s.yt||[]).length) b+='<h5>▶️ ইউটিউব কী বলে</h5><ul>'+li(s.yt)+'</ul>';
+      if((s.tips||[]).length) b+='<h5>💡 জেনে রাখুন</h5><ul>'+li(s.tips)+'</ul>';
+      if((s.do||[]).length) b+='<div class="gdo"><h5>✅ '+(s.fb||s.yt?'এর বদলে যা করবেন':'মিলিয়ে নিন')+'</h5><ul>'+li(s.do)+'</ul></div>';
+      if(s.w) b+='<div class="gwarn">⚠️ '+e(s.w)+'</div>';
+      var src=(s.src||[]).filter(function(x){return safeU(x[1])});
+      if(src.length) b+='<div class="gsrc">অফিসিয়াল সূত্র: '+src.map(function(x){return '<a href="'+e(x[1])+'" target="_blank" rel="noopener noreferrer">'+e(x[0])+'</a>'}).join(' · ')+'</div>';
+      return '<details class="gsec'+(rule?' rule':'')+'"'+(i===0?' open':'')+'><summary><span class="gn">'+bn(i+1)+'</span><span>'+e(s.i||'')+' '+e(s.t)+'</span><span class="ga">▾</span></summary><div class="gbody">'+b+'</div></details>' }
+    function render(){ if(!G) return; var T=null; (G.tabs||[]).forEach(function(t){ if(t.id===tab) T=t }); if(!T){ T=G.tabs[0]; tab=T.id }
+      Array.prototype.forEach.call(seg.querySelectorAll('[data-g]'),function(x){x.classList.toggle('on',x.getAttribute('data-g')===tab)});
+      if(G.note) note.textContent=G.note;
+      list.innerHTML='<p class="gintro"><b>'+e(T.h)+'</b><br>'+e(T.intro)+'</p>'+(T.secs||[]).map(function(s,i){return sec(s,i,T.id==='rules')}).join('')+
+        '<div class="gfoot">শেষ মেলানো হয়েছে: '+e(G.checked)+'।<br>কোথাও না মিললে প্রতিটা অংশের নিচের অফিসিয়াল লিংক খুলে দেখে নিন।</div>' }
+    function fail(){ if(!G) list.innerHTML='<div class="empty">ইন্টারনেট পাওয়া যায়নি।<br>প্রথমবার খুলতে নেট লাগে, তারপর নেট ছাড়াও খুলবে।</div>'; loading=false }
+    function fetchG(ver){ fetch('guide.json',{cache:'no-cache'}).then(function(r){ if(!r.ok) throw 0; return r.json() }).then(function(d){
+        if(d&&d.tabs&&d.ver!==ver){ kvSet('guide',d); G=d; render() } loading=false },fail) }
+    function load(){ if(G||loading) return; loading=true;
+      list.innerHTML='<div class="empty">⏳ গাইড আনা হচ্ছে…</div>';
+      kvGet('guide').then(function(c){ if(c&&c.tabs){ G=c; render(); fetchG(c.ver) } else fetchG('') },function(){ fetchG('') }) }
+    window.__guideLoad=load;
+    seg.addEventListener('click',function(ev){ var b=ev.target.closest('[data-g]'); if(!b) return; tab=b.getAttribute('data-g');
+      try{ sessionStorage.setItem('pm_gtab',tab) }catch(x){} render(); var st=document.querySelector('#vGuide .sticky'); if(st&&st.scrollIntoView) st.scrollIntoView({block:'start'}) });
+    if(location.hash==='#guide') load();
   })();
 
   // ---------- video kits ----------
