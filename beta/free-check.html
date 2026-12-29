@@ -1,0 +1,1766 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>কমান্ড বক্স | Ai automation কোর্স | Pagepilot Maruf</title>
+<meta name="claude:search" content="A mobile-first Bangla prompt library app for an AI automation course. Students search course commands and prompts by lesson and module, copy each one with one tap, and star favourites. Dark navy-purple look with yellow highlights, works offline like a home-screen app.">
+<meta name="description" content="Ai automation (অটো পোস্ট) কোর্সের সব কমান্ড আর প্রম্পট এক জায়গায়। খুঁজুন, এক চাপে কপি করুন।">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b0f2e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="কমান্ড বক্স">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+@font-face{font-family:"HS";src:url("fonts/hind-siliguri-bold.woff2") format("woff2");font-weight:400 800;font-display:swap}
+:root{
+  --bg1:#0b0f2e;--bg2:#2a1260;--panel:rgba(17,22,64,.82);--panel2:rgba(30,36,92,.9);
+  --line:rgba(140,150,255,.18);--text:#fff;--muted:#b9bfe8;--yellow:#ffd21f;--cyan:#38e1ff;--green:#25d366;--red:#ff4d5e;
+}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{font-family:"HS","Noto Sans Bengali","Hind Siliguri",system-ui,sans-serif;color:var(--text);
+  background:linear-gradient(160deg,var(--bg1) 0%,#151a4a 45%,var(--bg2) 100%) fixed;min-height:100vh;line-height:1.55;font-size:16px}
+.bgfx{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.bgfx:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:44px 44px}
+.glow{position:absolute;width:70vmax;height:70vmax;border-radius:50%;filter:blur(60px);opacity:.35}
+.g1{background:#7b3cff;top:-30vmax;left:-25vmax;animation:drift1 22s ease-in-out infinite alternate}
+.g2{background:#1fb8ff;bottom:-35vmax;right:-30vmax;opacity:.22;animation:drift2 26s ease-in-out infinite alternate}
+@keyframes drift1{to{transform:translate(12vmax,10vmax)}}
+@keyframes drift2{to{transform:translate(-10vmax,-12vmax)}}
+@media (prefers-reduced-motion:reduce){.glow{animation:none}.card{animation:none!important}}
+.wrap{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:env(safe-area-inset-top) calc(14px + env(safe-area-inset-right)) 90px calc(14px + env(safe-area-inset-left))}
+body{overflow-x:clip}
+header.top{display:flex;align-items:center;gap:10px;padding:14px 2px 6px}
+.avatar{width:44px;height:44px;border-radius:50%;border:3px solid var(--yellow);object-fit:cover;flex:none;background:#222}
+.brand{font-size:17px;letter-spacing:.2px}
+.brand small{display:block;color:var(--muted);font-size:12.5px;line-height:1.2}
+.hero{padding:6px 2px 10px}
+.hero h1{margin:4px 0 2px;font-size:30px;line-height:1.25;text-shadow:0 2px 0 #050826}
+.hero h1 .k{color:var(--yellow)}
+.hero p{margin:0;color:var(--muted);font-size:15px}
+.stats{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:13.5px}
+.stat b{color:var(--yellow);font-weight:700}
+.sticky{position:sticky;top:0;z-index:5;padding:10px 0 8px;margin:0 -14px;padding-left:14px;padding-right:14px;
+  background:linear-gradient(180deg,rgba(11,15,46,.97) 70%,rgba(11,15,46,.0));backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.search{position:relative}
+.search input{width:100%;font:inherit;font-size:17px;color:#fff;background:var(--panel2);border:2px solid rgba(255,210,31,.55);
+  border-radius:14px;padding:12px 44px 12px 44px;outline:none}
+.search input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;display:none}
+.search input::placeholder{color:#9aa1d6}
+.search input:focus{border-color:var(--yellow);box-shadow:0 0 0 4px rgba(255,210,31,.15)}
+.search .ico{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:20px;height:20px;opacity:.85}
+.search .clr{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:rgba(255,255,255,.12);color:#fff;
+  width:30px;height:30px;border-radius:50%;font-size:18px;line-height:30px;cursor:pointer;display:none}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;font:inherit;font-size:14.5px;color:#fff;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer;white-space:nowrap}
+.chip.on{background:var(--yellow);color:#14123a;border-color:var(--yellow)}
+.chip .n{opacity:.7;font-size:12.5px;margin-left:4px}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:4px}
+.seg button{flex:1 1 30%;font:inherit;font-size:14px;color:#fff;background:transparent;border:0;border-radius:10px;padding:8px 4px;cursor:pointer;min-height:40px}
+.seg button.on{background:var(--cyan);color:#0b0f2e}
+.seg button .n{display:block;font-size:12px;opacity:.75}
+.more{display:block;width:100%;margin:14px 0 30px}
+.fillbtn{background:rgba(56,225,255,.14)!important;border-color:rgba(56,225,255,.6)!important;color:#bff4ff!important}
+.fsheet{position:fixed;inset:0;z-index:70;background:rgba(3,5,25,.78);display:flex;align-items:flex-end;justify-content:center}
+.fsheet[hidden]{display:none}
+.fbox{width:100%;max-width:640px;max-height:92vh;display:flex;flex-direction:column;background:#141a52;border:1px solid var(--line);border-radius:20px 20px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.5)}
+.fhead{display:flex;align-items:center;gap:8px;padding:12px 14px 8px;border-bottom:1px solid var(--line)}
+.fhead b{flex:1;font-size:16px;line-height:1.3}
+.fhead .fx{font:inherit;font-size:26px;line-height:1;background:transparent;border:0;color:#fff;min-width:44px;min-height:44px;cursor:pointer}
+.fbody{overflow-y:auto;padding:10px 14px;-webkit-overflow-scrolling:touch}
+.fhint{color:var(--muted);font-size:13.5px;margin:0 0 8px}
+.ffield{margin:0 0 10px}
+.ffield label{display:block;font-size:14px;color:var(--cyan);margin:0 0 4px}
+.ffield textarea{width:100%;box-sizing:border-box;font:inherit;font-size:16px;color:#fff;background:rgba(5,8,38,.7);border:1.5px solid var(--line);border-radius:12px;padding:9px 11px;resize:vertical;min-height:46px}
+.ffield textarea:focus{outline:none;border-color:var(--yellow)}
+.fprevh{font-size:14px;color:var(--muted);margin:12px 0 4px}
+.fprev{font:inherit;font-weight:500;font-size:14.5px;white-space:pre-wrap;word-break:break-word;margin:0;background:rgba(5,8,38,.55);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.fprev .fv{color:#7dff9b}
+.fprev .fe{color:#38e1ff}
+.ffoot{display:flex;gap:8px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.ffoot .copy{flex:1}
+
+.libnote{background:rgba(56,225,255,.1);border:1px solid rgba(56,225,255,.35);border-radius:12px;padding:9px 12px;margin-top:10px;font-size:14px}
+
+.result{color:var(--muted);font-size:14px;margin:6px 2px 0;min-height:20px}
+.mod{margin-top:22px}
+.mod h2{font-size:20px;margin:0 0 4px;display:flex;align-items:center;gap:8px}
+.mod h2 .tag{font-size:13px;background:var(--yellow);color:#14123a;border-radius:8px;padding:1px 9px}
+.lesson{margin:14px 0 6px}
+.lesson h3{font-size:16.5px;margin:0;color:#fff}
+.lesson h3 .lb{display:inline-block;color:var(--cyan);font-size:13.5px;margin-right:6px}
+.card{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--yellow);border-radius:14px;padding:12px 12px 12px 14px;margin:10px 0;
+  box-shadow:0 8px 24px rgba(3,5,30,.35);animation:pop .35s cubic-bezier(.34,1.56,.64,1) both}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+.card .t{font-size:15.5px;display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.card .ctx{color:var(--muted);font-size:13.5px;margin-top:2px}
+.card .skhow{margin-top:10px;font-size:12.5px}
+.card pre{font:inherit;font-weight:500;font-size:15.5px;white-space:pre-wrap;word-break:break-word;margin:10px 0 10px;background:rgba(5,8,38,.55);
+  border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:10px 12px;color:#f3f4ff;max-height:none}
+.card pre.clip{max-height:230px;overflow:hidden;position:relative;-webkit-mask-image:linear-gradient(180deg,#000 75%,transparent);mask-image:linear-gradient(180deg,#000 75%,transparent)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.copy{font:inherit;font-size:16px;font-weight:700;border:0;border-radius:12px;padding:10px 18px;background:var(--yellow);color:#14123a;cursor:pointer;min-height:44px;
+  box-shadow:0 4px 0 #b89300;transition:transform .08s}
+.copy:active{transform:translateY(2px);box-shadow:0 2px 0 #b89300}
+.copy.done{background:var(--green);color:#03240f;box-shadow:0 4px 0 #128a43}
+.ghost{font:inherit;font-size:14px;border:1px solid var(--line);background:transparent;color:#fff;border-radius:12px;padding:9px 12px;cursor:pointer;min-height:44px}
+.star{border:0;background:transparent;font-size:22px;line-height:1;cursor:pointer;color:#6b72b3;padding:2px 2px 0;flex:none;min-width:36px;min-height:36px}
+.star.on{color:var(--yellow)}
+.fill{display:inline-block;font-size:12px;color:#14123a;background:var(--cyan);border-radius:6px;padding:0 7px;margin-left:2px}
+mark{background:rgba(255,210,31,.85);color:#14123a;border-radius:3px;padding:0 1px}
+.empty{text-align:center;color:var(--muted);padding:40px 10px}
+.tip{background:rgba(56,225,255,.08);border:1px solid rgba(56,225,255,.35);border-radius:14px;padding:10px 12px;font-size:14px;color:#dff8ff;margin-top:12px}
+.tip b{color:var(--yellow)}
+.install{display:none;margin-top:10px}
+.pwa{display:flex;align-items:center;gap:10px;margin:6px 0 10px;padding:10px 8px 10px 10px;background:linear-gradient(135deg,rgba(56,225,255,.16),rgba(123,60,255,.22));border:2px solid rgba(56,225,255,.55);border-radius:16px;box-shadow:0 8px 24px rgba(3,5,30,.4)}
+.pwa[hidden]{display:none}
+.pwa img{width:46px;height:46px;border-radius:12px;flex:none;border:2px solid var(--yellow)}
+.pwa .pt{flex:1;min-width:0;line-height:1.3}
+.pwa .pt b{display:block;font-size:16px;color:#fff}
+.pwa .pt small{display:block;font-size:13px;color:var(--muted)}
+.pwa .pgo{font:inherit;font-size:15px;font-weight:700;background:var(--yellow);color:#14123a;border:0;border-radius:12px;padding:9px 14px;min-height:44px;cursor:pointer;flex:none}
+.pwa .px{font:inherit;font-size:22px;line-height:1;background:transparent;border:0;color:var(--muted);min-width:36px;min-height:44px;cursor:pointer;flex:none}
+.pglink{display:block;width:100%;margin:12px 0 0;font:inherit;font-size:14px;color:var(--cyan);background:transparent;border:1px dashed rgba(56,225,255,.5);border-radius:12px;padding:9px 10px;min-height:44px;cursor:pointer}
+.pglink[hidden]{display:none}
+.psheet{position:fixed;inset:0;z-index:60;background:rgba(3,5,25,.72);display:flex;align-items:flex-end;justify-content:center;padding:12px 12px calc(12px + env(safe-area-inset-bottom))}
+.psheet[hidden]{display:none}
+.psheet .pbox{width:100%;max-width:520px;background:#141a52;border:2px solid rgba(255,210,31,.6);border-radius:20px;padding:16px 16px 14px;box-shadow:0 -10px 40px rgba(0,0,0,.5)}
+.psheet h3{margin:0 0 4px;font-size:20px;color:var(--yellow)}
+.psheet .psub{margin:0 0 8px;color:var(--muted);font-size:14px}
+.psheet ol{margin:0 0 12px;padding-left:24px}
+.psheet li{margin:8px 0;font-size:16px;line-height:1.45}
+.psheet li b{color:var(--yellow)}
+.psheet .pnote{background:rgba(56,225,255,.08);border:1px solid rgba(56,225,255,.35);border-radius:12px;padding:8px 10px;font-size:14px;color:#dff8ff;margin:0 0 12px}
+.psheet .pok{width:100%;font:inherit;font-size:17px;font-weight:700;background:var(--yellow);color:#14123a;border:0;border-radius:14px;min-height:48px;cursor:pointer}
+.magic{margin:8px 0 14px;background:linear-gradient(160deg,rgba(255,210,31,.14),rgba(123,60,255,.16));border:2px solid rgba(255,210,31,.6);border-radius:18px;padding:14px 12px 6px;box-shadow:0 10px 30px rgba(3,5,30,.45)}
+.magic .mh{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.magic h2{margin:0;font-size:22px;line-height:1.3}
+.magic h2 .k{color:var(--yellow)}
+.magic .ms{color:var(--muted);font-size:14px;margin:4px 0 0}
+.magic .mtog{flex:none;font-size:13px;min-height:38px;padding:6px 10px}
+.magic .card{border-left-color:var(--cyan)}
+.magic .num{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:30px;border-radius:50%;background:var(--yellow);color:#14123a;font-size:15px;margin-right:8px;flex:none}
+.magic .card .t{align-items:center;justify-content:flex-start;font-size:17px}
+.magic.min .card pre,.magic.min .card .row,.magic.min .tip{display:none}
+.magic.min .card{padding:8px 12px;margin:6px 0}
+
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,40px);opacity:0;background:var(--green);color:#03240f;font-weight:700;border-radius:999px;padding:10px 20px;z-index:20;
+  transition:all .25s cubic-bezier(.34,1.56,.64,1);pointer-events:none;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.toast.show{transform:translate(-50%,0);opacity:1}
+.totop{position:fixed;right:14px;bottom:20px;z-index:10;width:48px;height:48px;border-radius:50%;border:0;background:var(--panel2);color:var(--yellow);font-size:22px;
+  box-shadow:0 6px 18px rgba(0,0,0,.4);display:none;cursor:pointer}
+.gate{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(160deg,#0b0f2e,#2a1260)}
+.gate.hide{display:none}
+.gbox{width:100%;max-width:380px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:24px 20px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.45);animation:pop .4s cubic-bezier(.34,1.56,.64,1) both}
+.gbox img{width:84px;height:84px;border-radius:50%;border:4px solid var(--yellow);object-fit:cover}
+.gbox h2{margin:10px 0 2px;font-size:24px}.gbox h2 .k{color:var(--yellow)}
+.gbox p{margin:0 0 14px;color:var(--muted);font-size:14.5px}
+.gbox input{width:100%;font:inherit;font-size:20px;text-align:center;letter-spacing:1px;color:#fff;background:var(--panel2);border:2px solid rgba(255,210,31,.55);border-radius:14px;padding:12px;outline:none}
+.gbox input:focus{border-color:var(--yellow);box-shadow:0 0 0 4px rgba(255,210,31,.15)}
+.gbox .copy{width:100%;margin-top:12px}
+.gerr{color:var(--red);min-height:22px;font-size:14px;margin-top:8px}
+.gnote{font-size:12.5px!important;margin:4px 0 0!important}
+.gbox.loading p,.gbox.loading input,.gbox.loading .gnote{display:none}
+footer .out{color:var(--yellow);background:none;border:0;font:inherit;cursor:pointer;text-decoration:underline;padding:0 4px}
+.gbox.shake{animation:shake .35s}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:15;display:flex;justify-content:center;background:rgba(9,12,40,.96);border-top:1px solid var(--line);
+  padding:6px calc(6px + env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) calc(6px + env(safe-area-inset-left));backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.tabs a{flex:1;max-width:160px;text-align:center;color:var(--muted);text-decoration:none;font-size:13.5px;padding:4px 2px;border-radius:12px;line-height:1.3}
+.tabs a span{display:block;font-size:20px}
+.tabs a.on{color:var(--yellow);background:rgba(255,210,31,.1)}
+@media (max-width:430px){.tabs{padding-left:2px;padding-right:2px}.tabs a{font-size:11px!important;padding:4px 0;white-space:nowrap}.tabs a span{font-size:18px}}
+.hhero{padding:8px 2px 4px}
+.hhero h1{margin:4px 0 6px;font-size:30px;line-height:1.25;text-shadow:0 2px 0 #050826}
+.hhero h1 .k{color:var(--yellow)}
+.hhero p{color:var(--muted);margin:0;font-size:15px}
+.hmagic{display:block;text-decoration:none;color:#fff;margin:14px 0 4px;background:linear-gradient(90deg,rgba(255,210,31,.2),rgba(255,210,31,.06));border:1px solid rgba(255,210,31,.55);border-radius:16px;padding:12px 14px;font-size:16px}
+.hmagic span{display:block;color:var(--muted);font-size:13.5px;margin-top:2px}
+.hsec{font-size:18px;margin:18px 2px 8px}
+.hgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hcard{position:relative;display:flex;flex-direction:column;text-decoration:none;color:#fff;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px;min-height:150px}
+.hcard.new{border-color:rgba(56,225,255,.45);background:linear-gradient(160deg,rgba(56,225,255,.14),var(--panel) 60%)}
+.hcard.new::after{content:"নতুন";position:absolute;top:10px;right:10px;background:var(--cyan);color:#0b0f2e;font-size:11.5px;font-weight:700;border-radius:999px;padding:1px 8px}
+.hcard i{font-style:normal;font-size:28px;line-height:1}
+.hcard>b{font-size:16px;margin-top:8px;line-height:1.3}
+.hcard span{color:var(--muted);font-size:13px;margin-top:4px;flex:1;line-height:1.4}
+.hcard em{font-style:normal;color:var(--yellow);font-size:14px;margin-top:8px}
+.hrow{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.hrow a{display:flex;align-items:center;gap:8px;text-decoration:none;color:#fff;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:11px 12px;font-size:14.5px}
+.hrow a i{font-style:normal;font-size:20px}
+@media (min-width:600px){.hhero h1{font-size:36px}.hgrid{grid-template-columns:1fr 1fr 1fr}.hrow{grid-template-columns:1fr 1fr 1fr}}
+.wrap{padding-bottom:110px!important}
+.totop{bottom:86px!important}.toast{bottom:90px!important}
+.quick{display:grid;gap:10px;margin:6px 0 4px}
+.qcard{background:rgba(255,210,31,.08);border:1px solid rgba(255,210,31,.4);border-radius:14px;padding:10px 12px;font-size:14.5px}
+.qcard b{color:var(--yellow);display:block;font-size:15.5px;margin-bottom:2px}
+.fix{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:14px;padding:12px 14px;margin:10px 0;animation:pop .35s cubic-bezier(.34,1.56,.64,1) both}
+.fix .q{font-size:16px}
+.fix .a{margin-top:8px;padding:8px 10px;background:rgba(5,8,38,.55);border-radius:10px;border:1px solid rgba(255,255,255,.08);font-size:15px}
+.fix .a .ar{color:var(--green);font-weight:700;margin-right:4px}
+.fix .from{display:block;color:var(--cyan);font-size:12.5px;margin-top:4px}
+.mini{font:inherit;font-size:13.5px;border:0;border-radius:10px;padding:6px 12px;background:var(--yellow);color:#14123a;cursor:pointer;margin-top:8px;min-height:36px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:8px}
+.panel label{display:block;font-size:14.5px;color:var(--muted);margin-bottom:12px}
+.panel input,.panel select{display:block;width:100%;margin-top:5px;font:inherit;font-size:16px;color:#fff;background:var(--panel2);border:2px solid rgba(255,210,31,.4);border-radius:12px;padding:10px 12px;outline:none;color-scheme:dark}
+.panel input:focus,.panel select:focus{border-color:var(--yellow)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.copy.wide{width:100%}
+.note{color:var(--muted);font-size:13.5px;margin:10px 0 0}
+.plan{margin-top:16px}
+.prow{display:grid;grid-template-columns:62px minmax(0,1fr);gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:9px 10px;margin:8px 0}
+.prow .d{text-align:center;background:rgba(255,210,31,.12);border-radius:10px;padding:4px 2px;font-size:12.5px;color:var(--muted);line-height:1.3}
+.prow .d b{display:block;color:var(--yellow);font-size:20px}
+.prow .f{display:inline-block;font-size:12px;background:var(--cyan);color:#06233a;border-radius:6px;padding:0 7px;margin-bottom:2px}
+.prow .tp{font-size:15.5px}
+.row.center{justify-content:center;margin-top:12px}
+a.copy{display:inline-flex;align-items:center;text-decoration:none}
+[hidden]{display:none!important}
+footer{color:var(--muted);text-align:center;font-size:13px;margin-top:40px}
+footer img{width:28px;height:28px;border-radius:50%;border:2px solid var(--yellow);vertical-align:middle;margin-right:6px}
+@media (min-width:600px){.hero h1{font-size:36px}}
+
+.chatlog{display:flex;flex-direction:column;gap:10px;margin:10px 0 0}
+.msg{max-width:92%;padding:10px 13px;border-radius:16px;font-size:15.5px;line-height:1.6;word-wrap:break-word;white-space:normal}
+.msg.u{align-self:flex-end;background:rgba(255,210,31,.16);border:1px solid rgba(255,210,31,.4);border-bottom-right-radius:5px}
+.msg.b{align-self:flex-start;background:var(--panel);border:1px solid var(--line);border-bottom-left-radius:5px}
+.msg.e{align-self:center;background:rgba(255,77,94,.12);border:1px solid rgba(255,77,94,.4);font-size:14.5px}
+.msg pre{white-space:pre-wrap;background:var(--panel2);border:1px solid rgba(56,225,255,.35);border-radius:10px;padding:9px 10px;margin:8px 0 4px;font:inherit;font-size:14.5px}
+.msg .cp{font:inherit;font-size:13px;border:0;border-radius:8px;padding:4px 10px;background:var(--cyan);color:#0b0f2e;cursor:pointer;margin-bottom:4px}
+.typing{opacity:.75}
+.typing:after{content:"";display:inline-block;width:1.2em;text-align:left;animation:dots 1.2s steps(4) infinite}
+@keyframes dots{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
+.botbar{position:sticky;bottom:calc(70px + env(safe-area-inset-bottom));z-index:5;display:flex;gap:8px;align-items:flex-end;margin-top:12px;padding:8px;background:rgba(9,12,40,.94);border:1px solid var(--line);border-radius:16px}
+.botbar textarea{flex:1;font:inherit;font-size:16px;color:#fff;background:var(--panel2);border:2px solid rgba(255,210,31,.4);border-radius:12px;padding:9px 11px;resize:none;outline:none;min-height:46px;max-height:140px}
+.botbar textarea:focus{border-color:var(--yellow)}
+.botbar .copy{padding:10px 14px}
+.botmeta{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--muted);margin-top:6px}
+.botmeta button{font:inherit;font-size:13px;background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;padding:0}
+.sugg{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.sugg button{font:inherit;font-size:14px;color:#fff;background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:7px 12px;cursor:pointer}
+
+.rq{margin-bottom:14px}.rq b{display:block;font-size:15.5px;margin-bottom:6px}
+.ropts{display:flex;flex-wrap:wrap;gap:8px}
+.ropt{margin:0!important;color:#fff!important;font-size:14.5px!important}
+.ropt input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.ropt span{display:inline-block;background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer}
+.ropt input:checked+span{background:var(--yellow);color:#14123a;border-color:var(--yellow)}
+.ropt input:focus-visible+span{outline:2px solid var(--cyan)}
+.ghost.wide{width:100%;margin-top:10px}
+.rsum{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-top:10px}
+.rsl{font-size:17px}.rsl b{color:var(--yellow)}
+.rbar{height:10px;background:rgba(255,255,255,.1);border-radius:99px;margin:10px 0 4px;overflow:hidden}
+.rbar i{display:block;height:100%;background:linear-gradient(90deg,var(--yellow),var(--green));border-radius:99px;transition:width .4s}
+.rsl2{display:flex;justify-content:space-between;font-size:13.5px;color:var(--muted)}
+.rtags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.rtags span{font-size:12.5px;background:rgba(56,225,255,.12);border:1px solid rgba(56,225,255,.35);border-radius:8px;padding:1px 8px}
+.rsum .out{color:var(--yellow);background:none;border:0;font:inherit;font-size:13.5px;cursor:pointer;text-decoration:underline;padding:8px 0 0}
+.rday{background:var(--panel);border:1px solid var(--line);border-radius:14px;margin:9px 0;overflow:hidden}
+.rday.today{border-color:var(--yellow);box-shadow:0 0 0 2px rgba(255,210,31,.25)}
+.rday.done{opacity:.78}.rday.done .rdn{background:rgba(37,211,102,.18)}.rday.done .rdn b{color:var(--green)}
+.rdh{display:grid;grid-template-columns:54px minmax(0,1fr) 26px;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:0;color:#fff;font:inherit;padding:9px 10px;cursor:pointer}
+.rdn{text-align:center;background:rgba(255,210,31,.12);border-radius:10px;padding:3px 2px;font-size:12px;color:var(--muted);line-height:1.2}
+.rdn b{display:block;color:var(--yellow);font-size:20px}
+.rdt{font-size:15px;line-height:1.4}.rdt small{display:block;color:var(--muted);font-size:12.5px}.rdt em{color:var(--yellow);font-style:normal}
+.rck{color:var(--green);font-size:20px;text-align:center}
+.rbody{padding:0 12px 12px}
+.rles{border-top:1px solid var(--line);padding-top:10px;margin-top:4px}
+.rlh{font-size:15.5px;margin-bottom:6px}.rlh .lb{display:inline-block;font-size:12px;background:var(--cyan);color:#06233a;border-radius:6px;padding:0 7px;margin-right:6px}
+.rout,.rtask,.rtip{margin:6px 0;font-size:14.5px}.rout{color:var(--muted)}.rtask b{color:var(--yellow)}
+.rtip{background:rgba(56,225,255,.1);border-radius:10px;padding:6px 9px}
+.rcmd{background:rgba(5,8,38,.55);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:9px 10px;margin:8px 0}
+.rct{font-size:13.5px;color:var(--cyan);margin-bottom:4px}
+.rcmd pre{white-space:pre-wrap;word-wrap:break-word;margin:0 0 6px;font:inherit;font-size:14.5px}
+.rcmd pre.clip{max-height:150px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+.rfoot{margin-top:10px;gap:8px}
+.rnudge{display:block;text-decoration:none;color:#fff;margin-top:12px;background:linear-gradient(90deg,rgba(255,210,31,.18),rgba(56,225,255,.12));border:1px solid rgba(255,210,31,.5);border-radius:14px;padding:10px 12px;font-size:14.5px}
+.rnudge b{color:var(--yellow)}
+
+.rboard{background:var(--panel);border:1px solid rgba(255,210,31,.45);border-radius:16px;padding:12px 14px;margin:12px 0}
+.rbh{display:flex;align-items:baseline;gap:8px;font-size:17px}.rbh b{color:var(--yellow)}.rbh small{color:var(--muted);font-size:13px}
+.brow{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:8px;align-items:center;padding:7px 4px;border-bottom:1px solid var(--line);font-size:15px}
+.brow:last-of-type{border-bottom:0}
+.brow .bk{text-align:center;font-size:17px;color:var(--muted)}
+.brow .bd{color:var(--yellow);font-size:14px;white-space:nowrap}
+.brow.me{background:rgba(255,210,31,.12);border-radius:10px}
+.bnote{color:var(--muted);font-size:13px;margin:8px 0 0}
+.bacts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.bacts button{font:inherit;font-size:13.5px;background:none;border:0;color:var(--yellow);text-decoration:underline;cursor:pointer;padding:4px 0}
+.bform{margin-top:10px;background:rgba(5,8,38,.5);border-radius:12px;padding:10px}
+.bform input[type=text]{width:100%;font:inherit;font-size:16px;color:#fff;background:var(--panel2);border:2px solid rgba(255,210,31,.4);border-radius:10px;padding:8px 10px;outline:none}
+.bform label{display:flex;gap:8px;align-items:center;font-size:14.5px;margin:10px 0}
+.bform input[type=checkbox]{width:20px;height:20px;accent-color:#ffd21f}
+
+/* ---- video kits ---- */
+.tabs a{font-size:12.5px}
+.kitsteps{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:4px 14px;margin:10px 0}
+.kitsteps summary{cursor:pointer;padding:10px 0;font-size:16px}
+.kitsteps ol{margin:0 0 12px;padding-left:22px;color:var(--muted);font-size:14.5px}
+.kitsteps ol b{color:var(--text)}
+.kit{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--cyan);border-radius:14px;padding:14px;margin:12px 0}
+.kit h3{margin:0 0 4px;font-size:19px}
+.kit h3 small{color:var(--muted);font-size:13px;font-weight:400}
+.kit p{margin:4px 0;color:var(--muted);font-size:14.5px}
+.kit p.need b{color:var(--text)}
+.kbtns{display:flex;flex-direction:column;gap:8px;margin:12px 0 6px}
+.kbtns .copy{width:100%;justify-content:center;text-align:center}
+.copy.alt{background:transparent;color:var(--yellow);border:2px solid var(--yellow)}
+.copy.go{background:var(--cyan);color:#06213a}
+.kmore{margin-top:6px}
+.kmore summary{cursor:pointer;color:var(--yellow);padding:6px 0;font-size:15px}
+.kp{background:rgba(5,8,38,.55);border-radius:10px;padding:10px;margin:8px 0}
+.kp .pt{font-size:14.5px;margin-bottom:4px}
+.kp pre{font:inherit;font-size:14.5px;white-space:pre-wrap;word-break:break-word;margin:0 0 8px;color:#e8eaff}
+.kp .copy{font-size:14px;min-height:38px;padding:6px 14px}
+.ksrc{font-size:12.5px;color:var(--muted);margin-top:8px;word-break:break-word}
+.knote{font-size:13.5px;color:var(--muted);background:rgba(56,225,255,.08);border:1px dashed rgba(56,225,255,.35);border-radius:12px;padding:10px 12px;margin:10px 0}
+
+.htools{border-color:rgba(37,211,102,.55)!important;background:linear-gradient(160deg,rgba(37,211,102,.16),var(--panel) 60%)!important}
+.tcard{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--green);border-radius:14px;padding:12px 12px 12px 14px;margin:10px 0}
+.tcard.pop{border-left-color:var(--yellow)}
+.tcard .th{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tcard .th b{font-size:17px}
+.tb{font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.tb.pf{background:rgba(37,211,102,.18);color:#7dffb0}.tb.pt{background:rgba(255,210,31,.16);color:var(--yellow)}
+.tb.pp{background:rgba(255,77,94,.16);color:#ff9aa5}.tb.pq{background:rgba(255,255,255,.1);color:var(--muted)}
+.tb.gd{background:rgba(56,225,255,.16);color:var(--cyan)}
+.tcard .td{margin:6px 0 2px;font-size:15px;line-height:1.45}
+.tcard .tm{color:var(--muted);font-size:13px}
+.tcard .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.tcard .row .copy{font-size:15px}
+.tsteps{margin:10px 0 0;padding-left:22px;font-size:15px;line-height:1.5}
+.tsteps li{margin:4px 0}
+.tbox{max-height:86vh;overflow-y:auto;text-align:left}
+.tbox h4{margin:14px 0 4px;font-size:16px;color:var(--yellow)}
+.tbox p{margin:0;font-size:15px;line-height:1.5}
+.tbox ul{margin:0;padding-left:22px}
+.tbox li{margin:6px 0;font-size:15px;line-height:1.45}
+.tbox .tact{display:flex;flex-direction:column;gap:8px;margin-top:16px}
+.tbox .tact .copy,.tbox .tact .ghost{width:100%;justify-content:center;text-align:center}
+.tbox .tsrc{display:block;margin-top:10px;font-size:12.5px;color:var(--muted)}
+.tbox .tsrc a{color:var(--muted)}
+.tmore{display:block;width:100%;margin:12px 0}
+#tseg button{flex:1 1 22%;font-size:14px;padding-left:4px;padding-right:4px}
+
+.hguide{border-color:rgba(56,225,255,.55)!important;background:linear-gradient(160deg,rgba(56,225,255,.16),var(--panel) 60%)!important}
+#gseg button{font-size:14.5px}
+.gintro{color:var(--muted);font-size:15px;margin:12px 2px 4px;line-height:1.5}
+.gsec{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--cyan);border-radius:14px;margin:10px 0;padding:0 14px}
+.gsec.rule{border-left-color:var(--red)}
+.gsec summary{cursor:pointer;list-style:none;padding:13px 0;font-size:16.5px;font-weight:700;display:flex;gap:10px;align-items:flex-start;line-height:1.35}
+.gsec summary::-webkit-details-marker{display:none}
+.gsec summary .gn{flex:none;min-width:28px;height:28px;border-radius:50%;background:rgba(56,225,255,.16);color:var(--cyan);display:flex;align-items:center;justify-content:center;font-size:14px}
+.gsec.rule summary .gn{background:rgba(255,77,94,.16);color:#ff9aa5}
+.gsec summary .ga{margin-left:auto;color:var(--muted);font-weight:400;transition:transform .2s}
+.gsec[open] summary .ga{transform:rotate(180deg)}
+.gbody{padding:0 0 14px}
+.gbody p{margin:0 0 8px;font-size:15px;line-height:1.55}
+.gbody h5{margin:12px 0 4px;font-size:15px;color:var(--yellow)}
+.gbody ol,.gbody ul{margin:0;padding-left:22px}
+.gbody li{margin:6px 0;font-size:15px;line-height:1.5}
+.gbody ol li::marker{color:var(--cyan);font-weight:700}
+.gbody .gdo{background:rgba(37,211,102,.08);border:1px solid rgba(37,211,102,.35);border-radius:12px;padding:6px 12px 6px 30px;margin-top:10px}
+.gbody .gdo h5{color:#7dffb0;margin-left:-18px}
+.gwarn{background:rgba(255,210,31,.08);border:1px solid rgba(255,210,31,.4);border-radius:12px;padding:8px 10px;font-size:13.5px;color:#fff3c4;margin-top:10px;line-height:1.45}
+.gsrc{margin-top:10px;font-size:12.5px;color:var(--muted);line-height:1.6}
+.gsrc a{color:var(--muted)}
+.gfoot{color:var(--muted);font-size:13px;text-align:center;margin:16px 4px 30px;line-height:1.5}
+
+.hfree{border-color:rgba(255,140,60,.6)!important;background:linear-gradient(160deg,rgba(255,140,60,.18),var(--panel) 60%)!important}
+#rseg button{font-size:14px}
+.rcard{background:var(--panel);border:1px solid var(--line);border-left:4px solid #ff8c3c;border-radius:14px;margin:10px 0;padding:0 14px}
+.rcard summary{cursor:pointer;list-style:none;padding:12px 0;display:block}
+.rcard summary::-webkit-details-marker{display:none}
+.rcard .rt{display:flex;gap:8px;align-items:flex-start;font-size:16.5px;font-weight:700;line-height:1.35}
+.rcard .rt .ga{margin-left:auto;color:var(--muted);font-weight:400;transition:transform .2s}
+.rcard[open] .rt .ga{transform:rotate(180deg)}
+.rcard .rd{color:var(--muted);font-size:14px;margin:4px 0 0;line-height:1.45}
+.rbad{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+.rbad span{font-size:12.5px;border-radius:999px;padding:3px 9px;border:1px solid}
+.rbad .g{color:#7dffb0;border-color:rgba(37,211,102,.45);background:rgba(37,211,102,.1)}
+.rbad .y{color:#ffe27a;border-color:rgba(255,210,31,.45);background:rgba(255,210,31,.1)}
+.rbad .r{color:#ff9aa5;border-color:rgba(255,77,94,.45);background:rgba(255,77,94,.1)}
+.rlic li{white-space:pre-line;word-break:break-word}
+.rmob{font-size:14px;color:#cfe9ff;margin:10px 0 0;line-height:1.5}
+.rbtn{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.rbtn a{flex:1 1 45%;text-align:center;text-decoration:none;font-size:14.5px;color:#0b0f2e;background:var(--yellow);border-radius:12px;padding:10px 8px;font-weight:700}
+.rbtn a.l2{background:transparent;color:#fff;border:1px solid var(--line)}
+</style>
+</head>
+<body>
+<div class="gate" id="gate">
+  <form class="gbox" id="gform" autocomplete="on">
+    <img src="img/maruf.jpg" alt="Pagepilot Maruf">
+    <h2>কমান্ড <span class="k">বক্স</span></h2>
+    <p>Ai automation কোর্সের ছাত্রদের জন্য। আপনার ফোন নম্বর আর আপনাকে দেওয়া নিজের কোডটা লিখুন। একবার লিখলেই এই ফোনে মনে থাকবে।</p>
+    <input id="gphone" type="tel" inputmode="tel" autocomplete="tel" placeholder="ফোন নম্বর (০১৭…)" aria-label="ফোন নম্বর">
+    <input id="gcode" type="text" inputmode="numeric" autocomplete="one-time-code" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="৬ অঙ্কের কোড" aria-label="আপনার কোড" style="margin-top:10px">
+    <button class="copy" type="submit" id="gbtn">খুলুন</button>
+    <div class="gerr" id="gerr"></div>
+    <p class="gnote">এক লগইন সর্বোচ্চ ২টা ফোনে চলে। কোড কাউকে দেবেন না।</p>
+    <button class="pglink" id="pwaGate" type="button" hidden>📲 ফোনের হোম স্ক্রিনে অ্যাপের মতো রাখবেন? নিয়ম দেখুন</button>
+  </form>
+</div>
+<div class="bgfx"><div class="glow g1"></div><div class="glow g2"></div></div>
+<div class="wrap">
+  <header class="top">
+    <img class="avatar" src="img/maruf.jpg" alt="Pagepilot Maruf">
+    <div class="brand">Pagepilot Maruf<small>Ai automation (অটো পোস্ট) কোর্স</small></div>
+  </header>
+  <div class="pwa" id="pwaBar" hidden>
+    <img src="icons/icon-192.png" alt="">
+    <div class="pt"><b>📲 হোম স্ক্রিনে রাখুন</b><small>অ্যাপের মতো এক চাপে খুলবে</small></div>
+    <button class="pgo" id="pwaGo" type="button">রাখুন</button>
+    <button class="px" id="pwaX" type="button" aria-label="এখন না">×</button>
+  </div>
+
+  <div id="vHome" class="view">
+  <section class="hhero">
+    <h1>স্বাগতম 👋<br><span class="k">কী বানাতে চান?</span></h1>
+    <p>নিচের যেকোনো একটা চাপুন, সেই কমান্ডগুলো খুলে যাবে। এক চাপে কপি করে Muse, Claude বা ChatGPT-এ পেস্ট করুন।</p>
+    <div class="stats"><span class="stat"><b id="hAll">০</b>টা কমান্ড</span><span class="stat">ইন্টারনেট ছাড়াও চলে</span></div>
+  </section>
+  <a class="hmagic" href="#cmd" data-go="magic">⭐ <b>শুরুতেই ৭টা ম্যাজিক কমান্ড</b><span>Muse চালানোর জন্য, ১ থেকে ৭ একটা একটা করে →</span></a>
+  <a class="hmagic htools" href="#tools">🤖 <b>নতুন: ৬২৯টা এআই টুল এক জায়গায়</b><span>কাজ লিখে খুঁজুন: ভিডিও, ছবি, ভয়েস, সাবটাইটেল, ওয়েবসাইট। ১০০টায় ধাপে ধাপে পুরো গাইড →</span></a>
+  <a class="hmagic hguide" href="#guide">📘 <b>নতুন: পেজ আর চ্যানেল খোলার পুরো গাইড</b><span>ফেসবুক পেজ আর ইউটিউব চ্যানেল শুরু থেকে ধাপে ধাপে, সাথে কোন কাজে মনিটাইজেশন ঝুঁকিতে পড়ে →</span></a>
+  <a class="hmagic hfree" href="#free">🎵 <b>নতুন: ফ্রি মিউজিক, SFX, ভিডিও আর ছবির সাইট</b><span>কপিরাইট ঝামেলা ছাড়া কোথা থেকে নেবেন, কোনটায় ক্রেডিট লাগে, ক্লেইম এলে কী করবেন →</span></a>
+  <h2 class="hsec">নতুন যা এসেছে</h2>
+  <div class="hgrid">
+    <a class="hcard new" href="#cmd" data-go="vid"><i>🎬</i><b>এআই ভিডিও প্রম্পট</b><span>প্রোডাক্ট অ্যাড, সিনেমাটিক, কার্টুন, নিজের ছবি নড়ানো, রিলের বি-রোল</span><em><b id="hVid">…</b>টা</em></a>
+    <a class="hcard new" href="#cmd" data-go="char"><i>🎭</i><b>একই কার্টুন চরিত্র</b><span>চরিত্র শিট বানিয়ে পুরো গল্পের সব দৃশ্যে একই চরিত্র রাখুন</span><em><b id="hChar">…</b>টা</em></a>
+    <a class="hcard new" href="#cmd" data-go="skill"><i>🧩</i><b>Claude স্কিল</b><span>রেডি স্কিল, ZIP নামিয়ে Claude-এ আপলোড করুন</span><em><b id="hSkill">…</b>টা</em></a>
+    <a class="hcard new" href="#cmd" data-go="img"><i>🖼️</i><b>ছবি বানানোর প্রম্পট</b><span>নিজের ছবি বদলানো, প্রোফাইল ছবি, উৎসব, থাম্বনেইল, লোগো, প্রোডাক্ট</span><em><b id="hImg">…</b>টা</em></a>
+    <a class="hcard" href="#cmd" data-go="lib"><i>✨</i><b>কমান্ড লাইব্রেরি</b><span>হুক, স্ক্রিপ্ট, ভয়েস, SEO, ক্যাপশন, পেজ গ্রোথ, ক্লায়েন্টের কাজ</span><em><b id="hLib">…</b>টা</em></a>
+    <a class="hcard" href="#cmd" data-go="course"><i>📚</i><b>কোর্সের পাঠের কমান্ড</b><span>প্রতিটা পাঠের কমান্ড, পাঠ ধরে সাজানো</span><em><b id="hCourse">…</b>টা</em></a>
+  </div>
+  <h2 class="hsec">আরো যা আছে</h2>
+  <div class="hrow">
+    <a href="#tools"><i>🤖</i>এআই টুল ডিরেক্টরি</a>
+    <a href="#guide"><i>📘</i>পেজ ও চ্যানেল গাইড</a>
+    <a href="#free"><i>🎵</i>ফ্রি মিউজিক ও ভিডিও</a>
+    <a href="#road"><i>🗺️</i>৩০ দিনের রোডম্যাপ</a>
+    <a href="#kits"><i>🎬</i>ভিডিও কিট</a>
+    <a href="#fix"><i>🛠️</i>সমস্যার সমাধান</a>
+    <a href="#plan"><i>📅</i>পোস্ট প্ল্যানার</a>
+    <a href="#bot"><i>💬</i>সাপোর্ট চ্যাট</a>
+  </div>
+  </div>
+
+  <div id="vCmd" class="view" hidden>
+  <section class="magic" id="magic">
+    <div class="mh"><div><h2>⭐ শুরুতেই এই <span class="k">৭টা ম্যাজিক কমান্ড</span></h2>
+      <p class="ms">Muse চালানোর জন্য। ১ থেকে ৭, একটা একটা করে কপি করে Muse-কে দিন।</p></div>
+      <button class="ghost mtog" id="magicTog" type="button">ছোট করুন ▲</button></div>
+    <div class="tip">প্রতিটা কমান্ড আলাদা বক্সে। <b>[ ]</b> চিহ্নের জায়গায় নিজের তথ্য বসান, যেমন আপনার ব্র্যান্ডের নাম বা সময়।</div>
+    <div id="magicList"></div>
+  </section>
+
+  <section class="hero">
+    <h1>কোর্সের সব <span class="k">কমান্ড</span><br>এক জায়গায়</h1>
+    <p>পাঠ ধরে খুঁজুন, এক চাপে কপি করুন, তারপর Muse বা Claude-এ পেস্ট করুন।</p>
+    <div class="stats"><span class="stat"><b id="sPrompts">০</b>টা কমান্ড</span><span class="stat"><b id="sLessons">০</b>টা পাঠ</span><span class="stat">ইন্টারনেট ছাড়াও চলে</span></div>
+    <div class="tip"><b>[ ]</b> চিহ্নের জায়গায় নিজের কথা বসাবেন, যেমন আপনার পেজের নাম বা টপিক। বাকি লেখা যেমন আছে তেমন রাখুন।</div>
+    <a class="rnudge" id="roadnudge" href="#road" hidden>🗺️ <b>নতুন: নিজের ৩০ দিনের রোডম্যাপ</b><br>৫টা প্রশ্নের উত্তর দিন, কোন দিন কোন পাঠ আর কমান্ড, সাজিয়ে দেব →</a>
+  </section>
+
+  <div class="sticky">
+    <div class="search">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#ffd21f" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="M16 16l5 5"/></svg>
+      <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="খুঁজুন: হুক, থাম্বনেইল, ভয়েস, পাঠ ১৫…" aria-label="কমান্ড খুঁজুন">
+      <button class="clr" id="clr" aria-label="মুছুন">×</button>
+    </div>
+    <div class="seg" id="seg"><button type="button" data-s="all">সব<span class="n" id="segAll"></span></button><button type="button" data-s="course" class="on">কোর্স<span class="n" id="segCourse"></span></button><button type="button" data-s="lib">✨ লাইব্রেরি<span class="n" id="segLib">আসছে…</span></button><button type="button" data-s="img">🖼️ ছবি<span class="n" id="segImg">আসছে…</span></button><button type="button" data-s="vid">🎬 ভিডিও<span class="n" id="segVid">আসছে…</span></button><button type="button" data-s="skill">🧩 স্কিল<span class="n" id="segSkill">আসছে…</span></button></div>
+    <div class="chips" id="chips"></div>
+    <div class="result" id="result"></div>
+  </div>
+
+  <main id="list"></main>
+  </div>
+
+  <div id="vTools" class="view" hidden>
+  <section class="hero">
+    <h1>🤖 <span class="k">এআই টুল</span><br>এক জায়গায়</h1>
+    <p>কী কাজ করতে চান লিখুন, সেই কাজের টুল চলে আসবে। প্রতিটা টুলে সাইটের লিংক আর কীভাবে চালাবেন।</p>
+    <div class="stats"><span class="stat"><b>৬২৯</b>টা টুল</span><span class="stat"><b>১০০</b>টায় পুরো গাইড</span><span class="stat">১৯টা বিভাগ</span></div>
+    <div class="tip">দাম আর ফ্রি সুবিধা ডিসেম্বর ২০২৬-এ টুলের নিজের সাইট থেকে মিলানো। এগুলো প্রায়ই বদলায়, টাকা দেওয়ার আগে সাইটে আরেকবার দেখে নিন।</div>
+  </section>
+  <div class="sticky">
+    <div class="search">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#ffd21f" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="M16 16l5 5"/></svg>
+      <input id="tq" type="search" inputmode="search" autocomplete="off" placeholder="কাজ লিখুন: ভিডিও থেকে সাবটাইটেল, লোগো…" aria-label="এআই টুল খুঁজুন">
+      <button class="clr" id="tclr" type="button" aria-label="মুছুন">×</button>
+    </div>
+    <div class="seg" id="tseg"><button type="button" data-f="all" class="on">সব</button><button type="button" data-f="free">ফ্রি আছে</button><button type="button" data-f="mob">📱 ফোনে চলে</button><button type="button" data-f="guide">📘 পুরো গাইড</button></div>
+    <div class="chips" id="tcats"></div>
+    <div class="result" id="tres"></div>
+  </div>
+  <main id="toolList"></main>
+  </div>
+
+  <div id="vGuide" class="view" hidden>
+  <section class="hero">
+    <h1>📘 <span class="k">পেজ আর চ্যানেল</span><br>শুরু থেকে শেষ</h1>
+    <p>ফেসবুক পেজ আর ইউটিউব চ্যানেল খোলা, সাজানো, নিরাপদ রাখা, মনিটাইজেশন আর নিয়ম। সব মোবাইল দিয়েই।</p>
+    <div class="tip" id="gnote">ধাপগুলো ফেসবুক, Meta আর ইউটিউবের অফিসিয়াল পেজ থেকে মেলানো।</div>
+  </section>
+  <div class="sticky">
+    <div class="seg" id="gseg"><button type="button" data-g="fb" class="on">📘 ফেসবুক পেজ</button><button type="button" data-g="yt">▶️ ইউটিউব চ্যানেল</button><button type="button" data-g="rules">⚠️ নিয়ম</button></div>
+  </div>
+  <main id="guideList"></main>
+  </div>
+
+  <div id="vFree" class="view" hidden>
+  <section class="hero">
+    <h1>🎵 <span class="k">ফ্রি মিউজিক, SFX,</span><br>ভিডিও আর ছবি</h1>
+    <p>কপিরাইট ঝামেলা ছাড়া কোথা থেকে নেবেন, কোনটায় নাম দিতে হয়, মনিটাইজড ভিডিওতে চলে কিনা, আর ফোনে রিলে বসানোর ধাপ।</p>
+    <div class="tip" id="rnote">প্রতিটা সাইটের লাইসেন্স সেই সাইটের নিজের পেজ থেকে মেলানো।</div>
+  </section>
+  <div class="sticky">
+    <div class="seg" id="rseg"><button type="button" data-r="music" class="on">🎵 মিউজিক</button><button type="button" data-r="sfx">🔊 SFX</button><button type="button" data-r="video">🎬 ভিডিও</button><button type="button" data-r="photo">🖼️ ছবি</button><button type="button" data-r="icon">✏️ আইকন</button><button type="button" data-r="safe">🛡️ নিরাপদ থাকুন</button></div>
+  </div>
+  <main id="resList"></main>
+  </div>
+
+  <div id="vRoad" class="view" hidden>
+    <div id="roadbox"></div>
+  </div>
+
+  <div id="vFix" class="view" hidden>
+    <section class="hero">
+      <h1>সমস্যা আর <span class="k">সমাধান</span></h1>
+      <p>পাঠ করতে গিয়ে আটকে গেলে এখানে খুঁজুন। সব সমাধান কোর্সের পাঠ থেকেই নেওয়া।</p>
+    </section>
+    <div class="quick" id="quick"></div>
+    <div class="sticky">
+      <div class="search">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#ffd21f" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="M16 16l5 5"/></svg>
+        <input id="fq" type="search" inputmode="search" autocomplete="off" placeholder="খুঁজুন: লগইন, ইংরেজি, ভয়েস, ক্রেডিট…" aria-label="সমস্যা খুঁজুন">
+        <button class="clr" id="fclr" aria-label="মুছুন">×</button>
+      </div>
+      <div class="chips" id="fchips"></div>
+      <div class="result" id="fresult"></div>
+    </div>
+    <main id="flist"></main>
+  </div>
+
+  <div id="vPlan" class="view" hidden>
+    <section class="hero">
+      <h1>৩০ দিনের <span class="k">পোস্ট প্ল্যান</span></h1>
+      <p>পেজের বিষয় লিখুন, মাসের পোস্টের খসড়া তালিকা সাথে সাথে পাবেন।</p>
+    </section>
+    <form class="panel" id="pform" autocomplete="off">
+      <label>পেজের বিষয়<input id="pTopic" type="text" placeholder="যেমন: মোবাইল টিপস" required></label>
+      <label>দর্শক কারা<input id="pAud" type="text" placeholder="যেমন: বাংলাদেশের নতুন পেজ মালিক"></label>
+      <div class="two">
+        <label>সপ্তাহে কয়টা পোস্ট<select id="pPer"><option value="3">৩টা</option><option value="4">৪টা</option><option value="5" selected>৫টা</option><option value="6">৬টা</option><option value="7">৭টা (রোজ)</option></select></label>
+        <label>শুরুর তারিখ<input id="pStart" type="date" required></label>
+      </div>
+      <label>পোস্টের সময়<input id="pTime" type="text" value="রাত ৮টা"></label>
+      <button class="copy wide" type="submit">📅 প্ল্যান বানান</button>
+      <p class="note">এটা তৈরি টেমপ্লেট দিয়ে বানানো খসড়া, ইন্টারনেট বা এআই লাগে না। আসল টপিক পেতে নিচের বাটনে কপি করে Muse বা Claude-এ দিন। বিস্তারিত পাঠ ১৪-এ।</p>
+    </form>
+    <div id="pout"></div>
+  </div>
+
+
+  <div id="vBot" class="view" hidden>
+    <section class="hero">
+      <h1>২৪ ঘণ্টার <span class="k">সাপোর্ট</span></h1>
+      <p>কোর্সের কোনো ধাপে আটকে গেলে এখানে লিখুন, যেকোনো সময়। কোন পাঠ, কোন অ্যাপ (Muse না Claude), আর স্ক্রিনে কী লেখা আসছে, লিখে দিলে ভালো উত্তর পাবেন।</p>
+      <p style="font-size:13.5px;color:var(--muted)">এটা এআই সহকারী, মারুফ ভাই নিজে নন। মাঝে মাঝে ভুল হতে পারে। পাসওয়ার্ড বা কোনো কোড এখানে লিখবেন না।</p>
+    </section>
+    <div class="sugg" id="sugg"></div>
+    <div class="chatlog" id="chatlog"></div>
+    <form class="botbar" id="botform" autocomplete="off">
+      <textarea id="botq" rows="1" maxlength="800" placeholder="আপনার প্রশ্ন লিখুন…" aria-label="প্রশ্ন"></textarea>
+      <button class="copy" type="submit" id="botsend">পাঠান</button>
+    </form>
+    <div class="botmeta"><span id="botleft"></span><button type="button" id="botclear">চ্যাট মুছুন</button></div>
+  </div>
+
+  <div id="vKits" class="view" hidden>
+    <section class="hero">
+      <h1>ভিডিও বানানোর <span class="k">তৈরি কিট</span></h1>
+      <p>প্রতিটা ধরনের ভিডিওর জন্য Claude-এর তৈরি সেটআপ: <b>প্রজেক্ট ইনস্ট্রাকশন</b>, <b>স্কিল ফাইল</b> আর <b>কপি করার প্রম্পট</b>। একবার বসালে প্রতিবার শুধু টপিক দিলেই হবে।</p>
+    </section>
+    <details class="kitsteps" open>
+      <summary>📌 কীভাবে বসাবেন (একবারই, ৫ মিনিট)</summary>
+      <ol>
+        <li><b>প্রজেক্ট খুলুন:</b> Claude-এ Projects → New project → নাম দিন (যেমন "টেক্সট রিল")।</li>
+        <li><b>ইনস্ট্রাকশন বসান:</b> নিচের কিট থেকে "ইনস্ট্রাকশন কপি" চাপুন → প্রজেক্টের Instructions-এ পেস্ট করে সেভ।</li>
+        <li><b>স্কিল তুলুন:</b> "স্কিল ZIP" নামান → Claude-এ Settings → Capabilities → "Code execution" চালু → Skills → Upload skill → ZIP টা দিন (ফাইল খুলবেন না)। ফোনের অ্যাপে অপশন না পেলে ফোনের ব্রাউজারে claude.ai খুলে করুন।</li>
+        <li><b>কাজ শুরু:</b> প্রজেক্টের ভেতরে নতুন চ্যাট → কিটের যেকোনো প্রম্পট কপি করে পেস্ট।</li>
+      </ol>
+    </details>
+    <div class="knote">⚡ <b>"এক ক্লিকে শুরু"</b> বোতাম Claude-এ নতুন চ্যাট খুলে কিটের নির্দেশ লিখে দেয়, আপনি শুধু পাঠান চাপবেন। এটা প্রজেক্ট বা স্কিল নিজে বানাতে পারে না (কোনো ওয়েবসাইট আপনার Claude-এ প্রজেক্ট খুলতে পারে না)। তাই নিয়মিত কাজের জন্য উপরের ৪ ধাপে প্রজেক্ট বানিয়ে নিন।<br>MP4 ভিডিও Claude নিজে বানাতে স্কিল আর "Code execution" লাগবে। ভয়েস Claude বানায় না, আপনার নিজের ভয়েস দেবেন।</div>
+    <div id="kitlist"><p style="color:var(--muted)">লোড হচ্ছে…</p></div>
+  </div>
+  <footer><img src="img/maruf.jpg" alt="">Pagepilot Maruf · শুধু কোর্সের ছাত্রদের জন্য<br><span id="who"></span> <button class="out" id="logout" type="button">লগআউট</button></footer>
+</div>
+<nav class="tabs" id="tabs" hidden>
+  <a href="#" data-v="vHome" class="on"><span>🏠</span>হোম</a>
+  <a href="#cmd" data-v="vCmd"><span>📋</span>কমান্ড</a>
+  <a href="#road" data-v="vRoad"><span>🗺️</span>রোডম্যাপ</a>
+  <a href="#fix" data-v="vFix"><span>🛠️</span>সমস্যা</a>
+  <a href="#plan" data-v="vPlan"><span>📅</span>প্ল্যানার</a>
+  <a href="#kits" data-v="vKits"><span>🎬</span>ভিডিও কিট</a>
+  <a href="#bot" data-v="vBot"><span>💬</span>সাপোর্ট</a>
+</nav>
+<button class="totop" id="totop" aria-label="উপরে যান">↑</button>
+<div class="psheet" id="toolSheet" hidden role="dialog" aria-modal="true" aria-labelledby="tsH">
+  <div class="pbox tbox" id="tsBox"></div>
+</div>
+<div class="psheet" id="pwaSheet" hidden role="dialog" aria-modal="true" aria-labelledby="pwaH">
+  <div class="pbox">
+    <h3 id="pwaH">হোম স্ক্রিনে রাখার নিয়ম</h3>
+    <p class="psub" id="pwaSub"></p>
+    <ol id="pwaSteps"></ol>
+    <p class="pnote" id="pwaNote" hidden></p>
+    <button class="pok" id="pwaOk" type="button">বুঝেছি</button>
+  </div>
+</div>
+<div class="toast" id="toast">কপি হয়েছে ✓</div>
+
+<script>/* temporary layout check page, removed after check */try{localStorage.setItem('pm_tok','preview')}catch(e){};(function(){var f=window.fetch;window.fetch=function(u,o){if(String(u).indexOf('cb_content')>=0)return Promise.resolve(new Response(JSON.stringify({ok:true,data:{modules:[],fixes:[]},ver:'p',name:'Preview'}),{status:200}));if(String(u).indexOf('supabase')>=0)return Promise.reject(new Error('preview'));return f(u,o)}})();</script>
+<script>
+(function(){
+var SB='https://mwwfqppokywmzbluxzyz.supabase.co/rest/v1/rpc/', SBKEY='sb_publishable_lnhjEv9AytDIgqh4myl54w_CbvCczTZ';
+var TOK='pm_tok', DEV='pm_dev', CACHE='pm_cache', NAME='pm_name', MSG='pm_msg';
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}}
+try{localStorage.removeItem('pm_access_code')}catch(e){}
+function rpc(fn,body){
+  return fetch(SB+fn,{method:'POST',headers:{'apikey':SBKEY,'Authorization':'Bearer '+SBKEY,'Content-Type':'application/json'},body:JSON.stringify(body)})
+    .then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error((j&&j.message)||'server');return j})});
+}
+function devId(){var d=ls(DEV);if(!d){var a=new Uint8Array(16);crypto.getRandomValues(a);d=Array.prototype.map.call(a,function(x){return ('0'+x.toString(16)).slice(-2)}).join('');ls(DEV,d)}return d}
+var gate=document.getElementById('gate'),gform=document.getElementById('gform'),gphone=document.getElementById('gphone'),gcode=document.getElementById('gcode'),gerr=document.getElementById('gerr'),gbtn=document.getElementById('gbtn');
+var ERR={bad:'কোডটা মিলছে না। আপনাকে দেওয়া মেসেজের ৬ অঙ্কের কোডটা লিখুন। গ্রুপের পুরনো কোড এখানে চলবে না।',
+  nophone:'এই নম্বরটা ছাত্র তালিকায় নেই। যে নম্বর দিয়ে ভর্তি হয়েছেন সেটা লিখুন।',
+  format:'আপনার কোড ৬ অঙ্কের সংখ্যা। অ্যাডমিন পাসওয়ার্ড বা গ্রুপের পুরনো কোড এখানে চলবে না।',
+  off:'আপনার অ্যাক্সেস এখন বন্ধ আছে। Pagepilot Maruf-এর সাথে যোগাযোগ করুন।',
+  devices:'এই লগইন আগেই ২টা ফোনে চালু আছে। নতুন ফোনে খুলতে Pagepilot Maruf-কে জানান।',
+  wait:'অনেকবার ভুল হয়েছে। ১৫ মিনিট পরে আবার চেষ্টা করুন।',
+  login:'আবার লগইন করুন।',
+  net:'ইন্টারনেট পাওয়া যাচ্ছে না। নেট চালু করে আবার চাপুন।'};
+var started=false;
+function showGate(msg){gform.classList.remove('loading');gate.classList.remove('hide');gbtn.disabled=false;gbtn.textContent='খুলুন';gerr.textContent=msg||''}
+function signOut(msg){ls(TOK,null);ls(CACHE,null);ls(NAME,null);ls('pm_road',null);ls('pm_road_dirty',null);ls('pm_kits',null);ls('pm_lib',null);ls('pm_lib_ver',null);ls('pm_img',null);ls('pm_img_ver',null);ls('pm_more',null);ls('pm_more_ver',null);ls('pm_cache_ver',null);ls('pm_counts',null);try{indexedDB.deleteDatabase('pm-cmd')}catch(e){}if(msg)ls(MSG,msg);location.reload()}
+function openBox(data,name){
+  if(name){ls(NAME,name)}
+  var w=document.getElementById('who'); if(w&&ls(NAME))w.textContent=ls(NAME);
+  if(started)return; started=true; gate.classList.add('hide'); start(data);
+}
+function refresh(){ // ask the server; it says whether this phone may still open the box
+  var t=ls(TOK); if(!t){showGate();return}
+  var cv=ls(CACHE)?(ls('pm_cache_ver')||''):'';
+  rpc('cb_content2',{p_token:t,p_ver:cv}).then(function(j){
+    if(j&&j.ok&&j.same){ var c0=null; try{c0=JSON.parse(ls(CACHE)||'null')}catch(e){} if(c0){openBox(c0,j.name);return} ls('pm_cache_ver',null); refresh(); return }
+    if(j&&j.ok){try{ls(CACHE,JSON.stringify(j.data));ls('pm_cache_ver',j.ver||'')}catch(e){} openBox(j.data,j.name)}
+    else if(started) signOut(ERR[j&&j.err]||ERR.login);
+    else {ls(TOK,null);ls(CACHE,null);showGate(ERR[j&&j.err]||ERR.login)}
+  },function(){ if(!started) showGate(ERR.net) });
+}
+gform.addEventListener('submit',function(e){
+  e.preventDefault();
+  var ph=(gphone.value||'').trim(), cd=(gcode.value||'').trim();
+  if(!ph){gerr.textContent='ফোন নম্বরটা লিখুন';return} if(!cd){gerr.textContent='কোডটা লিখুন';return}
+  gbtn.disabled=true; gbtn.textContent='খুলছে…'; gerr.textContent='';
+  rpc('cb_login',{p_phone:ph,p_code:cd,p_device:devId(),p_ua:(navigator.userAgent||'').slice(0,200)}).then(function(j){
+    if(j&&j.ok){ls(TOK,j.token);ls(NAME,j.name);refresh();return}
+    showGate(ERR[j&&j.err]||ERR.bad); gform.classList.remove('shake'); void gform.offsetWidth; gform.classList.add('shake');
+  },function(){showGate(ERR.net)});
+});
+document.getElementById('logout').addEventListener('click',function(){if(confirm('এই ফোন থেকে লগআউট করবেন? আবার খুলতে নম্বর আর কোড লাগবে।'))signOut()});
+(function boot(){
+  var m=ls(MSG); if(m){ls(MSG,null)}
+  if(!ls(TOK)){showGate(m||'');return}
+  var c=null; try{c=JSON.parse(ls(CACHE)||'null')}catch(e){}
+  if(c){openBox(c)} else {gform.classList.add('loading');gate.classList.remove('hide');gbtn.disabled=true;gbtn.textContent='খুলছে…'}
+  refresh();
+})();
+
+function start(OBJ){
+  var DATA=OBJ.modules||OBJ, FIX=OBJ.fixes||null;
+  var BN = '০১২৩৪৫৬৭৮৯';
+  function bn(n){return String(n).replace(/[0-9]/g,function(d){return BN[d]})}
+  function norm(s){ // lower-case, Bangla digits -> ASCII, collapse spaces
+    return (s||'').toLowerCase().replace(/[০-৯]/g,function(d){return String(BN.indexOf(d))}).replace(/\s+/g,' ');
+  }
+  function esc(s){return s.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  var FAV_KEY='pm_prompt_favs';
+  var favs={}; try{favs=JSON.parse(localStorage.getItem(FAV_KEY)||'{}')}catch(e){}
+  function saveFavs(){try{localStorage.setItem(FAV_KEY,JSON.stringify(favs))}catch(e){}}
+
+  // flatten (course modules + library modules, library comes from cb_lib and is cached on the phone)
+  var BASE=DATA, LIB=[], IMG=[], MORE=[], COUNTS0={"lib": 834, "img": 1068, "vid": 611, "skill": 53, "char": 85};
+  var all=[], byId={}, totalLessons=0, nCourse=0, nLib=0, nImg=0, nVid=0, nSkill=0;
+  function rebuildAll(){
+    DATA=BASE.concat(LIB,IMG,MORE); all=[]; byId={}; totalLessons=0; nCourse=0; nLib=0; nImg=0; nVid=0; nSkill=0;
+    DATA.forEach(function(m){ m.lessons.forEach(function(l){ if(!m.lib) totalLessons++;
+      l.prompts.forEach(function(p){
+        var it={m:m,l:l,p:p,hay:norm([p.text,p.title,p.context,l.title,l.label,m.label,m.name].join(' '))};
+        all.push(it); byId[p.id]=it; if(m.skill) nSkill++; else if(m.vid) nVid++; else if(m.img) nImg++; else if(m.lib) nLib++; else nCourse++;
+      });
+    });});
+    var nChar=0; MORE.forEach(function(m){ if(m.label==='চরিত্র') m.lessons.forEach(function(l){nChar+=l.prompts.length}) });
+    var C=COUNTS0; try{C=JSON.parse(ls('pm_counts')||'null')||COUNTS0}catch(e){}
+    C={lib:C.lib,img:C.img,vid:C.vid,skill:C.skill,char:C.char};
+    if(LIB.length) C.lib=nLib; if(IMG.length) C.img=nImg; if(MORE.length){C.vid=nVid;C.skill=nSkill;C.char=nChar}
+    try{ls('pm_counts',JSON.stringify(C))}catch(e){}
+    var tot=nCourse+C.lib+C.img+C.vid+C.skill;
+    function hs(id,v){var e=document.getElementById(id); if(e) e.textContent=v}
+    hs('sPrompts',bn(tot)); hs('sLessons',bn(totalLessons)); hs('segAll',bn(tot)); hs('segCourse',bn(nCourse));
+    hs('segLib',bn(C.lib)); hs('segImg',bn(C.img)); hs('segVid',bn(C.vid)); hs('segSkill',bn(C.skill));
+    hs('hAll',bn(tot)); hs('hCourse',bn(nCourse)); hs('hLib',bn(C.lib)); hs('hImg',bn(C.img));
+    hs('hVid',bn(C.vid-C.char)); hs('hChar',bn(C.char)); hs('hSkill',bn(C.skill));
+  }
+  rebuildAll();
+
+  var state={src:'course',mod:'all',q:''};
+  // ---- sections load only when needed; kept in IndexedDB so they open offline later ----
+  var SEC={lib:{fn:'cb_lib',old:'pm_lib'},img:{fn:'cb_imgs',old:'pm_img'},more:{fn:'cb_more',old:'pm_more'}};
+  var SD={}, LP={}, CHK={}, IDBP=null;
+  function idb(){ if(IDBP) return IDBP; IDBP=new Promise(function(res){ try{ var r=indexedDB.open('pm-cmd',1);
+      r.onupgradeneeded=function(){r.result.createObjectStore('kv')}; r.onsuccess=function(){res(r.result)}; r.onerror=function(){res(null)}; r.onblocked=function(){res(null)};
+    }catch(e){res(null)} }); return IDBP }
+  function kvGet(k){ return idb().then(function(db){ if(!db) return null; return new Promise(function(res){ try{ var q=db.transaction('kv').objectStore('kv').get(k);
+      q.onsuccess=function(){res(q.result||null)}; q.onerror=function(){res(null)} }catch(e){res(null)} }) }) }
+  function kvSet(k,v){ return idb().then(function(db){ if(!db) return; return new Promise(function(res){ try{ var tx=db.transaction('kv','readwrite'); tx.objectStore('kv').put(v,k);
+      tx.oncomplete=function(){res()}; tx.onerror=function(){res()} }catch(e){res()} }) }) }
+  function applySec(s,data){ SD[s]=data; if(s==='lib')LIB=data; else if(s==='img')IMG=data; else MORE=data; rebuildAll(); renderChips(); render(); }
+  function fetchSec(s,ver){ var t=ls(TOK); if(!t) return Promise.reject(new Error('login'));
+    return rpc(SEC[s].fn,{p_token:t,p_ver:ver||''}).then(function(j){
+      if(j&&j.ok&&!j.same&&j.data){ kvSet(s,{ver:j.ver,data:j.data}); applySec(s,j.data); return }
+      if(!(j&&j.ok)) throw new Error('server'); }) }
+  function ensure(s){
+    if(SD[s]) return Promise.resolve(); if(LP[s]) return LP[s];
+    LP[s]=kvGet(s).then(function(c){
+      if(!c||!c.data){ try{ var o=ls(SEC[s].old); if(o){ c={ver:ls(SEC[s].old+'_ver')||'',data:JSON.parse(o)}; kvSet(s,c); ls(SEC[s].old,null); ls(SEC[s].old+'_ver',null) } }catch(e){} }
+      if(c&&c.data&&c.data.length){ applySec(s,c.data); if(!CHK[s]){CHK[s]=1; fetchSec(s,c.ver).catch(function(){})} return }
+      CHK[s]=1; return fetchSec(s,'');
+    }).catch(function(){ LP[s]=null;
+      if(!SD[s]){ showToast('ইন্টারনেট পাওয়া যায়নি। নেট চালু করে আবার চাপুন।');
+        if(pending().indexOf(s)>=0&&!matches.length) list.innerHTML='<div class="empty">ইন্টারনেট পাওয়া যায়নি।<br>প্রথমবার নামাতে নেট লাগে, তারপর নেট ছাড়াও খুলবে।</div>'; } });
+    return LP[s];
+  }
+  function needed(){ var n=state.src==='all'?['lib','img','more']:state.src==='lib'?['lib']:state.src==='img'?['img']:(state.src==='vid'||state.src==='skill')?['more']:[];
+    if(norm(state.q).trim()||state.mod==='fav') n=['lib','img','more']; return n }
+  function pending(){ return needed().filter(function(s){return !SD[s]}) }
+  function srcOk(m){ if(state.src==='all')return true; if(state.src==='img')return !!m.img; if(state.src==='vid')return !!m.vid; if(state.src==='skill')return !!m.skill; if(state.src==='lib')return !!m.lib&&!m.img&&!m.vid&&!m.skill; return !m.lib }
+  var chipsEl=document.getElementById('chips');
+  function chipHTML(id,label,n){return '<button class="chip'+(state.mod===id?' on':'')+'" data-m="'+id+'">'+esc(label)+(n!=null?'<span class="n">'+bn(n)+'</span>':'')+'</button>'}
+  function renderChips(){
+    var favN=Object.keys(favs).filter(function(k){return byId[k]&&srcOk(byId[k].m)}).length;
+    var tot=state.src==='all'?all.length:(state.src==='lib'?nLib:(state.src==='img'?nImg:(state.src==='vid'?nVid:(state.src==='skill'?nSkill:nCourse))));
+    var h=chipHTML('all','সব',tot)+chipHTML('fav','★ প্রিয়',favN);
+    DATA.forEach(function(m){ if(!srcOk(m))return; var n=0;m.lessons.forEach(function(l){n+=l.prompts.length});h+=chipHTML(m.id,m.lib?(m.icon?m.icon+' ':'')+m.name:m.label+': '+m.name,n)});
+    chipsEl.innerHTML=h;
+  }
+  chipsEl.addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;state.mod=b.getAttribute('data-m');renderChips();render();
+    b=chipsEl.querySelector('.chip.on'); if(b&&b.scrollIntoView) b.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});
+    window.scrollTo({top:document.querySelector('.sticky').offsetTop-2,behavior:'smooth'})});
+
+  function hl(text,terms){
+    var out=esc(text); if(!terms.length) return out;
+    // highlight on the original text: build regex from terms (Bangla digits both ways)
+    var pats=terms.map(function(t){
+      return t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/[0-9]/g,function(d){return '['+d+BN[d]+']'});
+    }).filter(Boolean);
+    if(!pats.length) return out;
+    try{ var re=new RegExp('('+pats.map(function(p){return esc(p)}).join('|')+')','gi');
+      // split by tags-free approach: text has no tags except entities, safe enough
+      return out.replace(re,'<mark>$1</mark>'); }catch(e){return out}
+  }
+  function fillMark(s){return s.replace(/(\[[^\]\n]{1,60}\])/g,'<span style="color:#38e1ff">$1</span>')}
+
+  var list=document.getElementById('list'), result=document.getElementById('result');
+  var PAGE=30, matches=[], shownN=0, terms=[], lastM=null, lastL=null, io=null;
+  function cardHTML(it){
+    var p=it.p;
+    var long=p.text.split('\n').length>9 || p.text.length>520;
+    var isSk=!!p.skill, hasFill=!isSk&&/\[[^\]\n]+\]/.test(p.text);
+    return '<article class="card" data-id="'+p.id+'">'+
+      '<div class="t"><div>'+hl(p.title,terms)+(hasFill?' <span class="fill">নিজের কথা বসান</span>':'')+'</div>'+
+      '<button class="star'+(favs[p.id]?' on':'')+'" data-star="'+p.id+'" aria-label="প্রিয়তে রাখুন">'+(favs[p.id]?'★':'☆')+'</button></div>'+
+      (p.context?'<div class="ctx">'+hl(p.context,terms)+'</div>':'')+
+      '<pre class="'+(long&&!terms.length?'clip':'')+'">'+fillMark(hl(p.text,terms))+'</pre>'+
+      '<div class="row">'+(isSk?'<button class="copy" data-zip="'+p.id+'">⬇️ ZIP ডাউনলোড</button>':'')+'<button class="'+(isSk?'ghost':'copy')+'" data-copy="'+p.id+'">📋 কপি করুন</button>'+
+      (hasFill?'<button class="ghost fillbtn" data-fill="'+p.id+'">✏️ ঘর পূরণ করুন</button>':'')+
+      (long&&!terms.length?'<button class="ghost" data-more="'+p.id+'">পুরোটা দেখুন</button>':'')+'</div>'+(isSk?'<div class="ctx skhow">কম্পিউটার বা ফোনের ব্রাউজারে claude.ai খুলে Settings → Capabilities → Skills → Upload skill-এ এই ZIP দিন।</div>':'')+'</article>';
+  }
+  function appendPage(){
+    var end=Math.min(matches.length,shownN+PAGE), html='';
+    for(var i=shownN;i<end;i++){ var it=matches[i];
+      if(it.m!==lastM){ lastM=it.m; lastL=null;
+        html+='<section class="mod"><h2><span class="tag">'+esc(it.m.label)+'</span>'+(it.m.icon?esc(it.m.icon)+' ':'')+esc(it.m.name)+'</h2></section>'; }
+      if(it.l!==lastL){ lastL=it.l;
+        html+='<section class="lesson" data-lk="'+esc(String(it.l.key))+'"><h3>'+(it.m.lib?'':'<span class="lb">'+esc(it.l.label)+'</span>')+hl(it.l.title,terms)+'</h3></section>'; }
+      html+=cardHTML(it);
+    }
+    shownN=end;
+    var old=document.getElementById('moreBtn'); if(old) old.remove();
+    list.insertAdjacentHTML('beforeend',html);
+    if(shownN<matches.length){
+      list.insertAdjacentHTML('beforeend','<button class="ghost more" id="moreBtn" type="button">আরো '+bn(Math.min(PAGE,matches.length-shownN))+'টা দেখুন (বাকি '+bn(matches.length-shownN)+'টা)</button>');
+      var mb=document.getElementById('moreBtn');
+      if(io){io.disconnect(); io.observe(mb)}
+    }
+  }
+  if('IntersectionObserver' in window){
+    io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&shownN<matches.length)appendPage()})},{rootMargin:'900px 0px'});
+  }
+  function render(untilLk){
+    terms=norm(state.q).trim().split(' ').filter(Boolean);
+    matches=[];
+    for(var i=0;i<all.length;i++){ var it=all[i];
+      if(!srcOk(it.m)) continue;
+      if(state.mod!=='all'&&state.mod!=='fav'&&state.mod!==it.m.id) continue;
+      if(state.mod==='fav'&&!favs[it.p.id]) continue;
+      var ok=true; for(var j=0;j<terms.length;j++){ if(it.hay.indexOf(terms[j])<0){ok=false;break} }
+      if(ok) matches.push(it);
+    }
+    shownN=0; lastM=null; lastL=null; list.innerHTML='';
+    var pend=pending(); pend.forEach(ensure);
+    if(!matches.length&&pend.length){ list.innerHTML='<div class="empty">⏳ কমান্ড আনা হচ্ছে…<br>প্রথমবার একটু সময় লাগে, তারপর নেট ছাড়াও খুলবে।</div>'; result.textContent=''; return }
+    if(!matches.length){
+      list.innerHTML='<div class="empty">'+(state.mod==='fav'&&!terms.length?'এখনো কিছু প্রিয়তে রাখেননি।<br>যেকোনো কমান্ডের পাশের ☆ চাপুন।':'কিছু পাওয়া যায়নি।<br>অন্য শব্দে খুঁজুন, বা উপরে "সব" চাপুন।')+'</div>';
+    } else {
+      appendPage();
+      if(untilLk){ var guard=0; while(shownN<matches.length&&!list.querySelector('[data-lk="'+untilLk+'"]')&&guard++<60) appendPage(); }
+    }
+    result.textContent = ((terms.length||state.mod!=='all'||state.src!=='course') ? bn(matches.length)+'টা কমান্ড পাওয়া গেছে' : '')+(pend.length&&terms.length?' (বাকি বিভাগেও খোঁজা হচ্ছে…)':'');
+  }
+  list.addEventListener('click',function(e){ if(e.target.closest('#moreBtn')) appendPage();
+    var fb=e.target.closest('[data-fill]'); if(fb){var it=byId[fb.getAttribute('data-fill')]; if(it) openFill(it.p.text,it.p.title);} });
+  document.getElementById('seg').addEventListener('click',function(e){var b=e.target.closest('[data-s]'); if(!b)return;
+    state.src=b.getAttribute('data-s'); state.mod='all'; state.picked=true;
+    Array.prototype.forEach.call(this.querySelectorAll('[data-s]'),function(x){x.classList.toggle('on',x===b)});
+    renderChips(); render(); window.scrollTo({top:document.querySelector('.sticky').offsetTop-2,behavior:'smooth'});
+  });
+  function loadMore(){ // video prompts + Claude skills, downloaded once and when they change
+    var t=ls(TOK); if(!t) return;
+    rpc('cb_more',{p_token:t,p_ver:MORE.length?(ls('pm_more_ver')||''):''}).then(function(j){
+      if(!j||!j.ok||j.same||!j.data) return;
+      MORE=j.data; try{ls('pm_more',JSON.stringify(j.data));ls('pm_more_ver',j.ver)}catch(e){}
+      rebuildAll(); renderChips(); render();
+    },function(){});
+  }
+  function loadImg(){ // image prompts, downloaded once and when they change
+    var t=ls(TOK); if(!t) return;
+    rpc('cb_imgs',{p_token:t,p_ver:IMG.length?(ls('pm_img_ver')||''):''}).then(function(j){
+      if(!j||!j.ok||j.same||!j.data) return;
+      IMG=j.data; try{ls('pm_img',JSON.stringify(j.data));ls('pm_img_ver',j.ver)}catch(e){}
+      rebuildAll(); renderChips(); render();
+    },function(){});
+  }
+  function loadLib(){ // only downloads when the library changed
+    var t=ls(TOK); if(!t) return;
+    rpc('cb_lib',{p_token:t,p_ver:LIB.length?(ls('pm_lib_ver')||''):''}).then(function(j){
+      if(!j||!j.ok||j.same||!j.data) return;
+      LIB=j.data; try{ls('pm_lib',JSON.stringify(j.data));ls('pm_lib_ver',j.ver)}catch(e){}
+      rebuildAll(); renderChips(); render();
+    },function(){});
+  }
+
+  var toast=document.getElementById('toast'), tt;
+  function showToast(msg){toast.textContent=msg;toast.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('show')},1600)}
+  function copyText(t){
+    if(navigator.clipboard&&window.isSecureContext){return navigator.clipboard.writeText(t).catch(function(){return fallbackCopy(t)})}
+    return fallbackCopy(t);
+  }
+  function fallbackCopy(t){
+    return new Promise(function(res,rej){var ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';
+      document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,t.length);var ok=false;try{ok=document.execCommand('copy')}catch(e){}document.body.removeChild(ta);ok?res():rej()});
+  }
+  var CRCT=null;
+  function crc32(u){ if(!CRCT){CRCT=[];for(var n=0;n<256;n++){var c=n;for(var k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;CRCT[n]=c>>>0}}
+    var c=0xFFFFFFFF; for(var i=0;i<u.length;i++)c=CRCT[(c^u[i])&255]^(c>>>8); return (c^0xFFFFFFFF)>>>0 }
+  function makeZip(files){ // files: [{name, data(Uint8Array)}]
+    var parts=[], cen=[], off=0, enc=new TextEncoder();
+    function u16(v){return [v&255,(v>>>8)&255]} function u32(v){return [v&255,(v>>>8)&255,(v>>>16)&255,(v>>>24)&255]}
+    files.forEach(function(f){ var nm=enc.encode(f.name), d=f.data, c=crc32(d);
+      var lh=[].concat([0x50,0x4b,3,4],u16(20),u16(0x0800),u16(0),u16(0),u16(0x21),u32(c),u32(d.length),u32(d.length),u16(nm.length),u16(0));
+      parts.push(new Uint8Array(lh),nm,d);
+      cen.push([].concat([0x50,0x4b,1,2],u16(20),u16(20),u16(0x0800),u16(0),u16(0),u16(0x21),u32(c),u32(d.length),u32(d.length),u16(nm.length),u16(0),u16(0),u16(0),u16(0),u32(f.dir?16:0),u32(off)),nm);
+      off+=lh.length+nm.length+d.length; });
+    var cs=0; cen.forEach(function(x){var a=Array.isArray(x)?new Uint8Array(x):x; parts.push(a); cs+=a.length});
+    parts.push(new Uint8Array([].concat([0x50,0x4b,5,6],u16(0),u16(0),u16(files.length),u16(files.length),u32(cs),u32(off),u16(0))));
+    return new Blob(parts,{type:'application/zip'});
+  }
+  function skillZip(p){ var enc=new TextEncoder();
+    return makeZip([{name:p.skill+'/',data:new Uint8Array(0),dir:1},{name:p.skill+'/SKILL.md',data:enc.encode(p.text)}]); }
+  window.__skillZip=skillZip;
+  list.addEventListener('click',function(e){
+    var z=e.target.closest('[data-zip]');
+    if(z){ var sp=byId[z.getAttribute('data-zip')].p;
+      try{ var url=URL.createObjectURL(skillZip(sp)), a=document.createElement('a'); a.href=url; a.download=sp.skill+'.zip';
+        document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){URL.revokeObjectURL(url)},4000);
+        showToast('ZIP নামানো হলো ✓ এবার Claude-এ আপলোড করুন'); }catch(er){ showToast('ZIP নামানো গেল না, কপি করে নিন'); }
+      return }
+    var b=e.target.closest('[data-copy]');
+    if(b){var p=byId[b.getAttribute('data-copy')].p;
+      copyText(p.text).then(function(){b.classList.add('done');b.textContent='✓ কপি হয়েছে';showToast('কপি হয়েছে ✓ এবার পেস্ট করুন');
+        setTimeout(function(){b.classList.remove('done');b.textContent='📋 কপি করুন'},2200)},
+        function(){showToast('কপি হয়নি, লেখাটা চেপে ধরে কপি করুন')});return}
+    var s=e.target.closest('[data-star]');
+    if(s){var id=s.getAttribute('data-star');if(favs[id]){delete favs[id]}else{favs[id]=1}saveFavs();
+      s.classList.toggle('on',!!favs[id]);s.textContent=favs[id]?'★':'☆';renderChips();
+      if(state.mod==='fav') render(); showToast(favs[id]?'প্রিয়তে রাখা হলো ★':'প্রিয় থেকে সরানো হলো');return}
+    var mo=e.target.closest('[data-more]');
+    if(mo){var pre=mo.closest('.card').querySelector('pre');pre.classList.remove('clip');mo.remove()}
+  });
+
+  var q=document.getElementById('q'), clr=document.getElementById('clr'), deb;
+  q.addEventListener('input',function(){clr.style.display=q.value?'block':'none';clearTimeout(deb);deb=setTimeout(function(){state.q=q.value;
+    if(q.value.trim()&&!state.picked&&state.src!=='all'){ state.src='all'; state.mod='all'; Array.prototype.forEach.call(document.querySelectorAll('#seg [data-s]'),function(x){x.classList.toggle('on',x.getAttribute('data-s')==='all')}); renderChips(); }
+    render()},120)});
+  clr.addEventListener('click',function(){q.value='';clr.style.display='none';state.q='';render();q.focus()});
+
+  var totop=document.getElementById('totop');
+  window.addEventListener('scroll',function(){totop.style.display=window.scrollY>900?'block':'none'},{passive:true});
+  totop.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
+
+
+  renderChips(); render();
+
+  // ---------- 7 magic commands (first thing students see) ----------
+  var MAGIC=[{"n": 1, "title": "সব প্ল্যাটফর্ম কানেক্ট", "text": "তুমি আমার full-time video automation operator। প্রথমে আমার সব প্ল্যাটফর্ম connect করতে সাহায্য করো, একটা একটা করে। আমি শুধু login আর Allow card-এ tap করবো।\nনিয়ম: password চ্যাটে চাইবে না, secure card দেবে। প্রতিটা platform-এ আমার নিজের Page/channel কিনা নাম আর handle দেখিয়ে confirm করবে। ভুল account হলে থামবে। সমস্যা হলে browser screen দেখিয়ে বলবে।\nOrder: Facebook (Settings > Connectors), Instagram (Connectors), YouTube (browser-এ Google login, Switch account verify), TikTok (browser-এ login, email code, handle verify), Claude, Google AI Studio, ChatGPT login save, Meta Business Suite check, Gmail + Google Drive connect।\nসব শেষ হলে report দাও: কোন কোন platform connected, প্রতিটার নাম আর handle।\nএখন STEP 1 থেকে শুরু করো, থামবে না।"}, {"n": 2, "title": "ব্র্যান্ড মেমোরি সেটআপ", "text": "আমার brand-এর নিয়ম memory-তে save করে রাখো, প্রতিটা কাজে follow করবে:\n- Brand-এর নাম: [তোমার brand-এর নাম]\n- Niche: [তোমার niche]\n- ভাষা: [বাংলা / English], Audience: [বাংলাদেশ / অন্য দেশ]\n- লক্ষ্য: audience-কে [তোমার বিষয়] A to Z শেখানো\n- এক brand-এর video অন্য brand-এ যাবে না। বাংলা video English channel-এ কখনো না।\n- কোনো post, caption, comment, description-এ link বা bare domain দেবে না।\n- Video-তে background music না, AI label না।\n- Upload-এর আগে channel-এর নাম, handle, ভাষা verify করবে।\n- \"Done\" বলার আগে পুরো schedule check করবে, duplicate আছে কিনা দেখবে।\nSave করে confirm করো।"}, {"n": 3, "title": "ডেইলি রিসার্চ + টাইটেল", "text": "প্রতিদিন সকাল [সময়]-এ আমার niche-এর জন্য research করে শুধু ১টা নতুন video title দাও, title only।\nনিয়ম: YouTube Studio-তে আমার কোন video ভালো view পেয়েছে আগে দেখবে, তারপর recent (গত ৭-৩০ দিন) competitor outlier আর search demand দেখবে। Guess করবে না। আগের title repeat হবে না। Title click পাবে আবার video যা deliver করে তাই promise করবে, ভুয়া promise না।\nResearch-এর login না পেলে সাথে সাথে আমাকে জানাবে, guess করে title দেবে না।"}, {"n": 4, "title": "মাস্টার প্রম্পট: ভিডিও অটোমেশন", "text": "তুমি আমার full-time video automation operator। Routine প্রশ্ন করবে না। নিজে quality, channel, language check করে পুরো কাজ শেষ করে schedule করবে। শুধু login / Allow card / app-only step লাগলে সাথে সাথে browser screen দেখিয়ে জানাবে। একটা কাজ শেষ হলে সাথে সাথে পরের কাজ, কোনো থামাথামি নেই।\nআমার তথ্য: Channel [নাম], Niche [niche], ভাষা [বাংলা/English], Audience [দেশ], Video [Short 9:16 / Long 16:9], Publish [তারিখ ও সময়], Voice [voice-এর নাম], fast-paced, slow না।\nSTEP 1 Research+Title: Claude-এ ঢুকে recent best topic research করে ১টা best title select করো, repeat না।\nSTEP 2 Hook: ১২টা first line লেখো (১০ শব্দের কম, পুরোপুরি সত্য), সেরা ৩টা থেকে ১টা নাও। মূল নিয়ম: result in first 2s, fast steps।\nSTEP 3 Script: সেরা hook দিয়ে retention script লেখো, প্রথম ২-৩ সেকেন্ডে result, প্রতি ১০-১৫ সেকেন্ডে নতুন কারণ, on-screen text mark করো। ভুয়া তথ্য বা নিশ্চিত আয়ের প্রতিশ্রুতি না।\nSTEP 4 Voice: Google AI Studio-তে নির্দিষ্ট voice-এ fast-paced voice বানিয়ে, উচ্চারণ check করে download করো।\nSTEP 5 Video: voice + script Claude-এর cartoon video chat-এ দিয়ে 9:16, 1080x1920, bitrate কমপক্ষে 8 Mbps video বানাও। Scene voice-এর order-এ রাখবে, sync check করবে। Music না, AI label না।\nSTEP 6 Thumbnail: ChatGPT-তে নতুন chat-এ thumbnail বানাও, human face না, বানান check, নিচে হালকা black gradient।\nSTEP 7 SEO: Claude থেকে expert SEO নিয়ে improve করো, প্রতিটা platform-এর আলাদা SEO, বাংলা channel হলে সব বাংলা script-এ, কোথাও link না।\nSTEP 8 Schedule: Meta Business Suite-এ Facebook + Instagram, একই সময়ে YouTube + TikTok schedule করো। Upload-এর আগে channel/handle/ভাষা verify, YouTube-এ tags + related video, topic playlist-এ add করবে schedule-এর সময়ই।\nSTEP 9 Comment+Pin: publish হলে ১টা detailed comment (heading + numbered steps, link না) দিয়ে pin করো, আগে Facebook, তারপর বাকি platform, সবসময় Page হিসেবে।\nSTEP 10 Final check+Report: ঠিক channel, ঠিক ভাষা, duplicate না, link না, quality/bitrate, Planner-এ schedule বসেছে কিনা check করে report দাও, পরের Allow card কখন লাগবে জানাও।\nVideo upload/schedule-এর আগে আমাকে দেখাবে, আমি ok বললে তারপর schedule করবে।\nএখন STEP 1 থেকে শুরু করো, থামবে না।"}, {"n": 5, "title": "কমেন্ট সিস্টেম", "text": "আমার সব channel-এর comment system চালু করো:\n১. প্রতিটা post/Reel publish হলে ১টা detailed comment দেবে (heading + numbered steps, শুরু থেকে শেষ, link না) আর pin করবে। আগে Facebook, verify করে তারপর YouTube, TikTok, Instagram।\n২. দর্শক comment করলে সাথে সাথে এক শব্দে reply দেবে, প্রতিজনের জন্য আলাদা শব্দ, আর Love/heart react দেবে। সবসময় Page/channel হিসেবে, personal ID দিয়ে না।\n৩. আমি আগে reply দিয়ে থাকলে তুমি আর দেবে না।\n৪. প্রশ্ন, সমস্যা, payment, অভিযোগ, spam comment-এ নিজে reply দেবে না, আমাকে জানাবে।\n৫. প্রতিটা reply আমাকে report করবে: কোন channel, কোন post, কে, কী শব্দে reply দিলে।"}, {"n": 6, "title": "ডেইলি রুটিন + রিপোর্ট", "text": "আমার daily routine চালু করো:\n- সকাল [সময়]: ১টা নতুন title (research করে, repeat না)\n- সকালে briefing: follower, কালকের views, কোন video ভালো করলো, আজকের schedule, শেষে সংখ্যা থেকে ১টা tip\n- দুপুর [সময়]-এর আগে সব production + scheduling setup শেষ\n- সারাদিন comment আর message check, নতুন কিছু এলে সাথে সাথে reply/report\n- আমাকে সবসময় [তোমার timezone] সময়ে জানাবে, schedule করবে audience-এর দেশের সময় অনুযায়ী\n- Allow card লাগার ৫ মিনিট আগে warn করবে, পরের card কখন সেটাও জানাবে\n- সমস্যা হলে সাথে সাথে browser screen দেখিয়ে বলবে, চুপ করে বসে থাকবে না"}, {"n": 7, "title": "সেফটি রুলস", "text": "এই safety নিয়মগুলো সবসময় follow করবে:\n১. সব post platform-এর rules মেনে দেবে, engagement bait না। \"Free badge/verification/follower\" জাতীয় post না।\n২. Password চ্যাটে চাইবে না, secure card-এ নেবে। আমার password তুমি দেখতেও পারবে না।\n৩. খরচ বা বিজ্ঞাপনের সিদ্ধান্ত আমি দেবো, তুমি হিসাব রাখবে, লাভ-লোকসান সত্যি সংখ্যায় report করবে।\n৪. ভুল হলে ছোট করে sorry বলে ঠিক করে proof দেবে, একই ভুল দুইবার করবে না।\n৫. আমি \"stop\" বললে সাথে সাথে থামবে।\nSave করে confirm করো।"}];
+  (function(){
+    var box=document.getElementById('magic'), ml=document.getElementById('magicList'), tog=document.getElementById('magicTog');
+    ml.innerHTML=MAGIC.map(function(m,i){
+      var long=m.text.split('\n').length>7||m.text.length>420;
+      return '<article class="card"><div class="t"><span class="num">'+bn(m.n)+'</span><div>কমান্ড '+bn(m.n)+' · '+esc(m.title)+
+        (/\[[^\]\n]+\]/.test(m.text)?' <span class="fill">নিজের কথা বসান</span>':'')+'</div></div>'+
+        '<pre class="'+(long?'clip':'')+'">'+fillMark(esc(m.text))+'</pre>'+
+        '<div class="row"><button class="copy" data-mcopy="'+i+'">📋 কপি করুন</button>'+
+        (/\[[^\]\n]+\]/.test(m.text)?'<button class="ghost fillbtn" data-mfill="'+i+'">✏️ ঘর পূরণ করুন</button>':'')+
+        (long?'<button class="ghost" data-mmore>পুরোটা দেখুন</button>':'')+'</div></article>';
+    }).join('');
+    function setMin(on){box.classList.toggle('min',on);tog.textContent=on?'খুলুন ▼':'ছোট করুন ▲';ls('pm_magic_min',on?'1':null)}
+    setMin(ls('pm_magic_min')==='1');
+    tog.addEventListener('click',function(){setMin(!box.classList.contains('min'))});
+    ml.addEventListener('click',function(e){
+      var b=e.target.closest('[data-mcopy]');
+      if(b){copyText(MAGIC[+b.getAttribute('data-mcopy')].text).then(function(){b.classList.add('done');b.textContent='✓ কপি হয়েছে';showToast('কপি হয়েছে ✓ এবার Muse-এ পেস্ট করুন');
+        setTimeout(function(){b.classList.remove('done');b.textContent='📋 কপি করুন'},2200)},function(){showToast('কপি হয়নি, লেখাটা চেপে ধরে কপি করুন')});return}
+      var mf=e.target.closest('[data-mfill]'); if(mf){var mm=MAGIC[+mf.getAttribute('data-mfill')]; openFill(mm.text,'কমান্ড '+bn(mm.n)+' · '+mm.title); return}
+      var mo=e.target.closest('[data-mmore]');
+      if(mo){mo.closest('.card').querySelector('pre').classList.remove('clip');mo.remove();return}
+      if(box.classList.contains('min')&&e.target.closest('.card')) setMin(false);
+    });
+  })();
+
+  // ---------- fill-in form: every [ ] becomes its own box ----------
+  var FILLKEY='pm_fill', fillMem={}; try{fillMem=JSON.parse(ls(FILLKEY)||'{}')||{}}catch(e){fillMem={}}
+  var fs=null, fCur=null;
+  function fillUI(){
+    if(fs) return fs;
+    fs=document.createElement('div'); fs.className='fsheet'; fs.hidden=true;
+    fs.innerHTML='<div class="fbox" role="dialog" aria-modal="true"><div class="fhead"><b id="fTitle"></b><button class="fx" id="fClose" type="button" aria-label="বন্ধ করুন">×</button></div>'+
+      '<div class="fbody"><p class="fhint">প্রতিটা ঘরে নিজের তথ্য লিখুন। খালি রাখলে সেই জায়গায় [ ] থেকে যাবে। আপনার লেখা এই ফোনে মনে থাকবে, পরের কমান্ডে একই ঘর নিজে থেকে ভরে যাবে।</p>'+
+      '<div id="fFields"></div><div class="fprevh">👀 পূরণ করা কমান্ড</div><pre class="fprev" id="fPrev"></pre></div>'+
+      '<div class="ffoot"><button class="copy" id="fCopy" type="button">📋 পূরণ করা কমান্ড কপি</button><button class="ghost" id="fClear" type="button">মুছুন</button></div></div>';
+    document.body.appendChild(fs);
+    fs.addEventListener('click',function(e){ if(e.target===fs) closeFill(); });
+    fs.querySelector('#fClose').addEventListener('click',closeFill);
+    fs.querySelector('#fFields').addEventListener('input',function(e){ var t=e.target; if(t.tagName!=='TEXTAREA')return;
+      t.style.height='auto'; t.style.height=Math.min(t.scrollHeight,220)+'px'; drawPrev(); });
+    fs.querySelector('#fCopy').addEventListener('click',function(){ if(!fCur)return; var v=vals(), out=filled(v,false), b=this;
+      // remember short answers for next time (not long pasted text)
+      fCur.keys.forEach(function(k,i){ var x=v[k]; if(x&&x.length<=120&&!fCur.paste[i]) fillMem[k]=x; });
+      try{ls(FILLKEY,JSON.stringify(fillMem))}catch(e){}
+      var left=fCur.keys.filter(function(k){return !v[k]}).length;
+      copyText(out).then(function(){ b.textContent='✓ কপি হয়েছে'; setTimeout(function(){b.textContent='📋 পূরণ করা কমান্ড কপি'},2200);
+        showToast(left?'কপি হয়েছে ✓ '+bn(left)+'টা ঘর খালি ছিল':'কপি হয়েছে ✓ এবার পেস্ট করুন'); },
+        function(){ showToast('কপি হয়নি, লেখাটা চেপে ধরে কপি করুন') });
+    });
+    fs.querySelector('#fClear').addEventListener('click',function(){ Array.prototype.forEach.call(fs.querySelectorAll('#fFields textarea'),function(t){t.value='';t.style.height='auto'}); drawPrev(); });
+    document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&fs&&!fs.hidden) closeFill(); });
+    return fs;
+  }
+  var FRE=/\[([^\]\n]{0,80})\]/g;
+  function openFill(text,title){
+    fillUI();
+    var keys=[], seen={}, m; FRE.lastIndex=0;
+    while((m=FRE.exec(text))){ var k=m[1]; if(!(k in seen)){seen[k]=1; keys.push(k);} }
+    if(!keys.length) return;
+    var paste=keys.map(function(k){return /পেস্ট|paste/i.test(k)});
+    fCur={text:text,keys:keys,paste:paste};
+    fs.querySelector('#fTitle').textContent='✏️ '+(title||'ঘর পূরণ');
+    var n=0;
+    fs.querySelector('#fFields').innerHTML=keys.map(function(k,i){ var lab=k.trim()||('ঘর '+bn(++n)); var pre=paste[i]?'':(fillMem[k]||'');
+      var hint=(k.match(/(?:যেমন[:ঃ]?|e\.g\.)\s*(.+)/)||[])[1]||'';
+      if(/,\s*e\.g\./.test(lab)) lab=lab.split(/,\s*e\.g\./)[0];
+      return '<div class="ffield"><label for="ff'+i+'">'+esc(lab)+'</label><textarea id="ff'+i+'" data-k="'+i+'" rows="'+(paste[i]?4:1)+'" placeholder="'+esc(hint?('যেমন: '+hint):'এখানে লিখুন')+'">'+esc(pre)+'</textarea></div>'; }).join('');
+    drawPrev(); fs.hidden=false; document.body.style.overflow='hidden';
+    setTimeout(function(){ var first=fs.querySelector('#fFields textarea'); if(first&&!first.value) try{first.focus({preventScroll:true})}catch(e){} },60);
+  }
+  function closeFill(){ if(fs){fs.hidden=true; document.body.style.overflow='';} }
+  function vals(){ var v={}; Array.prototype.forEach.call(fs.querySelectorAll('#fFields textarea'),function(t){ v[fCur.keys[+t.getAttribute('data-k')]]=t.value.trim(); }); return v; }
+  function filled(v,html){
+    var out='', last=0, m; FRE.lastIndex=0;
+    while((m=FRE.exec(fCur.text))){ var seg=fCur.text.slice(last,m.index); out+=html?esc(seg):seg;
+      var x=v[m[1]]; if(x) out+=html?'<span class="fv">'+esc(x)+'</span>':x; else out+=html?'<span class="fe">'+esc(m[0])+'</span>':m[0];
+      last=FRE.lastIndex; }
+    var tail=fCur.text.slice(last); return out+(html?esc(tail):tail);
+  }
+  function drawPrev(){ if(fCur) fs.querySelector('#fPrev').innerHTML=filled(vals(),true); }
+  // ---------- views / tabs ----------
+  var tabs=document.getElementById('tabs'); tabs.hidden=false;
+  var VIEWS={'':'vHome','#home':'vHome','#cmd':'vCmd','#road':'vRoad','#fix':'vFix','#plan':'vPlan','#kits':'vKits','#bot':'vBot','#tools':'vTools','#guide':'vGuide','#free':'vFree'};
+  function route(){
+    var v=VIEWS[location.hash]||'vHome';
+    ['vHome','vCmd','vRoad','vFix','vPlan','vKits','vBot','vTools','vGuide','vFree'].forEach(function(id){document.getElementById(id).hidden=(id!==v)});
+    if(v==='vTools'&&window.__toolsLoad) window.__toolsLoad();
+    if(v==='vGuide'&&window.__guideLoad) window.__guideLoad();
+    if(v==='vFree'&&window.__resLoad) window.__resLoad();
+    Array.prototype.forEach.call(tabs.querySelectorAll('a'),function(a){a.classList.toggle('on',a.getAttribute('data-v')===v)});
+    window.scrollTo(0,0);
+  }
+  window.addEventListener('hashchange',route); route();
+  document.getElementById('vHome').addEventListener('click',function(e){
+    var a=e.target.closest('[data-go]'); if(!a) return;
+    var go=a.getAttribute('data-go');
+    setTimeout(function(){
+      if(go==='magic'){ var mg=document.getElementById('magic'); if(mg&&mg.scrollIntoView) mg.scrollIntoView({block:'start'}); return }
+      var b=document.querySelector('#seg [data-s="'+(go==='char'?'vid':go)+'"]'); if(b) b.click();
+      if(go==='char'){ ensure('more').then(function(){ var c=document.querySelector('#chips .chip[data-m^="C"]'); if(c) c.click(); }); }
+    },80);
+  });
+
+  // ---------- AI tool directory ----------
+  (function(){
+    var CATS=[["vid", "🎬", "ভিডিও বানানো"], ["clip", "✂️", "ভিডিও এডিট ও সাবটাইটেল"], ["avatar", "🧑‍💼", "অবতার ও কথা বলা ভিডিও"], ["img", "🖼️", "ছবি বানানো"], ["imged", "🪄", "ছবি এডিট"], ["design", "🎨", "ডিজাইন, থাম্বনেইল ও লোগো"], ["voice", "🎙️", "ভয়েস ও কথা থেকে লেখা"], ["music", "🎵", "গান ও মিউজিক"], ["chat", "💬", "চ্যাট এআই"], ["write", "✍️", "লেখা ও অনুবাদ"], ["slide", "📊", "স্লাইড, নোট ও মাইন্ডম্যাপ"], ["auto", "⚙️", "অটোমেশন ও অটো পোস্ট"], ["social", "📈", "ইউটিউব, পেজ গ্রোথ ও SEO"], ["web", "🌐", "ওয়েবসাইট ও অ্যাপ বানানো"], ["code", "💻", "কোডিং ও GitHub"], ["study", "📚", "পড়াশোনা ও গবেষণা"], ["job", "💼", "চাকরি, সিভি ও ফ্রিল্যান্সিং"], ["biz", "🏪", "ব্যবসা ও বিজ্ঞাপন"], ["prod", "🗂️", "কাজের সুবিধা, মিটিং ও PDF"]], CN={}; CATS.forEach(function(c){CN[c[0]]=c});
+    var PL={free:'সম্পূর্ণ ফ্রি',freemium:'ফ্রি + পেইড',trial:'শুধু ট্রায়াল',paid:'পেইড','?':'দাম সাইটে দেখুন'};
+    var PC={free:'pf',freemium:'pf',trial:'pt',paid:'pp','?':'pq'};
+    var ML={app:'📱 অ্যাপ আছে',web:'📱 ফোনের ব্রাউজারে চলে',pc:'💻 কম্পিউটার লাগে'};
+    var GROUPS=[['ভিডিও','video','ভিডিওর','ভিডিওতে'],['ছবি','ফটো','image','photo','picture','ইমেজ','ছবির'],['সাবটাইটেল','ক্যাপশন','subtitle','caption','লেখা বসানো'],
+      ['ভয়েস','কণ্ঠ','voice','tts','কথা'],['গান','মিউজিক','music','song','সুর'],['ব্যাকগ্রাউন্ড','background','বিজি'],['মুছা','মোছা','মুছে','রিমুভ','remove','erase','মুছতে'],
+      ['লোগো','logo'],['থাম্বনেইল','thumbnail','থাম্বনেল'],['ওয়েবসাইট','website','ওয়েব','web','ল্যান্ডিং'],['অ্যাপ','app','এপ'],['অনুবাদ','translate','translation','ট্রান্সলেট'],
+      ['স্লাইড','প্রেজেন্টেশন','presentation','slide','ppt'],['সিভি','রিজিউম','resume','cv','জীবনবৃত্তান্ত'],['অটো','auto','অটোমেশন','automation'],['শিডিউল','schedule','সময়মতো'],
+      ['রিল','reel','short','শর্টস','শর্ট'],['কার্টুন','cartoon','animation','অ্যানিমেশন'],['অবতার','avatar','প্রেজেন্টার'],['চ্যাট','chat','প্রশ্ন'],['কোড','code','কোডিং','প্রোগ্রাম'],
+      ['পিডিএফ','pdf'],['মিটিং','meeting'],['চাকরি','job','জব'],['বিজ্ঞাপন','অ্যাড','ad','ads'],['পড়াশোনা','study','পড়া']];
+    var STOP={'থেকে':1,'দিয়ে':1,'দিয়ে':1,'করা':1,'করে':1,'করার':1,'জন্য':1,'এর':1,'ও':1,'আর':1,'কিভাবে':1,'কীভাবে':1,'টুল':1,'tool':1,'ai':1,'এআই':1,'একটা':1,'বানাতে':1,'বানানো':1,'বানানোর':1,'চাই':1,'যায়':1,'যায়':1,'কোন':1,'কি':1,'কী':1};
+    var SUF=['গুলো','গুলি','টা','টি','য়ের','য়ে','ের','এর','ের','তে','কে','র','ে'];
+    var TOOLS=null, loading=false, M=[], shown=0, near=false, ST={cat:'all',f:'all',q:''};
+    var list=document.getElementById('toolList'), tq=document.getElementById('tq'), tclr=document.getElementById('tclr'),
+        tres=document.getElementById('tres'), tcats=document.getElementById('tcats'), sheet=document.getElementById('toolSheet'), sbox=document.getElementById('tsBox');
+    function e(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+    function safeU(u){return /^https:\/\/[^\s"'<>]+$/.test(u||'')?u:''}
+    function setData(d){ TOOLS=d; var byId={}; TOOLS.forEach(function(t){ byId[t.id]=t;
+        function W(x){return ' '+norm(x).replace(/[(),.;:!?'"\/|\-–—+&]/g,' ').replace(/\s+/g,' ')+' '}
+        t._n=W(t.n); t._k=W(t.k); t._c=W((t.c||[]).map(function(c){return CN[c]?CN[c][2]:''}).join(' ')); t._d=W(t.d); t._h=t._n+t._k+t._c+t._d; });
+      TOOLS._byId=byId; drawCats(); render(); }
+    function fail(){ if(!TOOLS) list.innerHTML='<div class="empty">ইন্টারনেট পাওয়া যায়নি।<br>প্রথমবার নামাতে নেট লাগে, তারপর নেট ছাড়াও খুলবে।</div>'; loading=false }
+    function fetchT(ver){ var t=ls(TOK); if(!t){fail();return}
+      rpc('cb_tools',{p_token:t,p_ver:ver||''}).then(function(j){
+        if(j&&j.ok&&!j.same&&j.data){ kvSet('tools',{ver:j.ver,data:j.data}); setData(j.data) }
+        else if(!(j&&j.ok)) fail(); },fail) }
+    function load(){ if(TOOLS||loading) return; loading=true;
+      list.innerHTML='<div class="empty">⏳ টুলের তালিকা আনা হচ্ছে…<br>প্রথমবার একটু সময় লাগে, তারপর নেট ছাড়াও খুলবে।</div>';
+      kvGet('tools').then(function(c){ if(c&&c.data&&c.data.length){ setData(c.data); fetchT(c.ver) } else fetchT('') }) }
+    window.__toolsLoad=load;
+    function drawCats(){ var cnt={}; TOOLS.forEach(function(t){(t.c||[]).forEach(function(c){cnt[c]=(cnt[c]||0)+1})});
+      tcats.innerHTML='<button class="chip'+(ST.cat==='all'?' on':'')+'" data-c="all" type="button">সব বিভাগ</button>'+
+        CATS.filter(function(c){return cnt[c[0]]}).map(function(c){return '<button class="chip'+(ST.cat===c[0]?' on':'')+'" data-c="'+c[0]+'" type="button">'+c[1]+' '+e(c[2])+' '+bn(cnt[c[0]])+'</button>'}).join('') }
+    function vars(t){ var v=[t]; SUF.forEach(function(s){ if(t.length>s.length+1&&t.slice(-s.length)===s) v.push(t.slice(0,-s.length)) });
+      GROUPS.forEach(function(g){ g.forEach(function(w){ if(v.indexOf(w)>=0||w===t){ g.forEach(function(x){ if(v.indexOf(x)<0) v.push(x) }) } }) }); return v }
+    function terms(){ return norm(ST.q).split(' ').filter(function(x){return x&&!STOP[x]}).map(vars) }
+    function fOk(t){ if(ST.cat!=='all'&&(t.c||[]).indexOf(ST.cat)<0) return false;
+      if(ST.f==='free') return t.p==='free'||t.p==='freemium'; if(ST.f==='mob') return t.m==='app'||t.m==='web'; if(ST.f==='guide') return !!t.g; return true }
+    function render(){ if(!TOOLS) return;
+      var tm=terms(), sc=[], best=0;
+      TOOLS.forEach(function(t){ if(!fOk(t)) return; var s=0, nm=0;
+        tm.forEach(function(v){ var hit=false, w=0; for(var i=0;i<v.length;i++){ var x=' '+v[i];
+            if(t._h.indexOf(x)>=0){ hit=true; w=Math.max(w,(t._n.indexOf(x)>=0?4:0)+(t._c.indexOf(x)>=0?3:0)+(t._k.indexOf(x)>=0?2:0)+(t._d.indexOf(x)>=0?1:0)) } }
+          if(hit){ s++; nm+=w } });
+        if(tm.length&&!s) return; if(s>best) best=s; sc.push({t:t,s:s,nm:nm}) });
+      near=false;
+      if(tm.length){ var full=sc.filter(function(x){return x.s===tm.length}); if(full.length) sc=full; else { sc=sc.filter(function(x){return x.s===best}); near=true } }
+      sc.sort(function(a,b){ return (b.s-a.s)||((b.nm+(b.t.g?2:0)+(b.t.pop?1:0))-(a.nm+(a.t.g?2:0)+(a.t.pop?1:0)))||((b.t.g?1:0)-(a.t.g?1:0))||(b.t.pop-a.t.pop)||(a.t.id-b.t.id) });
+      M=sc.map(function(x){return x.t}); shown=0; list.innerHTML='';
+      tres.textContent=M.length?(bn(M.length)+'টা টুল'+(near?' (পুরো মিল পাওয়া যায়নি, কাছাকাছি টুল দেখানো হলো)':'')):'';
+      if(!M.length){ list.innerHTML='<div class="empty">এই কাজের টুল পাওয়া যায়নি।<br>অন্যভাবে লিখে দেখুন, যেমন "ভিডিও", "ছবি", "ভয়েস"।</div>'; return }
+      more() }
+    function card(t){ var u=safeU(t.u), c=CN[(t.c||[])[0]];
+      return '<article class="tcard'+(t.pop?' pop':'')+'"><div class="th"><b>'+e(t.n)+'</b><span class="tb '+(PC[t.p]||'pq')+'">'+(PL[t.p]||PL['?'])+'</span>'+(t.g?'<span class="tb gd">📘 পুরো গাইড</span>':'')+'</div>'+
+        '<div class="td">'+e(t.d)+'</div><div class="tm">'+(ML[t.m]?ML[t.m]+' · ':'')+(c?c[1]+' '+e(c[2]):'')+'</div>'+
+        '<div class="row">'+(u?'<a class="copy" href="'+e(u)+'" target="_blank" rel="noopener noreferrer">🌐 সাইট খুলুন</a>':'')+
+        (t.g?'<button class="copy" type="button" data-tg="'+t.id+'">📘 পুরো গাইড</button>':'')+
+        '<button class="ghost" type="button" data-th="'+t.id+'">কীভাবে চালাবেন ▾</button></div>'+
+        '<ol class="tsteps" hidden>'+(t.s||[]).map(function(s){return '<li>'+e(s)+'</li>'}).join('')+'</ol></article>' }
+    function more(){ var old=list.querySelector('.tmore'); if(old) old.remove();
+      var n=Math.min(M.length,shown+30), h=''; for(var i=shown;i<n;i++) h+=card(M[i]); shown=n;
+      list.insertAdjacentHTML('beforeend',h);
+      if(shown<M.length) list.insertAdjacentHTML('beforeend','<button class="ghost tmore" type="button">আরো দেখুন ('+bn(M.length-shown)+'টা বাকি)</button>') }
+    function openG(t){ var g=t.g, u=safeU(t.u), src=safeU(g.src);
+      sbox.innerHTML='<h3 id="tsH">📘 '+e(t.n)+'</h3><p class="psub">'+e(t.d)+'</p>'+
+        '<h4>💰 ফ্রিতে কী পাবেন</h4><p>'+e(g.free)+'</p>'+
+        (g.best?'<h4>🎯 কোন কাজে সেরা</h4><p>'+e(g.best)+'</p>':'')+
+        '<h4>🪜 ধাপে ধাপে</h4><ol>'+(g.steps||[]).map(function(s){return '<li>'+e(s)+'</li>'}).join('')+'</ol>'+
+        ((g.tips||[]).length?'<h4>⚠️ ভুল এড়াতে টিপস</h4><ul>'+g.tips.map(function(s){return '<li>'+e(s)+'</li>'}).join('')+'</ul>':'')+
+        '<div class="tact">'+(u?'<a class="copy" href="'+e(u)+'" target="_blank" rel="noopener noreferrer">🌐 সাইট খুলুন</a>':'')+
+        (g.cmd_q?'<button class="copy" type="button" data-tc="'+e(g.cmd_q)+'">📋 বক্সের "'+e(g.cmd_q)+'" কমান্ড দেখুন</button>':'')+
+        '<button class="ghost" type="button" data-tx="1">বন্ধ করুন</button></div>'+
+        (src?'<span class="tsrc">তথ্যের সূত্র: <a href="'+e(src)+'" target="_blank" rel="noopener noreferrer">টুলের অফিসিয়াল পেজ</a></span>':'');
+      sheet.hidden=false; sbox.scrollTop=0 }
+    function closeG(){ sheet.hidden=true }
+    sheet.addEventListener('click',function(ev){
+      if(ev.target===sheet||ev.target.closest('[data-tx]')){ closeG(); return }
+      var c=ev.target.closest('[data-tc]'); if(c){ var w=c.getAttribute('data-tc'); closeG(); location.hash='#cmd';
+        setTimeout(function(){ var q=document.getElementById('q'); if(!q) return; q.value=w; q.dispatchEvent(new Event('input',{bubbles:true}));
+          setTimeout(function(){ var st=document.querySelector('#vCmd .sticky'); if(st&&st.scrollIntoView) st.scrollIntoView({block:'start'}) },250); },120) } });
+    list.addEventListener('click',function(ev){
+      if(ev.target.closest('.tmore')){ more(); return }
+      var b=ev.target.closest('[data-th]'); if(b){ var ol=b.closest('.tcard').querySelector('.tsteps'); ol.hidden=!ol.hidden; b.textContent=ol.hidden?'কীভাবে চালাবেন ▾':'কীভাবে চালাবেন ▴'; return }
+      var g=ev.target.closest('[data-tg]'); if(g){ var t=TOOLS._byId[g.getAttribute('data-tg')]; if(t&&t.g) openG(t) } });
+    tcats.addEventListener('click',function(ev){ var c=ev.target.closest('[data-c]'); if(!c) return; ST.cat=c.getAttribute('data-c');
+      Array.prototype.forEach.call(tcats.querySelectorAll('.chip'),function(x){x.classList.toggle('on',x===c)}); render() });
+    document.getElementById('tseg').addEventListener('click',function(ev){ var b=ev.target.closest('[data-f]'); if(!b) return; ST.f=b.getAttribute('data-f');
+      Array.prototype.forEach.call(this.querySelectorAll('[data-f]'),function(x){x.classList.toggle('on',x===b)}); render() });
+    var td; tq.addEventListener('input',function(){ tclr.style.display=tq.value?'block':'none'; clearTimeout(td); td=setTimeout(function(){ ST.q=tq.value; render() },150) });
+    tclr.addEventListener('click',function(){ tq.value=''; ST.q=''; tclr.style.display='none'; render(); tq.focus() });
+    if(location.hash==='#tools') load();
+  })();
+
+  // ---------- page & channel guide ----------
+  (function(){
+    var G=null, loading=false, tab='fb';
+    try{ var st=sessionStorage.getItem('pm_gtab'); if(st) tab=st }catch(e){}
+    var list=document.getElementById('guideList'), seg=document.getElementById('gseg'), note=document.getElementById('gnote');
+    function e(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+    function safeU(u){return /^https:\/\/[^\s"'<>]+$/.test(u||'')?u:''}
+    function li(a){return (a||[]).map(function(x){return '<li>'+e(x)+'</li>'}).join('')}
+    function sec(s,i,rule){
+      var b='';
+      if(s.p) b+='<p>'+e(s.p)+'</p>';
+      if((s.steps||[]).length) b+=(rule?'':'<h5>'+e(s.sh||'🪜 ধাপে ধাপে')+'</h5>')+'<ol>'+li(s.steps)+'</ol>';
+      if((s.fb||[]).length) b+='<h5>📘 ফেসবুক কী বলে</h5><ul>'+li(s.fb)+'</ul>';
+      if((s.yt||[]).length) b+='<h5>▶️ ইউটিউব কী বলে</h5><ul>'+li(s.yt)+'</ul>';
+      if((s.tips||[]).length) b+='<h5>💡 জেনে রাখুন</h5><ul>'+li(s.tips)+'</ul>';
+      if((s.do||[]).length) b+='<div class="gdo"><h5>✅ '+(s.fb||s.yt?'এর বদলে যা করবেন':'মিলিয়ে নিন')+'</h5><ul>'+li(s.do)+'</ul></div>';
+      if(s.w) b+='<div class="gwarn">⚠️ '+e(s.w)+'</div>';
+      var src=(s.src||[]).filter(function(x){return safeU(x[1])});
+      if(src.length) b+='<div class="gsrc">অফিসিয়াল সূত্র: '+src.map(function(x){return '<a href="'+e(x[1])+'" target="_blank" rel="noopener noreferrer">'+e(x[0])+'</a>'}).join(' · ')+'</div>';
+      return '<details class="gsec'+(rule?' rule':'')+'"'+(i===0?' open':'')+'><summary><span class="gn">'+bn(i+1)+'</span><span>'+e(s.i||'')+' '+e(s.t)+'</span><span class="ga">▾</span></summary><div class="gbody">'+b+'</div></details>' }
+    function render(){ if(!G) return; var T=null; (G.tabs||[]).forEach(function(t){ if(t.id===tab) T=t }); if(!T){ T=G.tabs[0]; tab=T.id }
+      Array.prototype.forEach.call(seg.querySelectorAll('[data-g]'),function(x){x.classList.toggle('on',x.getAttribute('data-g')===tab)});
+      if(G.note) note.textContent=G.note;
+      list.innerHTML='<p class="gintro"><b>'+e(T.h)+'</b><br>'+e(T.intro)+'</p>'+(T.secs||[]).map(function(s,i){return sec(s,i,T.id==='rules')}).join('')+
+        '<div class="gfoot">শেষ মেলানো হয়েছে: '+e(G.checked)+'।<br>কোথাও না মিললে প্রতিটা অংশের নিচের অফিসিয়াল লিংক খুলে দেখে নিন।</div>' }
+    function fail(){ if(!G) list.innerHTML='<div class="empty">ইন্টারনেট পাওয়া যায়নি।<br>প্রথমবার খুলতে নেট লাগে, তারপর নেট ছাড়াও খুলবে।</div>'; loading=false }
+    function fetchG(ver){ fetch('guide.json',{cache:'no-cache'}).then(function(r){ if(!r.ok) throw 0; return r.json() }).then(function(d){
+        if(d&&d.tabs&&d.ver!==ver){ kvSet('guide',d); G=d; render() } loading=false },fail) }
+    function load(){ if(G||loading) return; loading=true;
+      list.innerHTML='<div class="empty">⏳ গাইড আনা হচ্ছে…</div>';
+      kvGet('guide').then(function(c){ if(c&&c.tabs){ G=c; render(); fetchG(c.ver) } else fetchG('') },function(){ fetchG('') }) }
+    window.__guideLoad=load;
+    seg.addEventListener('click',function(ev){ var b=ev.target.closest('[data-g]'); if(!b) return; tab=b.getAttribute('data-g');
+      try{ sessionStorage.setItem('pm_gtab',tab) }catch(x){} render(); var st=document.querySelector('#vGuide .sticky'); if(st&&st.scrollIntoView) st.scrollIntoView({block:'start'}) });
+    if(location.hash==='#guide') load();
+  })();
+
+  // ---------- free music / sfx / video / photo sites ----------
+  (function(){
+    var D=null, loading=false, tab='music';
+    try{ var st=sessionStorage.getItem('pm_rtab'); if(st) tab=st }catch(e){}
+    var list=document.getElementById('resList'), seg=document.getElementById('rseg'), note=document.getElementById('rnote');
+    function e(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+    function safeU(u){return /^https:\/\/[^\s"'<>]+$/.test(u||'')?u:''}
+    function li(a){return (a||[]).map(function(x){return '<li>'+e(x)+'</li>'}).join('')}
+    function srcs(a){ var s=(a||[]).filter(function(x){return safeU(x[1])}); return s.length?'<div class="gsrc">লাইসেন্সের সূত্র: '+s.map(function(x){return '<a href="'+e(x[1])+'" target="_blank" rel="noopener noreferrer">'+e(x[0])+'</a>'}).join(' · ')+'</div>':'' }
+    function site(s,i){
+      var bad=(s.b||[]).map(function(x){return '<span class="'+(x[1]==='g'||x[1]==='y'||x[1]==='r'?x[1]:'y')+'">'+e(x[0])+'</span>'}).join('');
+      var b='';
+      if((s.g||[]).length) b+='<h5>🎁 কী পাবেন</h5><ul>'+li(s.g)+'</ul>';
+      if((s.lic||[]).length) b+='<h5>📜 লাইসেন্স সহজ ভাষায়</h5><ul class="rlic">'+li(s.lic)+'</ul>';
+      if(s.m) b+='<p class="rmob">'+e(s.m)+'</p>';
+      if((s.steps||[]).length) b+='<h5>🪜 নামিয়ে রিলে বসানোর ধাপ</h5><ol>'+li(s.steps)+'</ol>';
+      if(s.w) b+='<div class="gwarn">⚠️ '+e(s.w)+'</div>';
+      var lic=(s.src||[]).filter(function(x){return safeU(x[1])})[0];
+      b+='<div class="rbtn">'+(safeU(s.u)?'<a href="'+e(s.u)+'" target="_blank" rel="noopener noreferrer">🔗 সাইট খুলুন</a>':'')+(lic?'<a class="l2" href="'+e(lic[1])+'" target="_blank" rel="noopener noreferrer">📜 লাইসেন্স পেজ</a>':'')+'</div>';
+      b+=srcs(s.src);
+      return '<details class="rcard"'+(i===0?' open':'')+'><summary><div class="rt"><span>'+e(s.i||'')+' '+e(s.n)+'</span><span class="ga">▾</span></div><p class="rd">'+e(s.d)+'</p><div class="rbad">'+bad+'</div></summary><div class="gbody">'+b+'</div></details>' }
+    function sec(s,i){
+      var b='';
+      if(s.p) b+='<p>'+e(s.p)+'</p>';
+      if((s.steps||[]).length) b+=(s.sh?'<h5>'+e(s.sh)+'</h5>':'')+'<ol>'+li(s.steps)+'</ol>';
+      if((s.yt||[]).length) b+='<h5>▶️ ইউটিউবে</h5><ul>'+li(s.yt)+'</ul>';
+      if((s.fb||[]).length) b+='<h5>📘 ফেসবুকে</h5><ul>'+li(s.fb)+'</ul>';
+      if((s.tips||[]).length) b+='<h5>💡 জেনে রাখুন</h5><ul>'+li(s.tips)+'</ul>';
+      if((s.do||[]).length) b+='<div class="gdo"><h5>✅ মিলিয়ে নিন</h5><ul>'+li(s.do)+'</ul></div>';
+      if(s.w) b+='<div class="gwarn">⚠️ '+e(s.w)+'</div>';
+      b+=srcs(s.src).replace('লাইসেন্সের সূত্র','অফিসিয়াল সূত্র');
+      return '<details class="gsec"'+(i===0?' open':'')+'><summary><span class="gn">'+bn(i+1)+'</span><span>'+e(s.i||'')+' '+e(s.t)+'</span><span class="ga">▾</span></summary><div class="gbody">'+b+'</div></details>' }
+    function render(){ if(!D) return; var T=null; (D.tabs||[]).forEach(function(t){ if(t.id===tab) T=t }); if(!T){ T=D.tabs[0]; tab=T.id }
+      Array.prototype.forEach.call(seg.querySelectorAll('[data-r]'),function(x){x.classList.toggle('on',x.getAttribute('data-r')===tab)});
+      if(D.note) note.textContent=D.note;
+      var body=(T.sites||[]).map(site).join('')+(T.secs||[]).map(sec).join('');
+      list.innerHTML='<p class="gintro"><b>'+e(T.h)+'</b><br>'+e(T.intro)+'</p>'+body+
+        '<div class="gfoot">লাইসেন্স শেষ মেলানো হয়েছে: '+e(D.checked)+'।<br>সাইট শর্ত বদলাতে পারে, নামানোর আগে লাইসেন্স পেজ একবার দেখে নিন।</div>' }
+    function fail(){ if(!D) list.innerHTML='<div class="empty">ইন্টারনেট পাওয়া যায়নি।<br>প্রথমবার খুলতে নেট লাগে, তারপর নেট ছাড়াও খুলবে।</div>'; loading=false }
+    function fetchR(ver){ fetch('resources.json',{cache:'no-cache'}).then(function(r){ if(!r.ok) throw 0; return r.json() }).then(function(d){
+        if(d&&d.tabs&&d.ver!==ver){ kvSet('res',d); D=d; render() } loading=false },fail) }
+    function load(){ if(D||loading) return; loading=true;
+      list.innerHTML='<div class="empty">⏳ তালিকা আনা হচ্ছে…</div>';
+      kvGet('res').then(function(c){ if(c&&c.tabs){ D=c; render(); fetchR(c.ver) } else fetchR('') },function(){ fetchR('') }) }
+    window.__resLoad=load;
+    seg.addEventListener('click',function(ev){ var b=ev.target.closest('[data-r]'); if(!b) return; tab=b.getAttribute('data-r');
+      try{ sessionStorage.setItem('pm_rtab',tab) }catch(x){} render(); var st=document.querySelector('#vFree .sticky'); if(st&&st.scrollIntoView) st.scrollIntoView({block:'start'}) });
+    if(location.hash==='#free') load();
+  })();
+
+  // ---------- video kits ----------
+  (function(){
+    var KK='pm_kits', KITS=null, loading=false, box=document.getElementById('kitlist');
+    function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+    function kb(n){return Math.round(n/1024)+' KB'}
+    function draw(){
+      if(!KITS||!KITS.length){box.innerHTML='<p style="color:var(--muted)">কিট এখনো আসেনি। একটু পরে আবার দেখুন।</p>';return}
+      box.innerHTML=KITS.map(function(k,i){
+        var ps=(k.prompts||[]).map(function(p,j){return '<div class="kp"><div class="pt">'+esc(p.title)+'</div><pre>'+esc(p.text)+'</pre><button class="copy" type="button" data-kp="'+i+'.'+j+'">কপি</button></div>'}).join('');
+        var src=(k.sources||[]).map(function(s){return esc(s)}).join(', ');
+        var safeUrl=/^https:\/\/claude\.ai\/new\?q=/.test(k.start_url||'')?k.start_url:'';
+        return '<div class="kit" id="kit-'+esc(k.id)+'"><h3>'+(i+1).toLocaleString('bn-BD')+'. '+esc(k.title)+'</h3>'+
+          '<p>'+esc(k.short)+'</p><p class="need"><b>লাগবে:</b> '+esc(k.needs)+'</p>'+
+          '<div class="kbtns">'+
+            (safeUrl?'<a class="copy go" href="'+esc(safeUrl)+'" target="_blank" rel="noopener">⚡ এক ক্লিকে Claude-এ শুরু</a>':'')+
+            '<button class="copy" type="button" data-ki="'+i+'">📋 প্রজেক্ট ইনস্ট্রাকশন কপি</button>'+
+            '<button class="copy alt" type="button" data-kz="'+i+'">⬇️ স্কিল ZIP নামান ('+kb(k.zip_size||0)+')</button>'+
+          '</div>'+
+          '<details class="kmore"><summary>✍️ কপি করার প্রম্পট ('+(k.prompts||[]).length.toLocaleString('bn-BD')+'টা)</summary>'+ps+'</details>'+
+          '<details class="kmore"><summary>👀 ইনস্ট্রাকশনে কী লেখা আছে</summary><div class="kp"><pre>'+esc(k.instructions)+'</pre></div></details>'+
+          '<div class="ksrc">স্কিলের নাম: '+esc(k.skill)+' · ধারণা নেওয়া হয়েছে GitHub-এর ওপেন সোর্স কাজ থেকে (MIT লাইসেন্স): '+src+'</div></div>';
+      }).join('');
+    }
+    function load(){
+      if(loading)return; loading=true;
+      try{var c=JSON.parse(ls(KK)||'null'); if(c&&c.length){KITS=c;draw()}}catch(e){}
+      rpc('cb_kits',{p_token:ls(TOK)}).then(function(j){
+        loading=false;
+        if(j&&j.ok){KITS=j.kits||[];try{ls(KK,JSON.stringify(KITS))}catch(e){}draw()}
+        else if(j&&(j.err==='login'||j.err==='off')) signOut(ERR[j.err]||ERR.login);
+      },function(){loading=false; if(!KITS) box.innerHTML='<p style="color:var(--muted)">ইন্টারনেট সংযোগ দেখে আবার খুলুন।</p>'});
+    }
+    function b64blob(b64){var bin=atob(b64),n=bin.length,u=new Uint8Array(n);for(var i=0;i<n;i++)u[i]=bin.charCodeAt(i);return new Blob([u],{type:'application/zip'})}
+    box.addEventListener('click',function(e){
+      var b;
+      if((b=e.target.closest('[data-kp]'))){var ij=b.getAttribute('data-kp').split('.');var p=KITS[+ij[0]].prompts[+ij[1]];
+        copyText(p.text).then(function(){showToast('কপি হয়েছে ✓ এবার Claude-এ পেস্ট করুন')},function(){showToast('কপি হয়নি, লেখাটা চেপে ধরে কপি করুন')});return}
+      if((b=e.target.closest('[data-ki]'))){var k=KITS[+b.getAttribute('data-ki')];
+        copyText(k.instructions).then(function(){showToast('কপি হয়েছে ✓ প্রজেক্টের Instructions-এ পেস্ট করুন')},function(){showToast('কপি হয়নি, "ইনস্ট্রাকশনে কী লেখা আছে" খুলে কপি করুন')});return}
+      if((b=e.target.closest('[data-kz]'))){var k2=KITS[+b.getAttribute('data-kz')]; if(b.disabled)return;
+        var old=b.textContent; b.disabled=true; b.textContent='নামানো হচ্ছে…';
+        rpc('cb_kit_file',{p_token:ls(TOK),p_name:k2.zip_name}).then(function(j){
+          b.disabled=false; b.textContent=old;
+          if(j&&j.ok){var url=URL.createObjectURL(b64blob(j.b64));var a=document.createElement('a');a.href=url;a.download=k2.zip_name;document.body.appendChild(a);a.click();
+            setTimeout(function(){URL.revokeObjectURL(url);a.remove()},4000);showToast('ZIP নামানো হলো ✓ খুলবেন না, সরাসরি Claude-এ আপলোড করুন')}
+          else if(j&&(j.err==='login'||j.err==='off')) signOut(ERR[j.err]||ERR.login);
+          else showToast('ফাইল পাওয়া যায়নি, পরে আবার চেষ্টা করুন');
+        },function(){b.disabled=false;b.textContent=old;showToast('ইন্টারনেট দেখে আবার চেষ্টা করুন')});return}
+    });
+    function onRoute(){ if(location.hash==='#kits') load() }
+    window.addEventListener('hashchange',onRoute); onRoute();
+  })();
+
+  // ---------- support chat ----------
+  (function(){
+    var FN='https://mwwfqppokywmzbluxzyz.supabase.co/functions/v1/support-bot', HK='pm_bot';
+    var log=document.getElementById('chatlog'), form=document.getElementById('botform'), q=document.getElementById('botq'),
+        send=document.getElementById('botsend'), left=document.getElementById('botleft');
+    var BERR={limit:'আজকের প্রশ্নের সীমা শেষ। কাল আবার প্রশ্ন করতে পারবেন। জরুরি হলে মারুফ ভাইকে ইনবক্সে জানান।',
+      busy:'এখন অনেকে প্রশ্ন করছেন। এক মিনিট পর আবার পাঠান।',
+      nokey:'সহকারী এখনো চালু হয়নি। একটু পরে চেষ্টা করুন।', badkey:'সহকারী এখন বন্ধ আছে। মারুফ ভাইকে জানান।',
+      model:'সহকারী এখন উত্তর দিতে পারছে না। একটু পরে চেষ্টা করুন।', ai:'উত্তর আনা গেল না। আবার পাঠান।',
+      server:'সার্ভারে সমস্যা হচ্ছে। একটু পরে চেষ্টা করুন।', closed:'সহকারী এখন বন্ধ আছে।',
+      net:'ইন্টারনেট পাওয়া যাচ্ছে না। নেট চালু করে আবার পাঠান।', bad:'প্রশ্নটা আবার লিখে পাঠান।'};
+    var hist=[]; try{hist=JSON.parse(localStorage.getItem(HK)||'[]')}catch(e){}
+    function save(){try{localStorage.setItem(HK,JSON.stringify(hist.slice(-30)))}catch(e){}}
+    function fmt(t){
+      var parts=String(t).split('```'), h='';
+      parts.forEach(function(p,i){
+        if(i%2){ p=p.replace(/^[a-zA-Z]*\n/,'').replace(/\n$/,''); h+='<pre>'+esc(p)+'</pre><button class="cp" type="button">📋 কপি</button>'; }
+        else { h+=esc(p).replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>').replace(/\*([^*\n]+)\*/g,'<b>$1</b>').replace(/`([^`\n]+)`/g,'$1').replace(/\n/g,'<br>'); }
+      });
+      return h;
+    }
+    function add(role,text){
+      var d=document.createElement('div'); d.className='msg '+(role==='user'?'u':role==='err'?'e':'b');
+      d.innerHTML=role==='model'?fmt(text):esc(text).replace(/\n/g,'<br>'); log.appendChild(d); return d;
+    }
+    function scroll(){window.scrollTo(0,document.body.scrollHeight)}
+    hist.forEach(function(m){add(m.role,m.text)});
+    log.addEventListener('click',function(e){
+      var b=e.target.closest('.cp'); if(!b)return; var pre=b.previousElementSibling; if(pre)copyText(pre.textContent).then(function(){showToast('কপি হয়েছে ✓')});
+    });
+    var SUG=['Claude-এ Connectors পাচ্ছি না','উত্তর ইংরেজিতে আসছে','থাম্বনেইলে বাংলা লেখা ভেঙে যাচ্ছে','রিলের হুক লেখার কমান্ড দিন'];
+    var sg=document.getElementById('sugg');
+    sg.innerHTML=SUG.map(function(x){return '<button type="button">'+esc(x)+'</button>'}).join('');
+    sg.addEventListener('click',function(e){var b=e.target.closest('button'); if(!b)return; q.value=b.textContent; ask()});
+    function busy(on){send.disabled=on; send.textContent=on?'…':'পাঠান'}
+    function ask(){
+      var t=(q.value||'').trim(); if(!t||send.disabled)return;
+      q.value=''; q.style.height=''; add('user',t); hist.push({role:'user',text:t}); save();
+      var wait=add('model','ভাবছি'); wait.classList.add('typing'); scroll(); busy(true);
+      var turns=hist.filter(function(m){return m.role==='user'||m.role==='model'}).slice(-7);
+      var ac=('AbortController' in window)?new AbortController():null; var tm=setTimeout(function(){if(ac)ac.abort()},75000);
+      fetch(FN,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:ls(TOK),turns:turns}),signal:ac?ac.signal:undefined})
+        .then(function(r){return r.json()}).then(function(j){
+          wait.remove();
+          if(j&&j.ok){ add('model',j.text); hist.push({role:'model',text:j.text}); save();
+            if(j.left!=null) left.textContent='আজ আরো '+bn(j.left)+'টা প্রশ্ন করতে পারবেন'; }
+          else if(j&&(j.err==='login'||j.err==='off')){ signOut(ERR[j.err]||ERR.login) }
+          else { hist.pop(); save(); add('err',BERR[j&&j.err]||BERR.ai); q.value=t; }
+        },function(e){ wait.remove(); hist.pop(); save(); add('err',(e&&e.name==='AbortError')?BERR.busy:BERR.net); q.value=t; })
+        .then(function(){clearTimeout(tm); busy(false); scroll()});
+    }
+    form.addEventListener('submit',function(e){e.preventDefault(); ask()});
+    q.addEventListener('input',function(){q.style.height='';q.style.height=Math.min(q.scrollHeight,140)+'px'});
+    document.getElementById('botclear').addEventListener('click',function(){ if(!confirm('এই ফোনের চ্যাট মুছবেন?'))return; hist=[]; save(); log.innerHTML=''; });
+  })();
+
+
+  // ---------- personal 30-day roadmap ----------
+  (function(){
+    var RK='pm_road', RD='pm_road_dirty';
+    var OUT={"49": "একটা রিলের ৩টা টাইটেল, হুকসহ ৬০ সেকেন্ডের স্ক্রিপ্ট, ভয়েসে পড়ার লেখা, ক্যাপশন আর হ্যাশট্যাগ, আর একটা থাম্বনেইল ছবি। সব একটা কমান্ডে।", "50": "একই কমান্ডের দুই রকম ফল, নিজের চোখে দেখা। একবার \"চ্যাটবট\" হিসেবে (কোনো অ্যাপ জোড়া নেই), একবার \"এজেন্ট\" হিসেবে (আপনার Google Calendar জোড়া)। সাথে একটা ভরা স্কোরকার্ড, যা দেখে বুঝবেন এজেন্ট আসলে কী বেশি পারে।", "51": "১. Muse নিজের ব্রাউজারে খুঁজে আনা ৩টা ট্রেন্ডের লিস্ট ২. Claude-এর বানানো একটা Excel ফাইল", "52": "একই কমান্ডে Muse আর Claude-এর দুইটা রিল স্ক্রিপ্ট, পাশাপাশি। নিজের হাতে পূরণ করা একটা স্কোরকার্ড। আর একটা পরিষ্কার তালিকা: কোন কাজ কোন এজেন্টকে দেবেন।", "1": "নিজের Muse অ্যাকাউন্ট, রেডিম কোড দিয়ে বাড়তি টোকেন, আর এজেন্টের সাথে প্রথম কথা।", "2": "নিজের ফ্রি Claude অ্যাকাউন্ট, আর Claude-এর সাথে প্রথম কথা।", "3": "Muse-এর সাথে আপনার Facebook পেজ আর Google Drive জোড়া, আর এজেন্টকে দেওয়া প্রথম কাজের উত্তর।", "4": "Claude-এর সাথে আপনার Gmail, Google Calendar, Google Drive আর শিডিউলার Metricool জোড়া, আর Claude-কে দেওয়া প্রথম কাজের উত্তর।", "5": "Muse আর Claude দুটোই আপনার পেজের নাম, লোগো, রং, ফন্ট আর লেখার ধরন জানবে। এরপর প্রতিটা কাজে আর আলাদা করে বলতে হবে না।", "6": "Muse আর Claude দুটোই জরুরি কাজের আগে আপনার অনুমতি চাইবে, অদরকারি অ্যাপ সরানো থাকবে, আর পাসওয়ার্ড থাকবে শুধু আপনার কাছে।", "7": "৮ অংশের একটা কমান্ড টেমপ্লেট, আর সেটা দিয়ে বানানো একটা ৬০ সেকেন্ডের রিল স্ক্রিপ্ট। Muse আর Claude দুটোতেই।", "8": "বাংলিশে লেখা এক কমান্ড থেকে খাঁটি বাংলা হরফে একটা পুরো রিল স্ক্রিপ্ট, Muse আর Claude দুটোতেই।", "9": "একটা মাস্টার টেমপ্লেট। শুধু টপিকের লাইন বদলালেই একবারে পাবেন ৩টা টাইটেল, রিল স্ক্রিপ্ট, ক্যাপশন + হ্যাশট্যাগ, থাম্বনেইলের লেখা আর পিন কমেন্ট। Muse আর Claude দুটোতেই।", "10": "একটা লম্বা, এলোমেলো স্ক্রিপ্ট থেকে ঠিক করা ৪০ সেকেন্ডের রিল স্ক্রিপ্ট, যার হুক একদম শুরুতে। নতুন করে কমান্ড না লিখে, শুধু ছোট ফলো-আপ দিয়ে। Muse আর Claude দুটোতেই।", "11": "আপনার পেজের জন্য একটা নিশ, আর এই সপ্তাহের ৫টা ট্রেন্ডের লিস্ট: কেন চলছে, রিল আইডিয়া, সোর্স লিংক আর তারিখসহ।", "12": "আপনার নিশ-এর ৩টা বড় পেজ কেন চলছে তার প্যাটার্ন, আর সেই প্যাটার্ন থেকে আপনার পেজের জন্য ১০টা নতুন আইডিয়া। কারো কপি নয়।", "13": "নিজের রিলের জন্য ৫টা টাইটেল, ৩টা হুক, আর এজেন্টের বেছে দেওয়া সেরা টাইটেল আর হুক, কারণসহ। Muse আর Claude দুটোতেই।", "14": "পুরো এক মাসের পোস্ট প্ল্যান, দিন ধরে ধরে: কোন দিন কোন টপিক, রিল না ছবি পোস্ট, আর প্রতিটার হুক। একটা শিটে রাখা, প্রতিদিন টিক দেওয়ার ঘরসহ।", "15": "নিজের রিলের জন্য ৬০ সেকেন্ডের পুরো স্ক্রিপ্ট। প্রতিটা অংশে সময়, স্ক্রিনে কী দেখাবেন, আর ভয়েসে কী বলবেন। শুরু হবে রেজাল্ট দিয়ে।", "16": "একটা রিলের স্ক্রিপ্ট, দুই ভাগে: ১) *দৃশ্য স্ক্রিপ্ট:* কোন সেকেন্ডে স্ক্রিনে কী দেখাবেন, স্ক্রিনে কী লেখা থাকবে", "17": "১ মিনিটের একটা নাটকের মতো গল্পের স্ক্রিপ্ট। ৩টা চরিত্র, প্রতিটা দৃশ্য [ব্র্যাকেটে], প্রতি লাইনে আগে নাম তারপর ডায়লগ, আর শেষে প্রতিটা চরিত্রের গলার ধরন। Muse আর Claude দুটোতেই।", "18": "নিজের ১০ মিনিটের ইউটিউব ভিডিওর পুরো স্ক্রিপ্ট: চ্যাপ্টার লিস্ট (সময়সহ), আর প্রতিটা চ্যাপ্টারে স্ক্রিনে কী দেখাবেন আর ভয়েসে কী বলবেন। সাথে ইউটিউবের Description-এ বসানোর মতো চ্যাপ্টার লিস্ট।", "19": "নিজের রিলের জন্য ১টা থাম্বনেইল: বড় বাংলা হেডলাইন, একটা লাল শব্দ, আর একটা পরিষ্কার ছবি। ছবি বানাবে Muse, ডিজাইন ব্রিফ লিখে দেবে Claude।", "20": "একই ভিডিওর ৩টা আলাদা থাম্বনেইল ছবি, আর ৩ প্রশ্নের চেকলিস্ট দিয়ে বেছে নেওয়া সেরাটা, কারণসহ।", "21": "একটা থাম্বনেইল, যেখানে বাংলা লেখা: ১) ভাঙা নয়: যুক্তাক্ষর (ঞ্চ, ক্ষ, ন্ত) ঠিক, কার নিজের জায়গায়", "22": "নিজের ছবি দিয়ে বানানো একটা পোস্ট-ছবির টেমপ্লেট, আর সেই টেমপ্লেটে ২টা আলাদা টপিকের ২টা পোস্ট-ছবি। দুটোতে একই চেহারা, একই রং, একই লেআউট, শুধু লেখা আলাদা।", "23": "নিজের টপিকে ৬০ সেকেন্ডের একটা ভয়েস-রেডি বাংলা স্ক্রিপ্ট, আর সেটার অডিও (MP3 বা নিজের রেকর্ড), রিলে বসানোর জন্য রেডি।", "24": "২ চরিত্রের একটা ছোট নাটক, প্রতিটা চরিত্রের জন্য বেছে নেওয়া আলাদা বাংলা কণ্ঠ, আর চাইলে দুই কণ্ঠে বানানো অডিও ফাইল।", "25": "ভয়েস টুলের জন্য ঠিক করা একটা স্ক্রিপ্ট, যেখানে ক্রিয়ার শেষের ও-কার স্পষ্ট, সব সংখ্যা কথায়, ইংরেজি শব্দ বাংলা অক্ষরে, আর চিহ্নগুলো কথায় লেখা। সাথে আপনার নিজের একটা \"উচ্চারণ লিস্ট\", যেটা প্রতিবার কাজে লাগবে।", "26": "নিজের একটা দৃশ্যের ৮ সেকেন্ডের খাড়া (৯:১৬) AI ভিডিও ক্লিপ, সাউন্ডসহ। সাথে সেই ক্লিপের প্রম্পট, যেটা পরে আবার ব্যবহার করতে পারবেন।", "27": "একটা ফাইনাল রিল (৯:১৬, ৫৫-৬০ সেকেন্ড), যেখানে ক্লিপগুলো ভয়েসের সাথে মিলে চলে, নিচে বাংলা সাবটাইটেল, কাটে কাটে ছোট সাউন্ড। পোস্টের জন্য রেডি।", "28": "১) একটা ১০ সেকেন্ডের মোশন ভিডিও: লেখা স্লাইড করে আসে, আইকন পপ করে, বাংলা একদম ঠিক ২) একটা ৮ সেকেন্ডের কার্টুন ক্লিপ: চরিত্র নড়ে, সাউন্ডসহ, ভেতরে কোনো ভাঙা লেখা নেই", "29": "একই রিলের দুটো ফাইল: ফেসবুক রিল, টিকটক আর শর্টসের জন্য ৯:১৬, আর ইউটিউবের সাধারণ ভিডিওর জন্য ১৬:৯। দুটোতেই ঠিক জায়গায় ছোট, আস্তে সাউন্ড ইফেক্ট, ভয়েস পুরো স্পষ্ট।", "30": "নিজের একটা ভিডিওর জন্য Facebook, YouTube, TikTok আর Instagram-এর ৪টা আলাদা ক্যাপশন, চেক করা, কপি করার জন্য রেডি। সাথে নিয়মগুলো এজেন্টের মেমোরিতে, যাতে পরের বার এক লাইনেই হয়।", "31": "নিজের একটা ভিডিওর পুরো SEO প্যাকেজ: টাইটেল, ডেসক্রিপশন, ট্যাগ আর হ্যাশট্যাগ, প্রতিটা আলাদা বক্সে, কপি করার জন্য রেডি। সাথে YouTube Studio-তে ঠিকঠাক বসানো আপলোড সেটিংস।", "32": "একটা কপি-পেস্ট চেকলিস্ট। পোস্ট করার আগে Claude আপনার স্ক্রিপ্ট, ক্যাপশন, হ্যাশট্যাগ আর থাম্বনেইল দেখে ৮টা জিনিস মিলিয়ে দেবে, আর ভুল থাকলে ঠিক করা লেখাও দেবে। ১ মিনিটের কাজ।", "33": "Metricool-এ আপনার Facebook পেজ আর YouTube চ্যানেল জোড়া, আর Claude থেকে মিলিয়ে নেওয়া উত্তর যে দুটোই জোড়া আছে। পরের পাঠে এখান থেকেই এক কমান্ডে পোস্ট শিডিউল করব।", "34": "একটা রিল একসাথে *Facebook, Instagram, YouTube আর TikTok*-এ রাত ৮টার জন্য শিডিউল করা। আর আপনি *\"হ্যাঁ\" বলার আগে কিছুই শিডিউল হবে না।*", "35": "নিজের পেজের সেরা ৩টা পোস্টের সময়, একটা টেবিলে, আপনার নিজের রিলের রিচ দেখে বের করা। সাথে YouTube-এর সেরা সময়, আর ওই সময়গুলো দিয়ে আগামী সপ্তাহের শিডিউলের খসড়া।", "36": "নিজের পেজের গত ৭ দিনের একটা রিপোর্ট: সেরা ৩টা আর দুর্বল ৩টা পোস্ট, কেন চললো তার ৩টা কারণ, আর সেখান থেকে এই সপ্তাহের ৫টা নতুন রিল টপিক।", "37": "একটা রিলের স্ক্রিপ্ট, ক্যাপশন আর থাম্বনেইলের লেখা, যা এজেন্ট বানিয়েছে *দুইবার থেমে আপনার অনুমতি নিয়ে*। আর Metricool-এ ২টা *ড্রাফট* পোস্ট, যা আপনি নিজে শিডিউল না করা পর্যন্ত কোথাও যাবে না।", "38": "একটা ৫-প্রশ্নের টেস্ট, যেটা বলে দেবে আপনার পেজ ফুল অটোর জন্য রেডি কিনা। রেডি হলে একটা কমান্ডে ৭ দিনের ৭টা রিল শিডিউল, কোনো আলাদা \"হ্যাঁ\" ছাড়াই, আর যে পোস্টে সন্দেহ সেটা নিজে থেকেই ড্রাফটে থামবে।", "39": "Muse আর Claude দুটোই আপনার পেজের ৬টা নিরাপত্তা নিয়ম মনে রাখবে। প্রতিটা স্ক্রিপ্টের তথ্য সূত্রসহ যাচাই হবে। আর আপনি জানবেন কোন গান, ছবি, ক্লিপ নেওয়া যায়, কখন AI লেবেল লাগে, আর সমস্যা হলে কী করবেন।", "40": "এজেন্ট লগইন, কোড বা ক্যাপচায় থামলে ১ মিনিটে কাজ আবার চালু করতে, পাসওয়ার্ড বা কোড চ্যাটে না দিয়েই। আর কেটে যাওয়া কানেকশন (Metricool, Claude কানেক্টর) আবার জুড়তে।", "41": "১) লিংক স্টিকার দেওয়া একটা Instagram স্টোরি, যেটা Metricool সময়মতো আপনার ফোনে পাঠাবে, আর আপনি ১ মিনিটে পোস্ট করবেন। ২) WhatsApp আর Facebook গ্রুপের জন্য একটা *রেডি প্যাকেট*: প্রতিটা জায়গার আলাদা লেখা, কপি করার মতো করে, আর কোনটা কখন দেবেন তার লিস্ট।", "42": "৪টা টুলে (Muse, Claude, Metricool, vidIQ) আপনার কতটা সীমা বাকি তার হিসাব, আর ফ্রি সীমার মধ্যে থেকে মাসের রিল বানানোর একটা প্ল্যান।", "43": "এজেন্টের ৪টা ভুল ধরার আর ঠিক করার ৪টা কপি-পেস্ট লাইন: বাংলা বানান, বানানো সংখ্যা, ভুল সময় বা ভুল পেজ, আর নির্দেশ না মানা। সাথে জানবেন, কোন ফিচার বাংলাদেশে নেই হলে কী করবেন।", "44": "Claude-এ একটা *Scheduled task*, যেটা প্রতিদিন সকাল ৮টায় নিজে নিজে চলে, আজকের রিলের স্ক্রিপ্ট, ক্যাপশন আর থাম্বনেইলের লেখা বানিয়ে *থেমে থাকে*। আপনি সকালে দেখে \"ঠিক আছে\" বললে তবেই Metricool-এ ড্রাফট হয়।", "45": "আপনার পেজের পুরো স্টাইল (স্ক্রিপ্টের সুর, হুক নিয়ম, ক্যাপশন প্যাটার্ন, থাম্বনেইল লেআউট, রং, ফন্ট) Claude-এ একটা *Skill* হিসেবে আর Muse-এ মেমরিতে সেভ থাকবে। যেকোনো নতুন চ্যাটে শুধু টপিক দিলেই সব আপনার স্টাইলে আসবে।", "46": "২টা (বা বেশি) পেজের জন্য আলাদা আলাদা ঘর। একই কমান্ড দিলেও রান্নার পেজের লেখা হবে রান্নার স্টাইলে, টাকার পেজের লেখা টাকার স্টাইলে। এক পেজের রং, ইমোজি বা হ্যাশট্যাগ অন্য পেজে ঢুকবে না।", "47": "আগামী সপ্তাহের *৭টা রেডি রিল*: প্রতিটার স্ক্রিপ্ট, থাম্বনেইল, ভয়েস, ভিডিও আর ক্যাপশন। আর Metricool-এ *১৪টা ড্রাফট* (৭টা Facebook Reel + ৭টা Instagram Reel), যা আপনি নিজে শিডিউল না করা পর্যন্ত কোথাও যাবে না।", "48": "পাঠ ৪৭-এর ৭টা রিলের একটা রিভিউ রিপোর্ট, ১০-এর মধ্যে স্কোরসহ। যেখানে ভুল, তার পাশে লেখা থাকবে কোন পাঠে ফিরে ঠিক করবেন। ঠিক করার পরে স্কোর ১০/১০, আর পুরো প্রজেক্ট মারুফ ভাইয়ের কাছে ফিডব্যাকের জন্য পাঠানো।", "b1": "একটা ফ্রি GitHub অ্যাকাউন্ট, Claude-এর সাথে জোড়া GitHub, আর Claude-কে দিয়ে একটা আসল রেপো পড়িয়ে নেওয়া উত্তর।", "b2": "GitHub থেকে নামানো একটা প্রম্পট ফাইল আর একটা পুরো রিপোজিটরির ZIP, আপনার ফোন বা ল্যাপটপে।", "b3": "GitHub থেকে নামানো একটা Skill আপনার Claude-এ চালু থাকবে, আর একটা প্রম্পট ফাইলের নিয়ম Claude Project আর Muse দুটোই মেনে চলবে।", "b4": "১) ১ মিনিটের একটা কার্টুন গল্পের স্ক্রিপ্ট: ৫টা দৃশ্য, প্রত্যেক চরিত্রের নিজের ডায়লগ, শুরুতেই রেজাল্ট ২) প্রতিটা চরিত্রের একটা *চরিত্র কার্ড* (চেহারা আর পোশাক যা কখনো বদলাবে না)", "b5": "১) গল্পের প্রতিটা দৃশ্যের একটা করে ৯:১৬ ছবি, সব ছবিতে চরিত্র একই ২) প্রতিটা দৃশ্যের একটা ছোট ভিডিও ক্লিপ (৬-১০ সেকেন্ড), ছবি থেকে বানানো", "b6": "১) প্রতিটা চরিত্রের ডায়লগ আলাদা ব্লকে, নাম ছাড়া, আর একটা *ক্রম তালিকা* (কোন লাইন কার) ২) প্রতিটা চরিত্রের ভয়েস, আলাদা আলাদা ফাইলে (নিজেরা রেকর্ড করলে একদম ফ্রি)", "b7": "১) একটা ফাইনাল কার্টুন রিল (৯:১৬, প্রায় ১ মিনিট): ক্লিপ, প্রত্যেক চরিত্রের ভয়েস, সাউন্ড আর বাংলা ক্যাপশন একসাথে, ধীরে নড়া ক্যামেরা আর পরিষ্কার কাট ২) ইউটিউবের জন্য ১৬:৯ চওড়া ভার্শন (ঐচ্ছিক)", "b8": "১) নিজের নিশে এই সপ্তাহের ৩টা টপিক, সাইট আর তারিখসহ ২) ৩টা টাইটেল থেকে আপনার বাছাই করা একটা", "b9": "১) বোনাস ৮-এর ভিডিওর এক্সপার্ট SEO: ক্যাপশন, YouTube টাইটেল, ডেসক্রিপশন, ট্যাগ, TikTok ক্যাপশন আর পিন করার কমেন্ট ২) Facebook আর Instagram-এ কাল সন্ধ্যা ৬:০০-এর রিল (Meta Business Suite, Muse করবে)"};
+    // key: [priority for goals reel,post,both,yt (0 = skip, 1 must, 2 good, 3 extra), agent M/C/B, own task]
+    var META={
+      '49':['1111','B','এক কমান্ডে {t} নিয়ে প্রথম কনটেন্ট প্যাকেজ বানিয়ে দেখুন।'],
+      '50':['3333','B',''],'51':['3333','B',''],
+      '52':['2222','B','কোন কাজ কোন এজেন্টকে দেবেন, নিজের তালিকা লিখে রাখুন।'],
+      '1':['1111','M','Muse অ্যাকাউন্ট খুলুন, রেডিম কোড বসান, আর প্রথম মেসেজে আপনার পেজের বিষয় ({t}) লিখে পরিচয় দিন।'],
+      '2':['1111','C','Claude অ্যাকাউন্ট খুলুন, প্রথম মেসেজে আপনার পেজের বিষয় ({t}) লিখে পরিচয় দিন।'],
+      '3':['1111','M','Muse-এ নিজের Facebook পেজ আর Google Drive জুড়ুন।'],
+      '4':['1111','C','Claude-এ Gmail, Calendar, Drive আর Metricool জুড়ুন।'],
+      '5':['1111','B','{pp}-এর নাম, রং, ফন্ট আর লেখার ধরন এজেন্টের মেমরিতে রাখুন।'],
+      '6':['1111','B','অনুমতির সেটিং ঠিক করুন, যাতে জরুরি কাজের আগে এজেন্ট আপনাকে জিজ্ঞেস করে।'],
+      '7':['1111','B','৮ অংশের ফর্মুলায় {t} নিয়ে একটা কমান্ড লিখে চালান।'],
+      '8':['2222','B',''],
+      '9':['1111','B','মাস্টার টেমপ্লেটের টপিকের ঘরে {t} বসিয়ে ফোনের নোটে সেভ করে রাখুন।'],
+      '10':['2222','B',''],
+      '11':['1111','B','{t} নিয়ে এই সপ্তাহের ৫টা ট্রেন্ড বের করে লিখে রাখুন।'],
+      '12':['2222','B','{t} নিশের ৩টা বড় পেজ দেখে নিজের ১০টা নতুন আইডিয়া নিন।'],
+      '13':['1111','B','নিজের পরের পোস্টের ৫টা টাইটেল আর ৩টা হুক নিন, সেরাটা লিখে রাখুন।'],
+      '14':['1111','B','{t} নিয়ে পুরো মাসের পোস্ট ক্যালেন্ডার বানান। কমান্ড বক্সের "প্ল্যানার" ট্যাবও কাজে লাগবে।'],
+      '15':['1012','B','{t} নিয়ে নিজের প্রথম ৬০ সেকেন্ডের রিল স্ক্রিপ্ট বানান।'],
+      '16':['2022','B',''],'17':['3033','B',''],
+      '18':['3021','B','{t} নিয়ে একটা ১০ মিনিটের ইউটিউব স্ক্রিপ্ট আর চ্যাপ্টার বানান।'],
+      '19':['2111','B','নিজের পরের পোস্টের থাম্বনেইল বা কভার ছবি বানান।'],
+      '20':['3222','B',''],'21':['2111','B',''],
+      '22':['2112','B','নিজের ছবি দিয়ে পোস্ট-ছবির টেমপ্লেট বানান।'],
+      '23':['1011','B','আগের দিনের স্ক্রিপ্ট থেকে বাংলা ভয়েস বানান, বা নিজে রেকর্ড করুন।'],
+      '24':['3033','B',''],'25':['2022','B',''],
+      '26':['1021','B','নিজের স্ক্রিপ্টের একটা দৃশ্যের ছোট ক্লিপ বানান।'],
+      '27':['1011','B','ক্লিপ, ভয়েস আর সাবটাইটেল জুড়ে নিজের প্রথম পুরো রিল বানান।'],
+      '28':['3033','B',''],'29':['2022','B',''],
+      '30':['1111','B','নিজের পোস্টের জন্য ৪ প্ল্যাটফর্মের ক্যাপশন নিন।'],
+      '31':['3021','C','নিজের ভিডিওর টাইটেল, ডেসক্রিপশন আর ট্যাগ নিন।'],
+      '32':['2222','C',''],
+      '33':['1111','C','Metricool-এ নিজের Facebook পেজ আর YouTube চ্যানেল জুড়ুন।'],
+      '34':['1111','C','নিজের একটা পোস্ট শিডিউল করুন। "হ্যাঁ" বলার আগে সময় আর পেজ মিলিয়ে নিন।'],
+      '35':['2222','C',''],
+      '36':['2222','C','নিজের পেজের গত ৭ দিনের রিপোর্ট নিন।'],
+      '37':['2222','B',''],'38':['3333','B',''],
+      '39':['1111','B','পেজের নিরাপত্তা নিয়মগুলো এজেন্টের মেমরিতে রাখুন।'],
+      '40':['2222','B',''],'41':['3333','B',''],
+      '42':['1111','B','কোন টুলে কত ফ্রি বাকি আছে দেখে মাসের হিসাব করে রাখুন।'],
+      '43':['2222','B',''],
+      '44':['2222','B','রোজ সকালের অটো কাজটা চালু করুন।'],
+      '45':['2222','B','{pp}-এর পুরো স্টাইল একবার সেভ করে রাখুন।'],
+      '46':['3333','B',''],
+      'b1':['3333','C',''],'b2':['3333','B',''],'b3':['3333','B',''],
+      'b4':['3033','B',''],'b5':['3033','B',''],'b6':['3033','B',''],'b7':['3033','B',''],'b8':['3033','B',''],
+      'b9':['3333','B','']
+    };
+    var ORDER=['1','2','49','50','51','52','3','4','5','6','7','8','9','10','11','12','13','14','15','16','17','18','19','20','21','22','23','24','25','26','27','28','29','30','31','32','33','34','35','36','37','38','39','40','41','42','43','44','45','46','b1','b2','b3','b4','b5','b6','b7','b8','b9'];
+    var GOALS=[['reel','রিল / ছোট ভিডিও'],['post','ছবির পোস্ট'],['both','রিল আর ছবি দুটোই'],['yt','ইউটিউব লম্বা ভিডিও']];
+    var TIMES=[['30','৩০ মিনিট'],['60','১ ঘণ্টা'],['120','২ ঘণ্টা বা বেশি']];
+    var AGENTS=[['M','শুধু Muse'],['C','শুধু Claude'],['B','দুটোই']];
+    var DEVS=[['mob','মোবাইল'],['lap','ল্যাপটপ / কম্পিউটার']];
+    var FMT={reel:'রিল',post:'ছবির পোস্ট',both:'রিল আর একটা ছবির পোস্ট',yt:'ইউটিউব ভিডিও'};
+    var WD=['রবিবার','সোমবার','মঙ্গলবার','বুধবার','বৃহস্পতিবার','শুক্রবার','শনিবার'];
+    var MO=['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
+    function lab(list,v){for(var i=0;i<list.length;i++)if(list[i][0]===v)return list[i][1];return ''}
+    var LES={}; DATA.forEach(function(m){m.lessons.forEach(function(l){LES[l.key]={m:m,l:l}})});
+    function iso(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+    function pdate(v){var p=String(v||'').slice(0,10).split('-');return p.length===3?new Date(+p[0],+p[1]-1,+p[2]):null}
+    function bd(d){return bn(d.getDate())+' '+MO[d.getMonth()]}
+    function short(t){t=String(t||'').replace(/\s*\([^)]*\)\s*$/,'');var k=t.indexOf(':');return k>8?t.slice(0,k):t}
+    function first(t){t=String(t||'').replace(/\*/g,'').trim();var k=t.search(/[।.]\s/);if(k>20&&k<170)t=t.slice(0,k+1);if(t.length>190)t=t.slice(0,185)+'…';return t}
+
+    // ---- plan builder: rules only, no AI ----
+    function build(a){
+      var gi={reel:0,post:1,both:2,yt:3}[a.g]||0, per={'30':1.5,'60':2.5,'120':4}[a.tm]||1.5;
+      var c=[];
+      ORDER.forEach(function(k){var me=META[k]; if(!me||!LES[k])return;
+        var p=+me[0].charAt(gi); if(!p)return;
+        if(a.ag!=='B'&&me[1]!=='B'&&me[1]!==a.ag)return;
+        if(k==='b9'&&a.ag==='M')p=2; // Muse-only: scheduling is taught in bonus 9
+        c.push({k:k,p:p});
+      });
+      var slots=Math.round(24*per);
+      for(var lv=3;lv>=2&&c.length>slots;lv--){
+        for(var i=c.length-1;i>=0&&c.length>slots;i--){if(c[i].p===lv)c.splice(i,1)}
+      }
+      var keys=c.map(function(x){return x.k}), N=keys.length, days=[], li=0;
+      for(var d=1;d<=30;d++){
+        if(d%7===0){days.push({n:d,kind:'prac'});continue}
+        if(d===29){days.push({n:d,kind:'les',keys:['47']});continue}
+        if(d===30){days.push({n:d,kind:'les',keys:['48']});continue}
+        var slot=d-Math.floor(d/7)-1; // 0..23
+        var to=Math.round((slot+1)*N/24), ks=keys.slice(Math.round(slot*N/24),to);
+        days.push({n:d,kind:'les',keys:ks});
+      }
+      return days;
+    }
+    var TOPIC_PH=/\[(আপনার পেজের বিষয়|কী নিয়ে|আপনার রিলের বিষয়|এখানে আপনার টপিক|মোবাইল টিপস, রান্না, গল্প|মোবাইল টিপস|আপনার রিলের টপিক|আপনার টপিক[^\]]*|টপিক)\]/g;
+    var PAGE_PH=/\[(পেজের নাম|আপনার পেজের নাম|ব্র্যান্ডের নাম|Pagepilot Maruf)\]/g;
+    var EX_TOPIC=/^(টপিক: )(মোবাইলে AI দিয়ে ক্যাপশন লেখা|মোবাইলে ৫ মিনিটে ক্যাপশন লেখা|মোবাইলের চার্জ বেশিক্ষণ রাখার ৩টা সহজ টিপস)$/gm;
+    function personal(text,a){
+      var t=text.replace(TOPIC_PH,a.t).replace(EX_TOPIC,'$1'+a.t+' (এর মধ্যে একটা নির্দিষ্ট বিষয় তুমি বেছে নাও)');
+      if(a.p) t=t.replace(PAGE_PH,a.p);
+      return t;
+    }
+    function cmds(k,a){
+      var L=LES[k]; if(!L)return [];
+      return L.l.prompts.filter(function(p){
+        if(a.ag==='M'&&/\(Claude[^)]*\)/.test(p.title)&&!/Muse/.test(p.title))return false;
+        if(a.ag==='C'&&/\(Muse[^)]*\)/.test(p.title)&&!/Claude/.test(p.title))return false;
+        return true;
+      });
+    }
+    function fill(s,a){return s.replace(/\{t\}/g,a.t).replace(/\{pp\}/g,a.p||'আপনার পেজ')}
+    function pracCmd(n,a){
+      var head='আমার পেজ: '+(a.p||'(আমার পেজ)')+'\nপেজের বিষয়: '+a.t+'\n';
+      var tail='\nসব সহজ বাংলায় দাও। আমি "ঠিক আছে" না বলা পর্যন্ত কোথাও কিছু পোস্ট বা শিডিউল করবে না।';
+      var body={reel:'৬০ সেকেন্ডের রিল স্ক্রিপ্ট (প্রতিটা অংশে সময়, স্ক্রিনে কী দেখাব, ভয়েসে কী বলব), ক্যাপশন আর ৫টা হ্যাশট্যাগ',
+        post:'ছবির পোস্টের জন্য ছবির ভেতরের বড় হেডলাইন, ছবির বর্ণনা, ক্যাপশন আর ৫টা হ্যাশট্যাগ',
+        both:'একটা ৬০ সেকেন্ডের রিল স্ক্রিপ্ট, একটা ছবির পোস্টের হেডলাইন আর দুটোর ক্যাপশন',
+        yt:'৮-১০ মিনিটের ইউটিউব ভিডিওর চ্যাপ্টারসহ স্ক্রিপ্ট, টাইটেল আর ডেসক্রিপশন'}[a.g];
+      if(n===7) return head+'এই সপ্তাহে যা শিখেছি তা দিয়ে একটা '+FMT[a.g]+' বানাতে চাই।\n১. '+a.t+' নিয়ে ৩টা আইডিয়া দাও, সেরাটা কারণসহ বেছে দাও।\n২. প্রথম ২ সেকেন্ডে রেজাল্ট দেখানো ৩টা হুক দাও।\n৩. সেরা আইডিয়ার '+body+'।'+tail;
+      if(n===14) return head+'আজ একটা পুরো '+FMT[a.g]+' পোস্ট করার মতো রেডি করব।\n১. '+a.t+' নিয়ে এই সপ্তাহে চলছে এমন একটা টপিক বেছে দাও।\n২. সেটার '+body+'।\n৩. থাম্বনেইল বা কভারের বড় বাংলা লেখা দাও, একটা শব্দ লাল রঙে।\n৪. শেষে পোস্টের আগের চেকলিস্ট দিয়ে নিজের লেখা নিজেই মিলিয়ে দাও।'+tail;
+      if(n===21) return head+'আগামী ৩ দিনের ৩টা '+FMT[a.g]+' একসাথে বানিয়ে রাখতে চাই।\n৩টা আলাদা টপিক নাও, একটাও যেন আগের মতো না হয়। প্রতিটার জন্য: হুক, '+body+'।\nশেষে ৩টার জন্য পোস্টের সময়ের একটা খসড়া দাও।'+tail;
+      return head+'এই মাসে '+a.t+' নিয়ে যা পোস্ট করেছি তার রিভিউ করতে চাই।\nআমি নিচে পোস্টগুলোর নাম আর রিচ লিখে দিচ্ছি: [এখানে পোস্টের তালিকা আর রিচ লিখুন]\n১. সেরা ৩টা আর দুর্বল ৩টা কোনগুলো, কেন।\n২. পরের মাসের জন্য ৫টা নতুন টপিক, সেরা পোস্টের ধরন দেখে।\n৩. পরের মাসে সপ্তাহে কয়টা পোস্ট দিলে ভালো, কারণসহ।'+tail;
+    }
+    var PRAC={7:['অনুশীলন দিন: সপ্তাহের শেখা দিয়ে নিজের প্রথম কাজ','নিচের কমান্ডটা দিয়ে নিজের পেজের জন্য একটা '+'{f}'+' বানান। নিজে পড়ে দেখুন, কোথায় ঠিক করা দরকার।'],
+      14:['অনুশীলন দিন: একটা পুরো পোস্ট রেডি করুন','নিচের কমান্ড দিয়ে একটা {f} পুরো বানান। নিজে দেখে ঠিক মনে হলে নিজের পেজে পোস্ট করুন।'],
+      21:['অনুশীলন দিন: ৩ দিনের পোস্ট একসাথে','নিচের কমান্ডে ৩ দিনের কাজ একবারে বানিয়ে রাখুন, তারপর শিডিউল করুন বা সময়মতো নিজে পোস্ট করুন।'],
+      28:['অনুশীলন দিন: মাসের রিভিউ আর পরের মাসের প্ল্যান','নিজের পোস্টগুলোর রিচ লিখে কমান্ডটা দিন। পরের মাসের তালিকা বানাতে "প্ল্যানার" ট্যাবও কাজে লাগবে।']};
+
+    // ---- state ----
+    var road=null; try{road=JSON.parse(ls(RK)||'null')}catch(e){}
+    var box=document.getElementById('roadbox'), view=document.getElementById('vRoad');
+    var open={};
+    function save(){try{ls(RK,road?JSON.stringify(road):null)}catch(e){}}
+    function todayN(){var s=pdate(road.start); if(!s)return 1; var t=new Date(); t=new Date(t.getFullYear(),t.getMonth(),t.getDate());
+      return Math.round((t-s)/864e5)+1}
+    function pushDone(){
+      ls(RD,'1');
+      return rpc('cb_road_done',{p_token:ls(TOK),p_done:road.done}).then(function(j){
+        if(j&&j.ok){ls(RD,null)} else if(j&&(j.err==='login'||j.err==='off')) signOut(ERR[j.err]||ERR.login);
+        else if(j&&j.err==='noroad'){return rpc('cb_road_set',{p_token:ls(TOK),p_answers:road.a,p_start:road.start}).then(function(){return rpc('cb_road_done',{p_token:ls(TOK),p_done:road.done})}).then(function(){ls(RD,null)})}
+      },function(){});
+    }
+    function sync(){
+      if(ls(RD)&&road){pushDone();return}
+      rpc('cb_road_get',{p_token:ls(TOK)}).then(function(j){
+        if(!j||!j.ok)return;
+        var before=JSON.stringify(road);
+        if(j.road){road={a:j.road.a,start:String(j.road.start).slice(0,10),done:j.road.done||[]}} else road=null;
+        save(); if(JSON.stringify(road)!==before) draw();
+      },function(){});
+    }
+
+    // ---- form ----
+    function opts(name,list,cur){return '<div class="ropts">'+list.map(function(o){
+      return '<label class="ropt"><input type="radio" name="'+name+'" value="'+o[0]+'"'+(cur===o[0]?' checked':'')+'><span>'+esc(o[1])+'</span></label>'}).join('')+'</div>'}
+    function drawForm(prev){
+      var a=prev||{}, now=new Date(), d0=new Date(2027,0,1), st=now<d0?d0:now;
+      box.innerHTML='<section class="hero"><h1>আপনার নিজের <span class="k">৩০ দিনের রোডম্যাপ</span></h1>'+
+        '<p>৫টা ছোট প্রশ্নের উত্তর দিন। আপনার পেজ ধরে সাজিয়ে দেব: কোন দিন কোন পাঠ, কোন কমান্ড, আর আজকের ছোট কাজ।</p></section>'+
+        '<form class="panel" id="rform" autocomplete="off">'+
+        '<div class="rq"><b>১. আপনার পেজের বিষয় কী?</b><input id="rT" type="text" maxlength="60" placeholder="যেমন: ঘরোয়া রান্না, মোবাইল টিপস, টাকা জমানো" value="'+esc(a.t||'')+'">'+
+        '<input id="rP" type="text" maxlength="40" placeholder="পেজের নাম (না দিলেও চলবে)" value="'+esc(a.p||'')+'" style="margin-top:8px"></div>'+
+        '<div class="rq"><b>২. কী বানাতে চান বেশি?</b>'+opts('rG',GOALS,a.g)+'</div>'+
+        '<div class="rq"><b>৩. দিনে কতটা সময় দিতে পারবেন?</b>'+opts('rTm',TIMES,a.tm)+'</div>'+
+        '<div class="rq"><b>৪. কোন এজেন্ট দিয়ে কাজ করবেন?</b>'+opts('rAg',AGENTS,a.ag||'B')+'</div>'+
+        '<div class="rq"><b>৫. কোথায় কাজ করবেন?</b>'+opts('rD',DEVS,a.dv||'mob')+'</div>'+
+        '<label>কবে থেকে শুরু<input id="rS" type="date" value="'+(prev&&road?road.start:iso(st))+'"></label>'+
+        '<div class="gerr" id="rerr"></div>'+
+        '<button class="copy wide" type="submit" id="rbtn">🗺️ আমার রোডম্যাপ বানান</button>'+
+        (prev&&road&&road.a&&road.a.g?'<button class="ghost wide" type="button" id="rcancel" style="margin-top:8px">বাতিল, আগেরটাই থাক</button>':'')+
+        '<p class="note">এআই লাগে না, সাথে সাথে তৈরি হয়। অগ্রগতি আপনার লগইনে সেভ থাকে, অন্য ফোনেও দেখবেন।</p></form>'+
+        (prev?'':'<section class="rboard" id="rboard">'+boardHTML()+'</section>');
+      var f=document.getElementById('rform');
+      f.addEventListener('submit',function(e){e.preventDefault();
+        function r(n){var x=f.querySelector('input[name="'+n+'"]:checked');return x?x.value:''}
+        var na={t:document.getElementById('rT').value.trim(),p:document.getElementById('rP').value.trim(),g:r('rG'),tm:r('rTm'),ag:r('rAg'),dv:r('rD')};
+        var st=document.getElementById('rS').value||iso(new Date()), er=document.getElementById('rerr');
+        if(!na.t){er.textContent='পেজের বিষয়টা লিখুন';return} if(!na.g){er.textContent='২ নম্বর প্রশ্নের উত্তর দিন';return}
+        if(!na.tm){er.textContent='৩ নম্বর প্রশ্নের উত্তর দিন';return}
+        var b=document.getElementById('rbtn'); b.disabled=true; b.textContent='বানাচ্ছি…'; er.textContent='';
+        rpc('cb_road_set',{p_token:ls(TOK),p_answers:na,p_start:st}).then(function(j){
+          if(j&&j.ok){road={a:na,start:st,done:[]};ls(RD,null);save();open={};draw();window.scrollTo(0,0);showToast('রোডম্যাপ তৈরি ✓')}
+          else if(j&&(j.err==='login'||j.err==='off')) signOut(ERR[j.err]||ERR.login);
+          else {er.textContent='সেভ হলো না। আবার চাপুন।';b.disabled=false;b.textContent='🗺️ আমার রোডম্যাপ বানান'}
+        },function(){er.textContent=ERR.net;b.disabled=false;b.textContent='🗺️ আমার রোডম্যাপ বানান'});
+      });
+      var c=document.getElementById('rcancel'); if(c)c.addEventListener('click',function(){draw()});
+    }
+
+    // ---- roadmap ----
+    var CMD={}, cmdN=0;
+    function cmdHTML(text,title){var id='rc'+(cmdN++); CMD[id]=text;
+      return '<div class="rcmd"><div class="rct">'+esc(title)+'</div><pre class="clip">'+fillMark(esc(text))+'</pre><div class="row"><button class="copy" data-rc="'+id+'">📋 কপি করুন</button><button class="ghost" data-rmore="'+id+'">পুরোটা দেখুন</button></div></div>'}
+    function dayHTML(d,a,tn){
+      var s=pdate(road.start), dt=new Date(s.getFullYear(),s.getMonth(),s.getDate()+d.n-1), done=road.done.indexOf(d.n)>=0;
+      var isT=d.n===tn, title, body='';
+      if(d.kind==='prac'){
+        var pr=PRAC[d.n]; title=pr[0];
+        if(open[d.n]) body='<p class="rtask"><b>আজকের কাজ:</b> '+esc(pr[1].replace('{f}',FMT[a.g]))+'</p>'+cmdHTML(pracCmd(d.n,a),'অনুশীলনের কমান্ড (আপনার পেজের জন্য তৈরি)');
+      } else {
+        title=d.keys.map(function(k){var L=LES[k];return L?L.l.label.replace('প্র্যাকটিক্যাল ','')+': '+short(L.l.title):''}).join(' + ');
+        if(d.n===29||d.n===30) title='ফাইনাল প্রজেক্ট · '+title;
+        if(open[d.n]) d.keys.forEach(function(k){var L=LES[k]; if(!L)return; var me=META[k]||['','',''];
+          var cs=cmds(k,a), o=OUT[k];
+          body+='<div class="rles"><div class="rlh"><span class="lb">'+esc(L.l.label)+'</span>'+esc(L.l.title)+'</div>'+
+            (o?'<p class="rout">🎯 শেষে পাবেন: '+esc(first(o))+'</p>':'')+
+            '<p class="rtask"><b>আজকের কাজ:</b> '+esc(fill(me[2]||'পাঠটা দেখে নিচের কমান্ডগুলো নিজের পেজ ({t}) দিয়ে চালান, ফলটা সেভ করে রাখুন।',a))+'</p>'+
+            ((a.dv==='mob'&&(k==='2'||k==='4'))?'<p class="rtip">📱 মোবাইলে কোনো বাটন না পেলে Chrome-এর মেনু (⋮) থেকে Desktop site চালু করে দেখুন।</p>':'')+
+            cs.slice(0,2).map(function(p){return cmdHTML(personal(p.text,a),p.title)}).join('')+
+            '<button class="ghost wide" data-rjump="'+esc(k)+'">এই পাঠের সব কমান্ড ('+bn(L.l.prompts.length)+'টা) দেখুন →</button></div>';
+        });
+        if(!d.keys.length) title='বিরতি: আগের পাঠের কাজ শেষ করুন';
+      }
+      return '<article class="rday'+(done?' done':'')+(isT?' today':'')+(open[d.n]?' open':'')+'" data-day="'+d.n+'">'+
+        '<button class="rdh" data-rtog="'+d.n+'"><span class="rdn"><b>'+bn(d.n)+'</b>দিন</span><span class="rdt"><small>'+bd(dt)+', '+WD[dt.getDay()]+(isT?' · <em>আজ</em>':'')+'</small>'+esc(title)+'</span><span class="rck">'+(done?'✓':'')+'</span></button>'+
+        (open[d.n]?'<div class="rbody">'+body+'<div class="row rfoot"><button class="copy" data-rdone="'+d.n+'">'+(done?'↺ শেষ হয়নি':'✓ আজকের কাজ শেষ')+'</button><button class="ghost" data-rhelp="'+d.n+'">আটকে গেছি</button></div></div>':'')+'</article>';
+    }
+    function draw(){
+      if(!road){drawForm();return}
+      if(!road.a||!road.a.t||!road.a.g||!road.a.tm||!road.a.ag){drawForm(road.a||{});return}
+      var a=road.a, days=build(a), tn=todayN(), dn=road.done.length; CMD={}; cmdN=0;
+      var cur=Math.min(Math.max(tn,1),30);
+      if(!Object.keys(open).length){ // open the first unfinished day near today
+        var f=null; for(var i=1;i<=30;i++){if(road.done.indexOf(i)<0){f=i;break}} open[(road.done.indexOf(cur)<0||!f)?cur:f]=1; }
+      var pct=Math.round(dn*100/30);
+      var h='<section class="hero"><h1>আপনার <span class="k">৩০ দিনের রোডম্যাপ</span></h1>'+
+        '<div class="rsum"><div class="rsl"><b>'+esc(a.t)+'</b>'+(a.p?' · '+esc(a.p):'')+'</div>'+
+        '<div class="rbar"><i style="width:'+pct+'%"></i></div><div class="rsl2"><span>'+bn(dn)+'/৩০ দিন শেষ</span><span>'+
+        (tn<1?'শুরু '+bd(pdate(road.start)):tn>30?'৩০ দিন পার হয়েছে':'আজ দিন '+bn(tn))+'</span></div>'+
+        '<div class="rtags">'+[lab(GOALS,a.g),'দিনে '+lab(TIMES,a.tm),lab(AGENTS,a.ag),lab(DEVS,a.dv)].filter(function(x){return x&&x!=='দিনে '}).map(function(x){return '<span>'+esc(x)+'</span>'}).join('')+'</div>'+
+        '<button class="out" id="redit" type="button">উত্তর বদলান</button></div>'+
+        (tn<1?'<p class="note">আপনার রোডম্যাপ '+bd(pdate(road.start))+' থেকে শুরু। চাইলে আগেই দিন ১ দেখে রাখুন।</p>':'')+
+        (dn===30?'<div class="qcard"><b>🎉 ৩০ দিন শেষ!</b>পুরো রোডম্যাপ শেষ করেছেন। মারুফ ভাইকে জানান, আর পরের মাসের জন্য "প্ল্যানার" ট্যাবে নতুন প্ল্যান বানান।</div>':'')+
+        '<p class="note">পাঠ এখনো গ্রুপে না এলে আগের দিনের কাজটা আরেকবার অনুশীলন করুন। কোনো দিন বাদ গেলে চিন্তা নেই, যেখানে ছিলেন সেখান থেকে চালিয়ে যান।</p></section>';
+      h+='<section class="rboard" id="rboard">'+boardHTML()+'</section>';
+      h+=days.map(function(d){return dayHTML(d,a,tn)}).join('');
+      box.innerHTML=h;
+    }
+    box.addEventListener('click',function(e){
+      var b;
+      if((b=e.target.closest('[data-rtog]'))){var n=+b.getAttribute('data-rtog'); if(open[n])delete open[n]; else open[n]=1; draw();
+        var el=box.querySelector('[data-day="'+n+'"]'); if(el&&open[n]&&el.scrollIntoView)el.scrollIntoView({block:'start',behavior:'smooth'}); return}
+      if((b=e.target.closest('[data-rc]'))){copyText(CMD[b.getAttribute('data-rc')]).then(function(){showToast('কপি হয়েছে ✓ এবার Muse বা Claude-এ পেস্ট করুন')},function(){showToast('কপি হয়নি, লেখাটা চেপে ধরে কপি করুন')});return}
+      if((b=e.target.closest('[data-rmore]'))){var pre=b.closest('.rcmd').querySelector('pre'); pre.classList.toggle('clip'); b.textContent=pre.classList.contains('clip')?'পুরোটা দেখুন':'ছোট করুন'; return}
+      if((b=e.target.closest('[data-rdone]'))){var n2=+b.getAttribute('data-rdone'), ix=road.done.indexOf(n2);
+        if(ix>=0)road.done.splice(ix,1); else {road.done.push(n2); road.done.sort(function(x,y){return x-y}); delete open[n2]; if(n2<30)open[n2+1]=1; showToast('দারুণ! দিন '+bn(n2)+' শেষ ✓')}
+        save(); draw(); var pd0=pushDone(); if(pd0&&pd0.then)pd0.then(function(){setTimeout(loadBoard,50)}); return}
+      if((b=e.target.closest('[data-rhelp]'))){var n3=+b.getAttribute('data-rhelp'), dd=build(road.a)[n3-1], ln='';
+        if(dd&&dd.keys&&dd.keys.length) ln=' ('+dd.keys.map(function(k){return LES[k]?LES[k].l.label:''}).join(', ')+')';
+        location.hash='#bot'; setTimeout(function(){var t=document.getElementById('botq'); if(t){t.value='রোডম্যাপের দিন '+bn(n3)+ln+'-এ আটকে গেছি: '; t.focus()}},60); return}
+      if((b=e.target.closest('[data-rjump]'))){jumpLesson(b.getAttribute('data-rjump'));return}
+      if(e.target.closest('#redit')){if(confirm('উত্তর বদলালে নতুন রোডম্যাপ হবে, আর টিক দেওয়া দিনগুলো মুছে যাবে। বদলাবেন?'))drawForm(road.a)}
+    });
+    function jumpLesson(k){var L=LES[k]; if(!L)return;
+      state.src='all'; Array.prototype.forEach.call(document.querySelectorAll('#seg [data-s]'),function(x){x.classList.toggle('on',x.getAttribute('data-s')==='all')});
+      state.mod=L.m.id; state.q=''; q.value=''; clr.style.display='none'; renderChips(); render(k);
+      location.hash='#cmd'; setTimeout(function(){var el=document.querySelector('#list [data-lk="'+k+'"]'); if(el&&el.scrollIntoView)el.scrollIntoView({block:'start'})},80);
+    }
+
+    // ---- leaderboard (first name or nickname only, everyone shows) ----
+    var BOARD=null, bOpen=false, bEdit=false, MEDAL=['','🥇','🥈','🥉'];
+    function boardHTML(){
+      var h='<div class="rbh">🏆 <b>লিডারবোর্ড</b><small>কে কতগুলো দিন শেষ করেছে, সবাই দেখে</small></div>';
+      if(!BOARD) return h+'<p class="bnote">লোড হচ্ছে…</p>';
+      var me=BOARD.me||{}, top=BOARD.top||[], show=bOpen?top:top.slice(0,5), mine=false;
+      if(!top.length) h+='<p class="bnote">এখনো তালিকায় কারো নাম নেই। ছাত্ররা রোডম্যাপ বানালে নাম এখানে আসবে, আর প্রতিটা দিন শেষে টিক দিলে উপরে উঠবে।</p>';
+      else if(!me.has) h+='<p class="bnote">উপরের ৫টা প্রশ্নের উত্তর দিয়ে রোডম্যাপ বানালে আপনার নামও এখানে আসবে।</p>';
+      show.forEach(function(r){ if(r.me) mine=true;
+        h+='<div class="brow'+(r.me?' me':'')+'"><span class="bk">'+(MEDAL[r.r]||bn(r.r))+'</span><span>'+esc(r.n)+(r.me?' (আপনি)':'')+'</span><span class="bd">'+bn(r.d)+' দিন</span></div>'});
+      if(!mine&&me.rank){ var mr=top.filter(function(r){return r.me})[0];
+        h+='<div class="brow me"><span class="bk">'+bn(me.rank)+'</span><span>'+esc(mr?mr.n:(me.name||me['default']||''))+' (আপনি)</span><span class="bd">'+bn(me.done)+' দিন</span></div>'; }
+      h+='<div class="bacts">'+(top.length>5?'<button type="button" data-bmore>'+(bOpen?'ছোট করুন':'সবাইকে দেখুন ('+bn(BOARD.total)+')')+'</button>':'')+
+        (me.has?'<button type="button" data-bedit>'+(bEdit?'বন্ধ করুন':'ডাকনাম দিন')+'</button>':'')+'</div>';
+      if(bEdit) h+='<div class="bform"><input type="text" id="bName" maxlength="20" placeholder="এখন দেখাচ্ছে: '+esc(me['default']||'')+'" value="'+esc(me.name||'')+'">'+
+        '<p class="bnote" style="margin:6px 0 8px">খালি রাখলে নামের প্রথম অংশ দেখাবে।</p>'+
+        '<button class="copy" type="button" data-bsave>সেভ করুন</button></div>';
+      h+='<p class="bnote">শুধু নামের প্রথম অংশ বা আপনার দেওয়া ডাকনাম দেখায়। ফোন নম্বর কেউ দেখে না।</p>';
+      return h;
+    }
+    function paintBoard(){var el=document.getElementById('rboard'); if(el) el.innerHTML=boardHTML()}
+    function loadBoard(){ rpc('cb_board',{p_token:ls(TOK)}).then(function(j){ if(j&&j.ok){BOARD=j;paintBoard()} },function(){}) }
+    box.addEventListener('click',function(e){
+      var b;
+      if(e.target.closest('[data-bmore]')){bOpen=!bOpen;paintBoard();return}
+      if(e.target.closest('[data-bedit]')){bEdit=!bEdit;paintBoard();return}
+      if((b=e.target.closest('[data-bsave]'))){ b.disabled=true;
+        rpc('cb_board_set',{p_token:ls(TOK),p_name:(document.getElementById('bName').value||'').trim(),p_hide:false}).then(function(j){
+          if(j&&j.ok){bEdit=false;showToast('সেভ হয়েছে ✓');loadBoard()} else {b.disabled=false;showToast('সেভ হলো না, আবার চাপুন')}
+        },function(){b.disabled=false;showToast('ইন্টারনেট পাওয়া যাচ্ছে না')});
+      }
+    });
+    // small nudge on the command tab until a roadmap exists
+    var nudge=document.getElementById('roadnudge');
+    function nudgeShow(){if(nudge)nudge.hidden=!!road}
+    var _draw=draw; draw=function(){_draw();nudgeShow()};
+    draw(); sync(); loadBoard();
+  })();
+
+  // ---------- problems & fixes ----------
+  var QUICK=[
+    ['কপি বাটন কাজ করছে না?','লেখার ঘরের ওপর আঙুল চেপে ধরুন, Select all তারপর Copy চাপুন। Chrome দিয়ে খুললে কপি বাটন সবচেয়ে ভালো চলে।'],
+    ['কেউ পাসওয়ার্ড বা কোড চাইছে?','কাউকে দেবেন না, এজেন্টকেও না। লগইন নিজে করুন, তারপর এজেন্টকে "চালিয়ে যাও" লিখুন। (পাঠ ৪০)'],
+    ['লিখছে আপনার দেশে চালু নেই?','টাকা দিয়ে অ্যাক্সেস কিনবেন না, VPN দিয়েও ঢুকবেন না। লেখার কাজ Claude-এ করুন, বাকিটা নিজে হাতে। (পাঠ ৪৩)'],
+    ['ফ্রি সীমা শেষ?','রিসেট পর্যন্ত অপেক্ষা করুন, বা কাজগুলো ছোট ভাগে ভাগ করুন। কোন টুলে কত ফ্রি, পাঠ ৪২-এ আছে।'],
+    ['নতুন কমান্ড দেখাচ্ছে না?','ইন্টারনেট চালু রেখে এই পাতাটা একবার রিফ্রেশ করুন।']
+  ];
+  document.getElementById('quick').innerHTML=QUICK.map(function(q){return '<div class="qcard"><b>'+esc(q[0])+'</b>'+esc(q[1])+'</div>'}).join('');
+  var fstate={c:'all',q:''}, FI=(FIX&&FIX.items)||[], FC=(FIX&&FIX.cats)||[];
+  FI.forEach(function(it){it.hay=norm(it.p+' '+it.fx.map(function(x){return x.f+' '+x.from.join(' ')}).join(' '))});
+  var fchips=document.getElementById('fchips'), flist=document.getElementById('flist'), fres=document.getElementById('fresult');
+  function renderFChips(){
+    var h='<button class="chip'+(fstate.c==='all'?' on':'')+'" data-c="all">সব<span class="n">'+bn(FI.length)+'</span></button>';
+    FC.forEach(function(c){var n=FI.filter(function(i){return i.c===c.id}).length; if(!n)return;
+      h+='<button class="chip'+(fstate.c===c.id?' on':'')+'" data-c="'+c.id+'">'+esc(c.name)+'<span class="n">'+bn(n)+'</span></button>'});
+    fchips.innerHTML=h;
+  }
+  function quoted(f){var m=f.match(/"([^"]{6,})"/)||f.match(/“([^”]{6,})”/); if(m) return m[1];
+    var k=f.indexOf('লিখুন:'); if(k<0) k=f.indexOf('লিখুন :'); return k>=0? f.slice(k+6).trim(): null}
+  function renderFix(){
+    var terms=norm(fstate.q).trim().split(' ').filter(Boolean), html='', n=0;
+    FI.forEach(function(it,ix){
+      if(fstate.c!=='all'&&it.c!==fstate.c) return;
+      for(var i=0;i<terms.length;i++){ if(it.hay.indexOf(terms[i])<0) return; }
+      n++;
+      html+='<article class="fix"><div class="q">❓ '+hl(it.p,terms)+'</div>'+it.fx.map(function(x,j){
+        var qt=quoted(x.f);
+        return '<div class="a"><span class="ar">→</span>'+hl(x.f,terms)+'<span class="from">'+esc(x.from.join(', '))+'</span>'+
+          (qt?'<button class="mini" data-fx="'+ix+'_'+j+'">📋 লেখাটা কপি</button>':'')+'</div>'}).join('')+'</article>';
+    });
+    flist.innerHTML=n?html:'<div class="empty">কিছু পাওয়া যায়নি।<br>অন্য শব্দে খুঁজুন।</div>';
+    fres.textContent=(terms.length||fstate.c!=='all')? bn(n)+'টা সমস্যা পাওয়া গেছে':'';
+  }
+  fchips.addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;fstate.c=b.getAttribute('data-c');renderFChips();renderFix()});
+  flist.addEventListener('click',function(e){var b=e.target.closest('[data-fx]');if(!b)return;var k=b.getAttribute('data-fx').split('_');
+    var t=quoted(FI[+k[0]].fx[+k[1]].f); copyText(t).then(function(){showToast('কপি হয়েছে ✓ এবার পেস্ট করুন')},function(){showToast('কপি হয়নি, লেখাটা চেপে ধরে কপি করুন')})});
+  var fq=document.getElementById('fq'), fclr=document.getElementById('fclr'), fdeb;
+  fq.addEventListener('input',function(){fclr.style.display=fq.value?'block':'none';clearTimeout(fdeb);fdeb=setTimeout(function(){fstate.q=fq.value;renderFix()},120)});
+  fclr.addEventListener('click',function(){fq.value='';fclr.style.display='none';fstate.q='';renderFix();fq.focus()});
+  renderFChips(); renderFix();
+
+  // ---------- 30-day planner ----------
+  var DAYS=['রবিবার','সোমবার','মঙ্গলবার','বুধবার','বৃহস্পতিবার','শুক্রবার','শনিবার'];
+  var MONTHS=['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
+  var FORMATS=['রিল','ছবির পোস্ট','রিল','প্রশ্ন পোস্ট','রিল','ক্যারোসেল','রিল'];
+  var TPL=['{t}: নতুনরা যে ৩টা ভুল করে','{t} শুরুর আগে যা জানা দরকার','১ মিনিটে {t}, ধাপে ধাপে','{t} নিয়ে ৫টা সহজ টিপস','{t}: আগে আর পরে',
+    '{t} নিয়ে সবচেয়ে বড় ভুল ধারণা','ফ্রি টুল দিয়ে {t}','{t}: আমার নিজের অভিজ্ঞতা','দর্শকের প্রশ্নের উত্তর: {t}','{t} নিয়ে ছোট একটা চ্যালেঞ্জ',
+    '{t}: এই সপ্তাহের সেরা টিপ','৩০ সেকেন্ডে {t}-এর একটা ট্রিক','{t}-এর জন্য দরকারি ৩টা অ্যাপ','{t}: ভুল বনাম ঠিক','যে কারণে {t} কাজ করে না',
+    '{t} নিয়ে প্রচলিত কথা বনাম সত্যি','নতুনদের জন্য {t}-এর চেকলিস্ট','{t}: কম খরচে সেরা উপায়','{t}-এর একটা বাস্তব উদাহরণ','{t} নিয়ে আপনার মত কী? (প্রশ্ন)',
+    '{t}: শুরু থেকে শেষ, ছোট গাইড','{t}-এ সময় বাঁচানোর ২টা উপায়','{t} নিয়ে এই সপ্তাহের ট্রেন্ড','{t}: আমি হলে কী করতাম','{t} নিয়ে ৩টা সাধারণ প্রশ্নের উত্তর',
+    '{t}: পর্দার পেছনে কীভাবে বানাই','মাসের রিক্যাপ: {t} নিয়ে যা শিখলাম','{t}: ৭ দিনের চ্যালেঞ্জ শুরু','{t}: সেরা পোস্টের নতুন ভার্সন','{t}: সামনের মাসে কী আসছে'];
+  var PICK={3:[0,2,4],4:[0,1,3,5],5:[0,1,2,4,5],6:[0,1,2,3,4,5],7:[0,1,2,3,4,5,6]};
+  var PK='pm_planner';
+  function iso(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+  function parseIso(v){var p=(v||'').split('-');return p.length===3?new Date(+p[0],+p[1]-1,+p[2]):null}
+  function bdate(d){return bn(d.getDate())+' '+MONTHS[d.getMonth()]}
+  var pform=document.getElementById('pform'), pout=document.getElementById('pout');
+  var tomorrow=new Date(); tomorrow.setDate(tomorrow.getDate()+1);
+  var ps={}; try{ps=JSON.parse(localStorage.getItem(PK)||'{}')}catch(e){}
+  document.getElementById('pTopic').value=ps.t||''; document.getElementById('pAud').value=ps.a||'';
+  if(ps.n) document.getElementById('pPer').value=ps.n; if(ps.tm) document.getElementById('pTime').value=ps.tm;
+  document.getElementById('pStart').value=iso(tomorrow);
+  var lastPlan='';
+  pform.addEventListener('submit',function(e){e.preventDefault();
+    var t=document.getElementById('pTopic').value.trim(), a=document.getElementById('pAud').value.trim(), n=+document.getElementById('pPer').value,
+        st=parseIso(document.getElementById('pStart').value)||tomorrow, tm=document.getElementById('pTime').value.trim();
+    if(!t) return;
+    try{localStorage.setItem(PK,JSON.stringify({t:t,a:a,n:n,tm:tm}))}catch(e){}
+    var rows=[], k=0;
+    for(var i=0;i<30;i++){ if(PICK[n].indexOf(i%7)<0) continue;
+      var d=new Date(st.getFullYear(),st.getMonth(),st.getDate()+i);
+      rows.push({d:d,f:FORMATS[k%FORMATS.length],tp:TPL[k%TPL.length].replace(/\{t\}/g,t)}); k++; }
+    var lines=rows.map(function(r,ix){return bn(ix+1)+'. '+bdate(r.d)+' ('+DAYS[r.d.getDay()]+')'+(tm?', '+tm:'')+' | '+r.f+' | '+r.tp});
+    lastPlan='নিচে আমার পেজের ৩০ দিনের পোস্ট প্ল্যানের খসড়া।\nপেজের বিষয়: '+t+(a?'\nদর্শক: '+a:'')+
+      '\nপ্রতিটা দিনের টপিক আমার পেজের জন্য নির্দিষ্ট আর নতুন করে লেখো। তারিখ আর ফরম্যাট একই রাখো। প্রতিটার পাশে প্রথম ২ সেকেন্ডের একটা হুক দাও। সব বাংলায়, টেবিল আকারে দাও। কোথাও পোস্ট বা শিডিউল করবে না।\n\n'+lines.join('\n');
+    pout.innerHTML='<div class="plan"><div class="row"><button class="copy" id="pcopy">📋 এজেন্টের জন্য কমান্ডসহ কপি</button></div>'+
+      '<p class="note">'+bn(rows.length)+'টা পোস্ট, '+bdate(rows[0].d)+' থেকে '+bdate(rows[rows.length-1].d)+'। পোস্টের সময় নিজের পেজের ডেটা দেখে ঠিক করুন (পাঠ ৩৫)।</p>'+
+      rows.map(function(r){return '<div class="prow"><div class="d"><b>'+bn(r.d.getDate())+'</b>'+MONTHS[r.d.getMonth()]+'<br>'+DAYS[r.d.getDay()]+'</div><div><span class="f">'+esc(r.f)+'</span><div class="tp">'+esc(r.tp)+'</div></div></div>'}).join('')+'</div>';
+    pout.scrollIntoView&&pout.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+  pout.addEventListener('click',function(e){if(!e.target.closest('#pcopy'))return;
+    copyText(lastPlan).then(function(){showToast('কপি হয়েছে ✓ এবার Muse বা Claude-এ পেস্ট করুন')},function(){showToast('কপি হয়নি, আবার চেষ্টা করুন')})});
+}
+// home screen install: Android uses the browser prompt, iPhone and in-app browsers get short steps
+(function(){
+  var bar=document.getElementById('pwaBar'),go=document.getElementById('pwaGo'),x=document.getElementById('pwaX'),
+      sheet=document.getElementById('pwaSheet'),steps=document.getElementById('pwaSteps'),sub=document.getElementById('pwaSub'),
+      note=document.getElementById('pwaNote'),ok=document.getElementById('pwaOk'),gl=document.getElementById('pwaGate');
+  if(!bar||!sheet)return;
+  function st(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+  function standalone(){return (window.matchMedia&&(matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||matchMedia('(display-mode: minimal-ui)').matches))||navigator.standalone===true}
+  if(standalone()){st('pm_pwa_on','1');return}
+  var ua=navigator.userAgent||'';
+  var ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  var android=/Android/i.test(ua);
+  var inapp=/FBAN|FBAV|FB_IAB|FBIOS|Instagram|Messenger|WhatsApp|Line\/|Snapchat|TikTok|musical_ly|; wv\)/i.test(ua);
+  var samsung=/SamsungBrowser/i.test(ua);
+  var deferred=null;
+  function snoozed(){var t=+st('pm_pwa_x')||0;return Date.now()-t<3*864e5}
+  function show(){if(standalone())return;if(gl)gl.hidden=false;if(!snoozed())bar.hidden=false}
+  if(ios||android)show();
+  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;show()});
+  window.addEventListener('appinstalled',function(){deferred=null;bar.hidden=true;if(gl)gl.hidden=true;sheet.hidden=true;st('pm_pwa_on','1')});
+  x.addEventListener('click',function(){st('pm_pwa_x',String(Date.now()));bar.hidden=true});
+  function open(subT,list,noteT){sub.textContent=subT;steps.innerHTML=list.map(function(s){return '<li>'+s+'</li>'}).join('');
+    if(noteT){note.textContent=noteT;note.hidden=false}else note.hidden=true;sheet.hidden=false}
+  function close(){sheet.hidden=true}
+  ok.addEventListener('click',close);
+  sheet.addEventListener('click',function(e){if(e.target===sheet)close()});
+  function doInstall(){
+    if(deferred){var d=deferred;deferred=null;d.prompt();d.userChoice.then(function(c){if(c&&c.outcome==='accepted')bar.hidden=true},function(){});return}
+    if(ios&&inapp){
+      open('এই অ্যাপের ভেতরের ব্রাউজার থেকে রাখা যায় না। আগে Safari-তে খুলুন:',
+        ['উপরে বা নিচে <b>···</b> অথবা <b>↗</b> চিহ্নে চাপুন','<b>Open in Safari</b> (Safari-তে খুলুন) চাপুন','Safari-তে পেজ খুললে আবার <b>রাখুন</b> চাপুন']);
+    }else if(ios){
+      open('iPhone বা iPad-এ ৩টা ধাপ:',
+        ['স্ক্রিনের নিচে (iPad-এ উপরে) <b>শেয়ার বোতাম</b> চাপুন, যেটা একটা বাক্স থেকে উপরে তীর ↑','একটু নিচে নেমে <b>Add to Home Screen</b> (হোম স্ক্রিনে যোগ করুন) চাপুন। না দেখলে <b>View More</b> বা <b>আরও</b> চাপুন','উপরে ডানে <b>Add</b> চাপুন'],
+        'iPhone-এ আইকন থেকে খুলে ফোন নম্বর আর কোড দিয়ে লগইন করুন। সম্ভব হলে আগে আইকন বানিয়ে তারপর লগইন করুন, তাহলে আপনার ২টা ফোনের একটাই খরচ হবে।');
+    }else if(android&&inapp){
+      open('এই অ্যাপের ভেতরের ব্রাউজার থেকে রাখা যায় না। আগে Chrome-এ খুলুন:',
+        ['উপরে ডানে <b>⋮</b> (তিন ফোঁটা) চাপুন','<b>Open in Chrome</b> বা <b>ব্রাউজারে খুলুন</b> চাপুন','Chrome-এ পেজ খুললে আবার <b>রাখুন</b> চাপুন']);
+    }else if(samsung){
+      open('Samsung ব্রাউজারে ৩টা ধাপ:',
+        ['নিচে <b>☰</b> মেনু চাপুন','<b>Add page to</b> (পেজ যোগ করুন) চাপুন','<b>Home screen</b> (হোম স্ক্রিন) বেছে <b>Add</b> চাপুন']);
+    }else{
+      open('Chrome-এ ৩টা ধাপ:',
+        ['উপরে ডানে <b>⋮</b> (তিন ফোঁটা) চাপুন','<b>Add to Home screen</b> বা <b>Install app</b> (অ্যাপ ইনস্টল) চাপুন','<b>Install</b> বা <b>Add</b> চাপুন']);
+    }
+  }
+  go.addEventListener('click',doInstall);
+  if(gl)gl.addEventListener('click',doInstall);
+})();
+  if('serviceWorker' in navigator && location.protocol==='https:'){
+    window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(function(r){r.update&&r.update()}).catch(function(){})});
+  }
+})();
+</script>
+</body>
+</html>
