@@ -1149,7 +1149,7 @@ function start(OBJ){
     tog.addEventListener('click',function(){setMin(!box.classList.contains('min'))});
     ml.addEventListener('click',function(e){
       var b=e.target.closest('[data-mcopy]');
-      if(b){var mg0=MAGIC[+b.getAttribute('data-mcopy')]; TR.copy('m:'+mg0.n,'ম্যাজিক কমান্ড '+mg0.n+' · '+mg0.title); copyText(PF.apply(mg0.text,{line:true})).then(function(){b.classList.add('done');b.textContent='✓ কপি হয়েছে';showToast('কপি হয়েছে ✓ এবার Muse-এ পেস্ট করুন');
+      if(b){var mg0=MAGIC[+b.getAttribute('data-mcopy')]; TR.copy('m:'+mg0.n,'ম্যাজিক কমান্ড '+bn(mg0.n)+' · '+mg0.title); copyText(PF.apply(mg0.text,{line:true})).then(function(){b.classList.add('done');b.textContent='✓ কপি হয়েছে';showToast('কপি হয়েছে ✓ এবার Muse-এ পেস্ট করুন');
         setTimeout(function(){b.classList.remove('done');b.textContent='📋 কপি করুন'},2200)},function(){showToast('কপি হয়নি, লেখাটা চেপে ধরে কপি করুন')});return}
       var mf=e.target.closest('[data-mfill]'); if(mf){var mm=MAGIC[+mf.getAttribute('data-mfill')]; openFill(mm.text,'কমান্ড '+bn(mm.n)+' · '+mm.title,'m:'+mm.n,true); return}
       var mo=e.target.closest('[data-mmore]');
