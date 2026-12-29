@@ -222,6 +222,28 @@ footer .out{color:var(--yellow);background:none;border:0;font:inherit;cursor:poi
 .prow .tp{font-size:15.5px}
 .row.center{justify-content:center;margin-top:12px}
 a.copy{display:inline-flex;align-items:center;text-decoration:none}
+
+.pfnudge{display:block;text-decoration:none;color:#fff;margin:12px 0 4px;background:linear-gradient(90deg,rgba(56,225,255,.2),rgba(37,211,102,.08));border:1px solid rgba(56,225,255,.55);border-radius:16px;padding:12px 14px;font-size:16px}
+.pfnudge span{display:block;color:var(--muted);font-size:13.5px;margin-top:2px}
+.pfnudge.set{background:rgba(37,211,102,.08);border-color:rgba(37,211,102,.45);font-size:14.5px;padding:9px 12px}
+.pfwrap{padding:4px 2px 30px}
+.pfform{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px;margin:12px 0}
+.pfform label{display:block;font-size:15px;margin:12px 0 5px}
+.pfform label small{display:block;color:var(--muted);font-size:12.5px;font-weight:400}
+.pfform input,.pfform select{width:100%;font:inherit;font-size:17px;color:#fff;background:var(--panel2);border:2px solid rgba(255,210,31,.4);border-radius:12px;padding:10px 12px;outline:none}
+.pfform input:focus,.pfform select:focus{border-color:var(--yellow)}
+.pfform select option{color:#111}
+.pfchk{display:flex!important;gap:10px;align-items:flex-start;background:rgba(56,225,255,.07);border:1px solid rgba(56,225,255,.35);border-radius:12px;padding:10px;cursor:pointer}
+.pfchk input{width:22px!important;height:22px;flex:none;margin-top:2px}
+.pfprev{white-space:pre-wrap;font:inherit;font-size:14.5px;background:rgba(0,0,0,.25);border:1px dashed var(--line);border-radius:12px;padding:10px;margin:8px 0 0}
+.pfv{color:#7dffb0;background:rgba(37,211,102,.14);border-radius:5px;padding:0 3px}
+.pfok{color:var(--green);min-height:22px;font-size:14.5px;margin-top:8px}
+.hnotes{margin:10px 0 2px}
+.hnote{position:relative;background:linear-gradient(160deg,rgba(255,210,31,.16),rgba(123,60,255,.14));border:1px solid rgba(255,210,31,.55);border-radius:16px;padding:12px 40px 12px 14px;margin:8px 0}
+.hnote b{display:block;font-size:16.5px;color:var(--yellow)}
+.hnote p{margin:4px 0 0;white-space:pre-wrap;font-size:14.5px;color:#eef0ff}
+.hnote .nx{position:absolute;top:6px;right:6px;width:32px;height:32px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#fff;font-size:18px;cursor:pointer}
+.cnew{font-size:11.5px;background:var(--cyan);color:#06213a;border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:middle}
 [hidden]{display:none!important}
 footer{color:var(--muted);text-align:center;font-size:13px;margin-top:40px}
 footer img{width:28px;height:28px;border-radius:50%;border:2px solid var(--yellow);vertical-align:middle;margin-right:6px}
@@ -450,8 +472,11 @@ footer img{width:28px;height:28px;border-radius:50%;border:2px solid var(--yello
     <p>নিচের যেকোনো একটা চাপুন, সেই কমান্ডগুলো খুলে যাবে। এক চাপে কপি করে Muse, Claude বা ChatGPT-এ পেস্ট করুন।</p>
     <div class="stats"><span class="stat"><b id="hAll">০</b>টা কমান্ড</span><span class="stat">ইন্টারনেট ছাড়াও চলে</span></div>
   </section>
+  <div class="hnotes" id="hNotes"></div>
+  <a class="pfnudge" href="#profile" id="pfNudge">👤 <b>আমার পেজ প্রোফাইল</b><span>একবার পেজের নাম আর বিষয় লিখে রাখুন, প্রতিটা কমান্ডে নিজে বসে যাবে →</span></a>
   <h2 class="hsec">সব অংশ, এক চাপে</h2>
   <div class="hlaunch" id="hlaunch">
+    <a href="#profile" class="nw"><i>👤</i>আমার পেজ প্রোফাইল</a>
     <a href="#cmd" data-go="magic"><i>⭐</i>ম্যাজিক কমান্ড</a>
     <a href="#cmd" data-go="course"><i>📚</i>কোর্সের কমান্ড</a>
     <a href="#cmd" data-go="lib"><i>✨</i>কমান্ড লাইব্রেরি</a>
@@ -572,6 +597,31 @@ footer img{width:28px;height:28px;border-radius:50%;border:2px solid var(--yello
   <main id="earnList"></main>
   </div>
 
+  <div id="vProfile" class="view" hidden>
+  <section class="hero">
+    <h1>👤 আমার পেজ <span class="k">প্রোফাইল</span></h1>
+    <p>একবার লিখে রাখুন। তারপর যেকোনো কমান্ড কপি করলে [পেজের নাম], [বিষয়], [কারা দেখে] এর জায়গায় আপনার তথ্য নিজে বসে যাবে। পরে যখন খুশি বদলাতে পারবেন।</p>
+  </section>
+  <div class="pfwrap">
+  <form class="pfform" id="pfForm" autocomplete="off">
+    <label for="pf_page">পেজ বা চ্যানেলের নাম<small>যেমন: রান্নাঘর বাংলা</small></label><input id="pf_page" name="page" maxlength="120">
+    <label for="pf_topic">পেজের বিষয়<small>কী নিয়ে ভিডিও বা পোস্ট দেন, যেমন: সহজ বাংলা রান্না</small></label><input id="pf_topic" name="topic" maxlength="120">
+    <label for="pf_aud">কারা দেখে<small>যেমন: ২০-৩৫ বছরের গৃহিণী, বাংলাদেশ</small></label><input id="pf_aud" name="aud" maxlength="120">
+    <label for="pf_brand">ব্র্যান্ড বা দোকানের নাম<small>না থাকলে খালি রাখুন, তখন পেজের নামই বসবে</small></label><input id="pf_brand" name="brand" maxlength="120">
+    <label for="pf_lang">লেখার ভাষা</label>
+    <select id="pf_lang" name="lang"><option value="">বেছে নিন</option><option>সহজ বাংলা</option><option>বাংলা আর ইংরেজি মিশিয়ে</option><option>ইংরেজি</option></select>
+    <label for="pf_tone">লেখার ধরন</label>
+    <select id="pf_tone" name="tone"><option value="">বেছে নিন</option><option>বন্ধুর মতো, হালকা</option><option>পেশাদার, গুছিয়ে</option><option>মজার, হাসির</option><option>অনুপ্রেরণার</option><option>গল্পের মতো</option></select>
+    <label class="pfchk"><input type="checkbox" id="pf_line" name="line" checked><span>প্রতিটা কপির শেষে আমার পেজের তথ্য এক লাইনে যোগ করো<small>ছবি, ভিডিও আর স্কিলের প্রম্পটে যোগ হবে না</small></span></label>
+    <button class="copy wide" type="submit" id="pfSave" style="margin-top:14px">✓ সেভ করুন</button>
+    <div class="pfok" id="pfOk"></div>
+    <div class="fprevh" style="margin-top:6px">👀 একটা কমান্ড কপি করলে যেমন হবে</div>
+    <pre class="pfprev" id="pfPrev"></pre>
+  </form>
+  <p class="muted" style="font-size:13.5px">আপনার তথ্য আপনার অ্যাকাউন্টে রাখা থাকে, তাই অন্য ফোনে লগইন করলেও পাবেন। কোনো ঘর খালি রাখলে কমান্ডে সেই [ ] যেমন ছিল তেমনই থাকবে।</p>
+  </div>
+  </div>
+
   <div id="vRoad" class="view" hidden>
     <div id="roadbox"></div>
   </div>
@@ -682,6 +732,86 @@ function rpc(fn,body){
   return fetch(SB+fn,{method:'POST',headers:{'apikey':SBKEY,'Authorization':'Bearer '+SBKEY,'Content-Type':'application/json'},body:JSON.stringify(body)})
     .then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error((j&&j.message)||'server');return j})});
 }
+
+/* ===== profile auto-fill, admin content, usage stats ===== */
+var PF=(function(){
+  var K='pm_profile', D={};
+  try{D=JSON.parse(ls(K)||'{}')||{}}catch(e){D={}}
+  function nk(k){ k=String(k||'').split(/,\s*(?:e\.g\.|যেমন)|\(|যেমন[:ঃ]/)[0].toLowerCase();
+    k=k.replace(/আপনার|তোমার|আমার|your|my/g,''); return k.replace(/[^a-z\u0980-\u09ff]/g,'') }
+  var AL={page:['পেজের নাম','পেজের নাম বা চ্যানেলের নাম','পেজ বা চ্যানেলের নাম','চ্যানেলের নাম','পেজ নাম','page name','channel name','name or page name','page/channel name','Page নাম','Channel'],
+    topic:['বিষয়','পেজের বিষয়','টপিক','niche','নিশ','topic','পেজের টপিক','চ্যানেলের বিষয়'],
+    aud:['কারা দেখে','কারা দেখবে','দর্শক','টার্গেট দর্শক','audience','target audience'],
+    brand:['ব্র্যান্ডের নাম','brand-এর নাম','brand name','ব্র্যান্ড','shop name','দোকানের নাম','ব্যবসার নাম','business name','brand'],
+    lang:['ভাষা','language']};
+  var MAP={}; Object.keys(AL).forEach(function(f){AL[f].forEach(function(a){MAP[nk(a)]=f})});
+  function fv(f){ if(f==='brand') return (D.brand||D.page||'').trim(); return (D[f]||'').trim() }
+  function val(k){ var f=MAP[nk(k)]; return f?fv(f):'' }
+  function has(){ return !!(fv('page')||fv('topic')) }
+  function lineTxt(){ var a=[];
+    if(fv('page')) a.push('নাম '+fv('page')); if(fv('topic')) a.push('বিষয় '+fv('topic')); if(fv('aud')) a.push('দর্শক '+fv('aud'));
+    var t=a.length?'আমার পেজের তথ্য: '+a.join(', ')+'।':'';
+    if(fv('lang')) t+=(t?' ':'')+'লেখার ভাষা: '+fv('lang')+'।'; if(fv('tone')) t+=(t?' ':'')+'লেখার ধরন: '+fv('tone')+'।';
+    return t }
+  function apply(text,o){ text=String(text||''); var out=text.replace(/\[([^\]\n]{1,80})\]/g,function(m,k){var v=val(k);return v||m});
+    if(o&&o.line&&D.line!==false){ var l=lineTxt(); if(l&&out.indexOf(l)<0) out+='\n\n'+l }
+    return out }
+  function save(d,local){ D=d||{}; try{ls(K,JSON.stringify(D))}catch(e){} if(window.__pfChanged) window.__pfChanged() }
+  function sync(){ var t=ls(TOK); if(!t) return Promise.resolve();
+    return rpc('cb_profile_get',{p_token:t}).then(function(j){ if(j&&j.ok&&j.data&&typeof j.data==='object'){
+      if(JSON.stringify(j.data)!==JSON.stringify(D)&&!ls('pm_profile_dirty')) save(j.data) }
+      if(ls('pm_profile_dirty')) push() },function(){}) }
+  function push(){ var t=ls(TOK); if(!t) return Promise.reject(new Error('login'));
+    ls('pm_profile_dirty','1');
+    return rpc('cb_profile_set',{p_token:t,p_data:D}).then(function(j){ if(j&&j.ok){ls('pm_profile_dirty',null);return j} throw new Error((j&&j.err)||'x') }) }
+  function tmp(d,fn){ var o=D; D=d||{}; try{ return fn() } finally { D=o } }
+  return {val:val,apply:apply,has:has,get:function(){return D},save:save,sync:sync,push:push,line:lineTxt,fv:fv,tmp:tmp};
+})();
+var TR=(function(){
+  var K='pm_trq', q=[];
+  try{q=JSON.parse(ls(K)||'[]')||[]}catch(e){q=[]}
+  function day(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+  function keep(){try{ls(K,JSON.stringify(q.slice(-300)))}catch(e){}}
+  function add(k,key,t){ key=String(key||'').replace(/[^A-Za-z0-9_:#.\-]/g,'').slice(0,60); if(!key) return;
+    var d=day(), f=null; for(var i=0;i<q.length;i++){ if(q[i].k===k&&q[i].key===key&&q[i].d===d){f=q[i];break} }
+    if(f){ f.n=Math.min((f.n||1)+1,50); if(t) f.t=t } else q.push({k:k,key:key,d:d,n:1,t:t?String(t).slice(0,140):undefined});
+    keep(); if(q.length>=25) flush() }
+  var busyF=false;
+  function flush(){ var t=ls(TOK); if(!t||busyF||!q.length) return; busyF=true; var send=q.slice(0,300);
+    rpc('cb_track',{p_token:t,p_ev:send}).then(function(j){ busyF=false; if(j&&j.ok){ q=q.slice(send.length); keep() } },function(){busyF=false}) }
+  setInterval(flush,60000);
+  document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='hidden') flush() });
+  return {sec:function(key){add('sec',key)},copy:function(key,t){add('copy',key,t)},flush:flush};
+})();
+var CU=(function(){
+  var K='pm_custom', C={ver:'',data:null};
+  try{C=JSON.parse(ls(K)||'null')||C}catch(e){}
+  function D(){ return C.data||{cmds:[],tools:[],notes:[],ov:[]} }
+  function ovMap(kind){ var m={}; (D().ov||[]).forEach(function(o){ if(o.k===kind) m[String(o.i)]=o }); return m }
+  var OVC=null, OVM={};
+  function ov(p){ if(!OVC) OVC=ovMap('cmd'); var o=OVC[String(p.id)]; if(!o) return p; if(o.h) return null;
+    var c=OVM[p.id]; if(c&&c.__src===p) return c; c={}; for(var k in p) c[k]=p[k]; for(var k2 in (o.s||{})) c[k2]=o.s[k2]; c.__src=p; OVM[p.id]=c; return c }
+  function inject(base){ var cm=D().cmds||[]; if(!cm.length) return base;
+    var groups={}, order=[];
+    cm.forEach(function(x){ var d=x.d||{}, cat=(d.cat||'').trim()||'নতুন কমান্ড'; if(!groups[cat]){groups[cat]=[];order.push(cat)}
+      groups[cat].push({id:'x'+x.id,title:d.title||'',text:d.text||'',context:d.context||'',cnew:1}) });
+    var mod={id:'XNEW',cu:1,label:'নতুন',icon:'🆕',name:'মারুফ ভাইয়ের নতুন কমান্ড',lessons:order.map(function(c,i){return {key:'X-'+i,label:'🆕 নতুন',title:c,prompts:groups[c]}})};
+    return [mod].concat(base) }
+  function tools(arr){ var m=ovMap('tool'), outA=[];
+    (arr||[]).forEach(function(t){ var o=m[String(t.id)]; if(o){ if(o.h) return; var c={}; for(var k in t) c[k]=t[k]; for(var k2 in (o.s||{})) c[k2]=o.s[k2]; outA.push(c) } else outA.push(t) });
+    (D().tools||[]).forEach(function(x){ var d=x.d||{}; outA.push({id:900000+x.id,n:d.n||'',d:d.d||'',k:d.k||'',c:d.c||[],p:d.p||'?',m:d.m||'',u:d.u||'',s:d.s||[],pop:1}) });
+    return outA }
+  function esc2(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function notes(){ var box=document.getElementById('hNotes'); if(!box) return; var x={}; try{x=JSON.parse(ls('pm_notes_x')||'{}')||{}}catch(e){}
+    box.innerHTML=(D().notes||[]).filter(function(n){return x[n.id]!==n.u}).map(function(n){ var d=n.d||{};
+      return '<div class="hnote" data-n="'+n.id+'">'+(d.title?'<b>📢 '+esc2(d.title)+'</b>':'')+(d.body?'<p>'+esc2(d.body)+'</p>':'')+'<button class="nx" type="button" aria-label="সরান" data-nx="'+n.id+'">×</button></div>' }).join('') }
+  document.addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('[data-nx]'); if(!b) return; var id=b.getAttribute('data-nx'), n=(D().notes||[]).filter(function(z){return String(z.id)===id})[0];
+    var x={}; try{x=JSON.parse(ls('pm_notes_x')||'{}')||{}}catch(er){} if(n) x[id]=n.u; try{ls('pm_notes_x',JSON.stringify(x))}catch(er){} notes() });
+  function fetchC(){ var t=ls(TOK); if(!t) return;
+    rpc('cb_custom',{p_token:t,p_ver:C.data?C.ver:''}).then(function(j){ if(!j||!j.ok||j.same||!j.data) return;
+      C={ver:j.ver,data:j.data}; try{ls(K,JSON.stringify(C))}catch(e){} OVC=null; OVM={}; notes(); if(window.__cuApply) window.__cuApply() },function(){}) }
+  return {inject:inject,ov:ov,tools:tools,notes:notes,fetch:fetchC};
+})();
 function devId(){var d=ls(DEV);if(!d){var a=new Uint8Array(16);crypto.getRandomValues(a);d=Array.prototype.map.call(a,function(x){return ('0'+x.toString(16)).slice(-2)}).join('');ls(DEV,d)}return d}
 var gate=document.getElementById('gate'),gform=document.getElementById('gform'),gphone=document.getElementById('gphone'),gcode=document.getElementById('gcode'),gerr=document.getElementById('gerr'),gbtn=document.getElementById('gbtn');
 var ERR={bad:'কোডটা মিলছে না। আপনাকে দেওয়া মেসেজের ৬ অঙ্কের কোডটা লিখুন। গ্রুপের পুরনো কোড এখানে চলবে না।',
@@ -694,7 +824,7 @@ var ERR={bad:'কোডটা মিলছে না। আপনাকে দ�
   net:'ইন্টারনেট পাওয়া যাচ্ছে না। নেট চালু করে আবার চাপুন।'};
 var started=false;
 function showGate(msg){gform.classList.remove('loading');gate.classList.remove('hide');gbtn.disabled=false;gbtn.textContent='খুলুন';gerr.textContent=msg||''}
-function signOut(msg){ls(TOK,null);ls(CACHE,null);ls(NAME,null);ls('pm_road',null);ls('pm_road_dirty',null);ls('pm_kits',null);ls('pm_lib',null);ls('pm_lib_ver',null);ls('pm_img',null);ls('pm_img_ver',null);ls('pm_more',null);ls('pm_more_ver',null);ls('pm_cache_ver',null);ls('pm_counts',null);try{indexedDB.deleteDatabase('pm-cmd')}catch(e){}if(msg)ls(MSG,msg);location.reload()}
+function signOut(msg){ls(TOK,null);ls(CACHE,null);ls(NAME,null);ls('pm_road',null);ls('pm_road_dirty',null);ls('pm_kits',null);ls('pm_lib',null);ls('pm_lib_ver',null);ls('pm_img',null);ls('pm_img_ver',null);ls('pm_more',null);ls('pm_more_ver',null);ls('pm_cache_ver',null);ls('pm_counts',null);ls('pm_profile',null);ls('pm_profile_dirty',null);ls('pm_custom',null);ls('pm_trq',null);ls('pm_notes_x',null);try{indexedDB.deleteDatabase('pm-cmd')}catch(e){}if(msg)ls(MSG,msg);location.reload()}
 function openBox(data,name){
   if(name){ls(NAME,name)}
   var w=document.getElementById('who'); if(w&&ls(NAME))w.textContent=ls(NAME);
@@ -717,6 +847,7 @@ gform.addEventListener('submit',function(e){
   gbtn.disabled=true; gbtn.textContent='খুলছে…'; gerr.textContent='';
   rpc('cb_login',{p_phone:ph,p_code:cd,p_device:devId(),p_ua:(navigator.userAgent||'').slice(0,200)}).then(function(j){
     if(j&&j.ok){ls(TOK,j.token);ls(NAME,j.name);refresh();return}
+    if(j&&j.err==='devices'){ rpc('cb_blocked',{p_phone:ph,p_device:devId(),p_ua:(navigator.userAgent||'').slice(0,200)}).catch(function(){}) }
     showGate(ERR[j&&j.err]||ERR.bad); gform.classList.remove('shake'); void gform.offsetWidth; gform.classList.add('shake');
   },function(){showGate(ERR.net)});
 });
@@ -742,12 +873,12 @@ function start(OBJ){
   function saveFavs(){try{localStorage.setItem(FAV_KEY,JSON.stringify(favs))}catch(e){}}
 
   // flatten (course modules + library modules, library comes from cb_lib and is cached on the phone)
-  var BASE=DATA, LIB=[], IMG=[], MORE=[], COUNTS0={"lib": 834, "img": 1068, "vid": 611, "skill": 53, "char": 85};
+  var BASE0=DATA, BASE=CU.inject(BASE0), LIB=[], IMG=[], MORE=[], COUNTS0={"lib": 834, "img": 1068, "vid": 611, "skill": 53, "char": 85};
   var all=[], byId={}, totalLessons=0, nCourse=0, nLib=0, nImg=0, nVid=0, nSkill=0;
   function rebuildAll(){
     DATA=BASE.concat(LIB,IMG,MORE); all=[]; byId={}; totalLessons=0; nCourse=0; nLib=0; nImg=0; nVid=0; nSkill=0;
-    DATA.forEach(function(m){ m.lessons.forEach(function(l){ if(!m.lib) totalLessons++;
-      l.prompts.forEach(function(p){
+    DATA.forEach(function(m){ m.lessons.forEach(function(l){ if(!m.lib&&!m.cu) totalLessons++;
+      l.prompts.forEach(function(p){ p=CU.ov(p); if(!p) return;
         var it={m:m,l:l,p:p,hay:norm([p.text,p.title,p.context,l.title,l.label,m.label,m.name].join(' '))};
         all.push(it); byId[p.id]=it; if(m.skill) nSkill++; else if(m.vid) nVid++; else if(m.img) nImg++; else if(m.lib) nLib++; else nCourse++;
       });
@@ -821,7 +952,7 @@ function start(OBJ){
       // split by tags-free approach: text has no tags except entities, safe enough
       return out.replace(re,'<mark>$1</mark>'); }catch(e){return out}
   }
-  function fillMark(s){return s.replace(/(\[[^\]\n]{1,60}\])/g,'<span style="color:#38e1ff">$1</span>')}
+  function fillMark(s){return s.replace(/\[([^\]\n]{1,60})\]/g,function(m,k){ var v=(k.indexOf('<')<0)?PF.val(k.replace(/&amp;/g,'&').replace(/&quot;/g,'"')):''; return v?'<span class="pfv">'+esc(v)+'</span>':'<span style="color:#38e1ff">'+m+'</span>' })}
 
   var list=document.getElementById('list'), result=document.getElementById('result');
   var PAGE=30, matches=[], shownN=0, terms=[], lastM=null, lastL=null, io=null;
@@ -830,7 +961,7 @@ function start(OBJ){
     var long=p.text.split('\n').length>9 || p.text.length>520;
     var isSk=!!p.skill, hasFill=!isSk&&/\[[^\]\n]+\]/.test(p.text);
     return '<article class="card" data-id="'+p.id+'">'+
-      '<div class="t"><div>'+hl(p.title,terms)+(hasFill?' <span class="fill">নিজের কথা বসান</span>':'')+'</div>'+
+      '<div class="t"><div>'+hl(p.title,terms)+(p.cnew?'<span class="cnew">নতুন</span>':'')+(hasFill?' <span class="fill">নিজের কথা বসান</span>':'')+'</div>'+
       '<button class="star'+(favs[p.id]?' on':'')+'" data-star="'+p.id+'" aria-label="প্রিয়তে রাখুন">'+(favs[p.id]?'★':'☆')+'</button></div>'+
       (p.context?'<div class="ctx">'+hl(p.context,terms)+'</div>':'')+
       '<pre class="'+(long&&!terms.length?'clip':'')+'">'+fillMark(hl(p.text,terms))+'</pre>'+
@@ -881,8 +1012,8 @@ function start(OBJ){
     result.textContent = ((terms.length||state.mod!=='all'||state.src!=='course') ? bn(matches.length)+'টা কমান্ড পাওয়া গেছে' : '')+(pend.length&&terms.length?' (বাকি বিভাগেও খোঁজা হচ্ছে…)':'');
   }
   list.addEventListener('click',function(e){ if(e.target.closest('#moreBtn')) appendPage();
-    var fb=e.target.closest('[data-fill]'); if(fb){var it=byId[fb.getAttribute('data-fill')]; if(it) openFill(it.p.text,it.p.title);} });
-  document.getElementById('seg').addEventListener('click',function(e){var b=e.target.closest('[data-s]'); if(!b)return;
+    var fb=e.target.closest('[data-fill]'); if(fb){var it=byId[fb.getAttribute('data-fill')]; if(it) openFill(it.p.text,it.p.title,'p:'+it.p.id,!(it.m.img||it.m.vid||it.m.skill||it.p.skill));} });
+  document.getElementById('seg').addEventListener('click',function(e){var b=e.target.closest('[data-s]'); if(!b)return; TR.sec('c:'+b.getAttribute('data-s'));
     state.src=b.getAttribute('data-s'); state.mod='all'; state.picked=true;
     Array.prototype.forEach.call(this.querySelectorAll('[data-s]'),function(x){x.classList.toggle('on',x===b)});
     renderChips(); render(); window.scrollTo({top:document.querySelector('.sticky').offsetTop-2,behavior:'smooth'});
@@ -948,8 +1079,9 @@ function start(OBJ){
         showToast('ZIP নামানো হলো ✓ এবার Claude-এ আপলোড করুন'); }catch(er){ showToast('ZIP নামানো গেল না, কপি করে নিন'); }
       return }
     var b=e.target.closest('[data-copy]');
-    if(b){var p=byId[b.getAttribute('data-copy')].p;
-      copyText(p.text).then(function(){b.classList.add('done');b.textContent='✓ কপি হয়েছে';showToast('কপি হয়েছে ✓ এবার পেস্ট করুন');
+    if(b){var cit=byId[b.getAttribute('data-copy')], p=cit.p;
+      TR.copy('p:'+p.id,(p.title||'')+' · '+(cit.m.label||'')+' '+(cit.m.name||''));
+      copyText(PF.apply(p.text,{line:!(cit.m.img||cit.m.vid||cit.m.skill||p.skill)})).then(function(){b.classList.add('done');b.textContent='✓ কপি হয়েছে';showToast('কপি হয়েছে ✓ এবার পেস্ট করুন');
         setTimeout(function(){b.classList.remove('done');b.textContent='📋 কপি করুন'},2200)},
         function(){showToast('কপি হয়নি, লেখাটা চেপে ধরে কপি করুন')});return}
     var s=e.target.closest('[data-star]');
@@ -972,6 +1104,31 @@ function start(OBJ){
 
 
   renderChips(); render();
+  window.__cuApply=function(){ BASE=CU.inject(BASE0); rebuildAll(); renderChips(); render(); if(window.__toolsRaw&&window.__toolsSet) window.__toolsSet(window.__toolsRaw) };
+  window.__pfChanged=function(){ render() };
+  CU.notes(); CU.fetch(); PF.sync(); TR.flush();
+
+  // ---------- my page profile ----------
+  (function(){
+    var f=document.getElementById('pfForm'), ok=document.getElementById('pfOk'), prev=document.getElementById('pfPrev'), nud=document.getElementById('pfNudge');
+    var SAMPLE='আমার [পেজের নাম] পেজের জন্য ৫টা রিলের আইডিয়া দাও।\nপেজের বিষয়: [বিষয়]\nদর্শক: [কারা দেখে]';
+    function fillForm(){ var d=PF.get(); ['page','topic','aud','brand','lang','tone'].forEach(function(k){ var el=document.getElementById('pf_'+k); if(!el) return;
+        var v=d[k]||''; if(el.tagName==='SELECT'&&v&&![].some.call(el.options,function(o){return o.value===v||o.text===v})){ var o=document.createElement('option'); o.text=v; el.add(o) } el.value=v });
+      document.getElementById('pf_line').checked=d.line!==false; draw() }
+    function read(){ var d={}; ['page','topic','aud','brand','lang','tone'].forEach(function(k){ d[k]=(document.getElementById('pf_'+k).value||'').trim().slice(0,120) });
+      d.line=document.getElementById('pf_line').checked; return d }
+    function draw(){ prev.textContent=PF.tmp(read(),function(){ return PF.apply(SAMPLE,{line:true}) }) }
+    function nudge(){ if(!nud) return; if(PF.has()){ nud.classList.add('set'); nud.innerHTML='👤 প্রোফাইল চালু: <b>'+esc(PF.fv('page')||PF.fv('topic'))+'</b> · কমান্ডে নিজে বসবে <span style="display:inline;margin:0">বদলাতে চাপুন →</span>' }
+      else { nud.classList.remove('set'); nud.innerHTML='👤 <b>আমার পেজ প্রোফাইল</b><span>একবার পেজের নাম আর বিষয় লিখে রাখুন, প্রতিটা কমান্ডে নিজে বসে যাবে →</span>' } }
+    window.__pfOpen=fillForm; window.__pfNudge=nudge;
+    var oldCh=window.__pfChanged; window.__pfChanged=function(){ nudge(); if(oldCh) oldCh(); if(!document.getElementById('vProfile').hidden&&document.activeElement&&!f.contains(document.activeElement)) fillForm() };
+    f.addEventListener('input',function(){ ok.textContent=''; draw() });
+    f.addEventListener('change',function(){ draw() });
+    f.addEventListener('submit',function(e){ e.preventDefault(); var d=read(); PF.save(d); ok.textContent='সেভ হচ্ছে…';
+      PF.push().then(function(){ ok.textContent='✓ সেভ হয়েছে। এখন থেকে কপি করা কমান্ডে আপনার তথ্য বসবে।'; showToast('প্রোফাইল সেভ হয়েছে ✓') },
+        function(){ ok.textContent='এই ফোনে সেভ হয়েছে। নেট এলে অ্যাকাউন্টেও উঠে যাবে।' }) });
+    nudge(); if(location.hash==='#profile') fillForm();
+  })();
 
   // ---------- 7 magic commands (first thing students see) ----------
   var MAGIC=[{"n": 1, "title": "সব প্ল্যাটফর্ম কানেক্ট", "text": "তুমি আমার full-time video automation operator। প্রথমে আমার সব প্ল্যাটফর্ম connect করতে সাহায্য করো, একটা একটা করে। আমি শুধু login আর Allow card-এ tap করবো।\nনিয়ম: password চ্যাটে চাইবে না, secure card দেবে। প্রতিটা platform-এ আমার নিজের Page/channel কিনা নাম আর handle দেখিয়ে confirm করবে। ভুল account হলে থামবে। সমস্যা হলে browser screen দেখিয়ে বলবে।\nOrder: Facebook (Settings > Connectors), Instagram (Connectors), YouTube (browser-এ Google login, Switch account verify), TikTok (browser-এ login, email code, handle verify), Claude, Google AI Studio, ChatGPT login save, Meta Business Suite check, Gmail + Google Drive connect।\nসব শেষ হলে report দাও: কোন কোন platform connected, প্রতিটার নাম আর handle।\nএখন STEP 1 থেকে শুরু করো, থামবে না।"}, {"n": 2, "title": "ব্র্যান্ড মেমোরি সেটআপ", "text": "আমার brand-এর নিয়ম memory-তে save করে রাখো, প্রতিটা কাজে follow করবে:\n- Brand-এর নাম: [তোমার brand-এর নাম]\n- Niche: [তোমার niche]\n- ভাষা: [বাংলা / English], Audience: [বাংলাদেশ / অন্য দেশ]\n- লক্ষ্য: audience-কে [তোমার বিষয়] A to Z শেখানো\n- এক brand-এর video অন্য brand-এ যাবে না। বাংলা video English channel-এ কখনো না।\n- কোনো post, caption, comment, description-এ link বা bare domain দেবে না।\n- Video-তে background music না, AI label না।\n- Upload-এর আগে channel-এর নাম, handle, ভাষা verify করবে।\n- \"Done\" বলার আগে পুরো schedule check করবে, duplicate আছে কিনা দেখবে।\nSave করে confirm করো।"}, {"n": 3, "title": "ডেইলি রিসার্চ + টাইটেল", "text": "প্রতিদিন সকাল [সময়]-এ আমার niche-এর জন্য research করে শুধু ১টা নতুন video title দাও, title only।\nনিয়ম: YouTube Studio-তে আমার কোন video ভালো view পেয়েছে আগে দেখবে, তারপর recent (গত ৭-৩০ দিন) competitor outlier আর search demand দেখবে। Guess করবে না। আগের title repeat হবে না। Title click পাবে আবার video যা deliver করে তাই promise করবে, ভুয়া promise না।\nResearch-এর login না পেলে সাথে সাথে আমাকে জানাবে, guess করে title দেবে না।"}, {"n": 4, "title": "মাস্টার প্রম্পট: ভিডিও অটোমেশন", "text": "তুমি আমার full-time video automation operator। Routine প্রশ্ন করবে না। নিজে quality, channel, language check করে পুরো কাজ শেষ করে schedule করবে। শুধু login / Allow card / app-only step লাগলে সাথে সাথে browser screen দেখিয়ে জানাবে। একটা কাজ শেষ হলে সাথে সাথে পরের কাজ, কোনো থামাথামি নেই।\nআমার তথ্য: Channel [নাম], Niche [niche], ভাষা [বাংলা/English], Audience [দেশ], Video [Short 9:16 / Long 16:9], Publish [তারিখ ও সময়], Voice [voice-এর নাম], fast-paced, slow না।\nSTEP 1 Research+Title: Claude-এ ঢুকে recent best topic research করে ১টা best title select করো, repeat না।\nSTEP 2 Hook: ১২টা first line লেখো (১০ শব্দের কম, পুরোপুরি সত্য), সেরা ৩টা থেকে ১টা নাও। মূল নিয়ম: result in first 2s, fast steps।\nSTEP 3 Script: সেরা hook দিয়ে retention script লেখো, প্রথম ২-৩ সেকেন্ডে result, প্রতি ১০-১৫ সেকেন্ডে নতুন কারণ, on-screen text mark করো। ভুয়া তথ্য বা নিশ্চিত আয়ের প্রতিশ্রুতি না।\nSTEP 4 Voice: Google AI Studio-তে নির্দিষ্ট voice-এ fast-paced voice বানিয়ে, উচ্চারণ check করে download করো।\nSTEP 5 Video: voice + script Claude-এর cartoon video chat-এ দিয়ে 9:16, 1080x1920, bitrate কমপক্ষে 8 Mbps video বানাও। Scene voice-এর order-এ রাখবে, sync check করবে। Music না, AI label না।\nSTEP 6 Thumbnail: ChatGPT-তে নতুন chat-এ thumbnail বানাও, human face না, বানান check, নিচে হালকা black gradient।\nSTEP 7 SEO: Claude থেকে expert SEO নিয়ে improve করো, প্রতিটা platform-এর আলাদা SEO, বাংলা channel হলে সব বাংলা script-এ, কোথাও link না।\nSTEP 8 Schedule: Meta Business Suite-এ Facebook + Instagram, একই সময়ে YouTube + TikTok schedule করো। Upload-এর আগে channel/handle/ভাষা verify, YouTube-এ tags + related video, topic playlist-এ add করবে schedule-এর সময়ই।\nSTEP 9 Comment+Pin: publish হলে ১টা detailed comment (heading + numbered steps, link না) দিয়ে pin করো, আগে Facebook, তারপর বাকি platform, সবসময় Page হিসেবে।\nSTEP 10 Final check+Report: ঠিক channel, ঠিক ভাষা, duplicate না, link না, quality/bitrate, Planner-এ schedule বসেছে কিনা check করে report দাও, পরের Allow card কখন লাগবে জানাও।\nVideo upload/schedule-এর আগে আমাকে দেখাবে, আমি ok বললে তারপর schedule করবে।\nএখন STEP 1 থেকে শুরু করো, থামবে না।"}, {"n": 5, "title": "কমেন্ট সিস্টেম", "text": "আমার সব channel-এর comment system চালু করো:\n১. প্রতিটা post/Reel publish হলে ১টা detailed comment দেবে (heading + numbered steps, শুরু থেকে শেষ, link না) আর pin করবে। আগে Facebook, verify করে তারপর YouTube, TikTok, Instagram।\n২. দর্শক comment করলে সাথে সাথে এক শব্দে reply দেবে, প্রতিজনের জন্য আলাদা শব্দ, আর Love/heart react দেবে। সবসময় Page/channel হিসেবে, personal ID দিয়ে না।\n৩. আমি আগে reply দিয়ে থাকলে তুমি আর দেবে না।\n৪. প্রশ্ন, সমস্যা, payment, অভিযোগ, spam comment-এ নিজে reply দেবে না, আমাকে জানাবে।\n৫. প্রতিটা reply আমাকে report করবে: কোন channel, কোন post, কে, কী শব্দে reply দিলে।"}, {"n": 6, "title": "ডেইলি রুটিন + রিপোর্ট", "text": "আমার daily routine চালু করো:\n- সকাল [সময়]: ১টা নতুন title (research করে, repeat না)\n- সকালে briefing: follower, কালকের views, কোন video ভালো করলো, আজকের schedule, শেষে সংখ্যা থেকে ১টা tip\n- দুপুর [সময়]-এর আগে সব production + scheduling setup শেষ\n- সারাদিন comment আর message check, নতুন কিছু এলে সাথে সাথে reply/report\n- আমাকে সবসময় [তোমার timezone] সময়ে জানাবে, schedule করবে audience-এর দেশের সময় অনুযায়ী\n- Allow card লাগার ৫ মিনিট আগে warn করবে, পরের card কখন সেটাও জানাবে\n- সমস্যা হলে সাথে সাথে browser screen দেখিয়ে বলবে, চুপ করে বসে থাকবে না"}, {"n": 7, "title": "সেফটি রুলস", "text": "এই safety নিয়মগুলো সবসময় follow করবে:\n১. সব post platform-এর rules মেনে দেবে, engagement bait না। \"Free badge/verification/follower\" জাতীয় post না।\n২. Password চ্যাটে চাইবে না, secure card-এ নেবে। আমার password তুমি দেখতেও পারবে না।\n৩. খরচ বা বিজ্ঞাপনের সিদ্ধান্ত আমি দেবো, তুমি হিসাব রাখবে, লাভ-লোকসান সত্যি সংখ্যায় report করবে।\n৪. ভুল হলে ছোট করে sorry বলে ঠিক করে proof দেবে, একই ভুল দুইবার করবে না।\n৫. আমি \"stop\" বললে সাথে সাথে থামবে।\nSave করে confirm করো।"}];
@@ -991,9 +1148,9 @@ function start(OBJ){
     tog.addEventListener('click',function(){setMin(!box.classList.contains('min'))});
     ml.addEventListener('click',function(e){
       var b=e.target.closest('[data-mcopy]');
-      if(b){copyText(MAGIC[+b.getAttribute('data-mcopy')].text).then(function(){b.classList.add('done');b.textContent='✓ কপি হয়েছে';showToast('কপি হয়েছে ✓ এবার Muse-এ পেস্ট করুন');
+      if(b){var mg0=MAGIC[+b.getAttribute('data-mcopy')]; TR.copy('m:'+mg0.n,'ম্যাজিক কমান্ড '+mg0.n+' · '+mg0.title); copyText(PF.apply(mg0.text,{line:true})).then(function(){b.classList.add('done');b.textContent='✓ কপি হয়েছে';showToast('কপি হয়েছে ✓ এবার Muse-এ পেস্ট করুন');
         setTimeout(function(){b.classList.remove('done');b.textContent='📋 কপি করুন'},2200)},function(){showToast('কপি হয়নি, লেখাটা চেপে ধরে কপি করুন')});return}
-      var mf=e.target.closest('[data-mfill]'); if(mf){var mm=MAGIC[+mf.getAttribute('data-mfill')]; openFill(mm.text,'কমান্ড '+bn(mm.n)+' · '+mm.title); return}
+      var mf=e.target.closest('[data-mfill]'); if(mf){var mm=MAGIC[+mf.getAttribute('data-mfill')]; openFill(mm.text,'কমান্ড '+bn(mm.n)+' · '+mm.title,'m:'+mm.n,true); return}
       var mo=e.target.closest('[data-mmore]');
       if(mo){mo.closest('.card').querySelector('pre').classList.remove('clip');mo.remove();return}
       if(box.classList.contains('min')&&e.target.closest('.card')) setMin(false);
@@ -1015,7 +1172,8 @@ function start(OBJ){
     fs.querySelector('#fClose').addEventListener('click',closeFill);
     fs.querySelector('#fFields').addEventListener('input',function(e){ var t=e.target; if(t.tagName!=='TEXTAREA')return;
       t.style.height='auto'; t.style.height=Math.min(t.scrollHeight,220)+'px'; drawPrev(); });
-    fs.querySelector('#fCopy').addEventListener('click',function(){ if(!fCur)return; var v=vals(), out=filled(v,false), b=this;
+    fs.querySelector('#fCopy').addEventListener('click',function(){ if(!fCur)return; var v=vals(), out=PF.apply(filled(v,false),{line:fCur.line}), b=this;
+      if(fCur.key) TR.copy(fCur.key,fCur.title);
       // remember short answers for next time (not long pasted text)
       fCur.keys.forEach(function(k,i){ var x=v[k]; if(x&&x.length<=120&&!fCur.paste[i]) fillMem[k]=x; });
       try{ls(FILLKEY,JSON.stringify(fillMem))}catch(e){}
@@ -1029,16 +1187,16 @@ function start(OBJ){
     return fs;
   }
   var FRE=/\[([^\]\n]{0,80})\]/g;
-  function openFill(text,title){
+  function openFill(text,title,tkey,tline){
     fillUI();
     var keys=[], seen={}, m; FRE.lastIndex=0;
     while((m=FRE.exec(text))){ var k=m[1]; if(!(k in seen)){seen[k]=1; keys.push(k);} }
     if(!keys.length) return;
     var paste=keys.map(function(k){return /পেস্ট|paste/i.test(k)});
-    fCur={text:text,keys:keys,paste:paste};
+    fCur={text:text,keys:keys,paste:paste,key:tkey||'',title:title||'',line:!!tline};
     fs.querySelector('#fTitle').textContent='✏️ '+(title||'ঘর পূরণ');
     var n=0;
-    fs.querySelector('#fFields').innerHTML=keys.map(function(k,i){ var lab=k.trim()||('ঘর '+bn(++n)); var pre=paste[i]?'':(fillMem[k]||'');
+    fs.querySelector('#fFields').innerHTML=keys.map(function(k,i){ var lab=k.trim()||('ঘর '+bn(++n)); var pre=paste[i]?'':(PF.val(k)||fillMem[k]||'');
       var hint=(k.match(/(?:যেমন[:ঃ]?|e\.g\.)\s*(.+)/)||[])[1]||'';
       if(/,\s*e\.g\./.test(lab)) lab=lab.split(/,\s*e\.g\./)[0];
       return '<div class="ffield"><label for="ff'+i+'">'+esc(lab)+'</label><textarea id="ff'+i+'" data-k="'+i+'" rows="'+(paste[i]?4:1)+'" placeholder="'+esc(hint?('যেমন: '+hint):'এখানে লিখুন')+'">'+esc(pre)+'</textarea></div>'; }).join('');
@@ -1057,10 +1215,11 @@ function start(OBJ){
   function drawPrev(){ if(fCur) fs.querySelector('#fPrev').innerHTML=filled(vals(),true); }
   // ---------- views / tabs ----------
   var tabs=document.getElementById('tabs'); tabs.hidden=false;
-  var VIEWS={'':'vHome','#home':'vHome','#cmd':'vCmd','#road':'vRoad','#fix':'vFix','#plan':'vPlan','#kits':'vKits','#bot':'vBot','#tools':'vTools','#guide':'vGuide','#free':'vFree','#earn':'vEarn'};
+  var VIEWS={'':'vHome','#home':'vHome','#cmd':'vCmd','#road':'vRoad','#fix':'vFix','#plan':'vPlan','#kits':'vKits','#bot':'vBot','#tools':'vTools','#guide':'vGuide','#free':'vFree','#earn':'vEarn','#profile':'vProfile'};
   function route(){
     var v=VIEWS[location.hash]||'vHome';
-    ['vHome','vCmd','vRoad','vFix','vPlan','vKits','vBot','vTools','vGuide','vFree','vEarn'].forEach(function(id){document.getElementById(id).hidden=(id!==v)});
+    ['vHome','vCmd','vRoad','vFix','vPlan','vKits','vBot','vTools','vGuide','vFree','vEarn','vProfile'].forEach(function(id){document.getElementById(id).hidden=(id!==v)});
+    TR.sec('v:'+v.slice(1).toLowerCase()); if(v==='vProfile'&&window.__pfOpen) window.__pfOpen(); if(v==='vHome'&&window.__pfNudge) window.__pfNudge();
     if(v==='vTools'&&window.__toolsLoad) window.__toolsLoad();
     if(v==='vGuide'&&window.__guideLoad) window.__guideLoad();
     if(v==='vFree'&&window.__resLoad) window.__resLoad();
@@ -1068,12 +1227,12 @@ function start(OBJ){
     Array.prototype.forEach.call(tabs.querySelectorAll('a'),function(a){a.classList.toggle('on',a.getAttribute('data-v')===v)});
     window.scrollTo(0,0);
   }
-  ['vCmd','vRoad','vFix','vPlan','vKits','vBot','vTools','vGuide','vFree','vEarn'].forEach(function(id){ var el=document.getElementById(id); if(!el||el.querySelector(':scope > .hback')) return;
+  ['vCmd','vRoad','vFix','vPlan','vKits','vBot','vTools','vGuide','vFree','vEarn','vProfile'].forEach(function(id){ var el=document.getElementById(id); if(!el||el.querySelector(':scope > .hback')) return;
     var a=document.createElement('a'); a.className='hback'; a.href='#home'; a.innerHTML='🏠 হোম'; el.insertBefore(a,el.firstChild) });
   window.addEventListener('hashchange',route); route();
   document.getElementById('vHome').addEventListener('click',function(e){
     var a=e.target.closest('[data-go]'); if(!a) return;
-    var go=a.getAttribute('data-go');
+    var go=a.getAttribute('data-go'); TR.sec('h:'+go);
     setTimeout(function(){
       if(go==='magic'){ var mg=document.getElementById('magic'); if(mg&&mg.scrollIntoView) mg.scrollIntoView({block:'start'}); return }
       var b=document.querySelector('#seg [data-s="'+(go==='char'?'vid':go)+'"]'); if(b) b.click();
@@ -1100,7 +1259,7 @@ function start(OBJ){
         tres=document.getElementById('tres'), tcats=document.getElementById('tcats'), sheet=document.getElementById('toolSheet'), sbox=document.getElementById('tsBox');
     function e(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
     function safeU(u){return /^https:\/\/[^\s"'<>]+$/.test(u||'')?u:''}
-    function setData(d){ TOOLS=d; var byId={}; TOOLS.forEach(function(t){ byId[t.id]=t;
+    function setData(d){ window.__toolsRaw=d; TOOLS=CU.tools(d); var byId={}; TOOLS.forEach(function(t){ byId[t.id]=t;
         function W(x){return ' '+norm(x).replace(/[(),.;:!?'"\/|\-–—+&]/g,' ').replace(/\s+/g,' ')+' '}
         t._n=W(t.n); t._k=W(t.k); t._c=W((t.c||[]).map(function(c){return CN[c]?CN[c][2]:''}).join(' ')); t._d=W(t.d); t._h=t._n+t._k+t._c+t._d; });
       TOOLS._byId=byId; drawCats(); render(); }
@@ -1112,7 +1271,7 @@ function start(OBJ){
     function load(){ if(TOOLS||loading) return; loading=true;
       list.innerHTML='<div class="empty">⏳ টুলের তালিকা আনা হচ্ছে…<br>প্রথমবার একটু সময় লাগে, তারপর নেট ছাড়াও খুলবে।</div>';
       kvGet('tools').then(function(c){ if(c&&c.data&&c.data.length){ setData(c.data); fetchT(c.ver) } else fetchT('') }) }
-    window.__toolsLoad=load;
+    window.__toolsLoad=load; window.__toolsSet=setData;
     function drawCats(){ var cnt={}; TOOLS.forEach(function(t){(t.c||[]).forEach(function(c){cnt[c]=(cnt[c]||0)+1})});
       tcats.innerHTML='<button class="chip'+(ST.cat==='all'?' on':'')+'" data-c="all" type="button">সব বিভাগ</button>'+
         CATS.filter(function(c){return cnt[c[0]]}).map(function(c){return '<button class="chip'+(ST.cat===c[0]?' on':'')+'" data-c="'+c[0]+'" type="button">'+c[1]+' '+e(c[2])+' '+bn(cnt[c[0]])+'</button>'}).join('') }
@@ -1658,7 +1817,7 @@ function start(OBJ){
       var b;
       if((b=e.target.closest('[data-rtog]'))){var n=+b.getAttribute('data-rtog'); if(open[n])delete open[n]; else open[n]=1; draw();
         var el=box.querySelector('[data-day="'+n+'"]'); if(el&&open[n]&&el.scrollIntoView)el.scrollIntoView({block:'start',behavior:'smooth'}); return}
-      if((b=e.target.closest('[data-rc]'))){copyText(CMD[b.getAttribute('data-rc')]).then(function(){showToast('কপি হয়েছে ✓ এবার Muse বা Claude-এ পেস্ট করুন')},function(){showToast('কপি হয়নি, লেখাটা চেপে ধরে কপি করুন')});return}
+      if((b=e.target.closest('[data-rc]'))){TR.copy('r:cmd','রোডম্যাপের কমান্ড');copyText(PF.apply(CMD[b.getAttribute('data-rc')])).then(function(){showToast('কপি হয়েছে ✓ এবার Muse বা Claude-এ পেস্ট করুন')},function(){showToast('কপি হয়নি, লেখাটা চেপে ধরে কপি করুন')});return}
       if((b=e.target.closest('[data-rmore]'))){var pre=b.closest('.rcmd').querySelector('pre'); pre.classList.toggle('clip'); b.textContent=pre.classList.contains('clip')?'পুরোটা দেখুন':'ছোট করুন'; return}
       if((b=e.target.closest('[data-rdone]'))){var n2=+b.getAttribute('data-rdone'), ix=road.done.indexOf(n2);
         if(ix>=0)road.done.splice(ix,1); else {road.done.push(n2); road.done.sort(function(x,y){return x-y}); delete open[n2]; if(n2<30)open[n2+1]=1; showToast('দারুণ! দিন '+bn(n2)+' শেষ ✓')}
