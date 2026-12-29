@@ -391,6 +391,30 @@ footer img{width:28px;height:28px;border-radius:50%;border:2px solid var(--yello
 .rbtn{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .rbtn a{flex:1 1 45%;text-align:center;text-decoration:none;font-size:14.5px;color:#0b0f2e;background:var(--yellow);border-radius:12px;padding:10px 8px;font-weight:700}
 .rbtn a.l2{background:transparent;color:#fff;border:1px solid var(--line)}
+
+.hearn{border-color:rgba(37,211,102,.6)!important;background:linear-gradient(160deg,rgba(37,211,102,.18),var(--panel) 60%)!important}
+.hlaunch{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 4px}
+.hlaunch a{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:5px;text-decoration:none;color:#fff;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:11px 4px 10px;text-align:center;font-size:13px;line-height:1.3;min-height:84px}
+.hlaunch a i{font-style:normal;font-size:26px;line-height:1}
+.hlaunch a.nw{border-color:rgba(37,211,102,.55)}
+.hlaunch a:active{transform:scale(.97)}
+@media (min-width:600px){.hlaunch{grid-template-columns:repeat(4,1fr)}}
+.hback{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--yellow);background:rgba(255,210,31,.08);border:1px solid rgba(255,210,31,.5);border-radius:999px;padding:7px 14px;font-size:14.5px;font-weight:700;margin:4px 0 8px}
+#eseg button{font-size:14px}
+.gsec summary.esum{display:block}
+.ebad{display:inline-block;font-size:12.5px;border-radius:999px;padding:2px 9px;border:1px solid;margin:6px 0 0 38px;font-weight:400}
+.ebad.g{color:#7dffb0;border-color:rgba(37,211,102,.45);background:rgba(37,211,102,.1)}
+.ebad.y{color:#ffe27a;border-color:rgba(255,210,31,.45);background:rgba(255,210,31,.1)}
+.ebad.r{color:#ff9aa5;border-color:rgba(255,77,94,.45);background:rgba(255,77,94,.1)}
+.erow{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;font:inherit;color:#fff;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:11px 12px;margin:8px 0;cursor:pointer}
+.erow i{font-style:normal;font-size:22px;line-height:1.2;flex:none}
+.erow .et{flex:1;min-width:0}
+.erow b{display:block;font-size:15.5px;line-height:1.35}
+.erow small{display:block;color:var(--muted);font-size:13px;margin-top:2px;line-height:1.4}
+.erow .dot{flex:none;width:12px;height:12px;border-radius:50%;margin-top:6px}
+.erow .dot.g{background:#25d366}.erow .dot.y{background:#ffd21f}.erow .dot.r{background:#ff4d5e}
+.ereal{background:rgba(56,225,255,.07);border:1px solid rgba(56,225,255,.35);border-radius:12px;padding:8px 10px;font-size:13.5px;color:#cfefff;margin-top:10px;line-height:1.45}
+.elk{display:inline-block;margin-top:10px;color:var(--cyan);font-size:14.5px;text-decoration:underline}
 </style>
 </head>
 <body>
@@ -426,10 +450,30 @@ footer img{width:28px;height:28px;border-radius:50%;border:2px solid var(--yello
     <p>নিচের যেকোনো একটা চাপুন, সেই কমান্ডগুলো খুলে যাবে। এক চাপে কপি করে Muse, Claude বা ChatGPT-এ পেস্ট করুন।</p>
     <div class="stats"><span class="stat"><b id="hAll">০</b>টা কমান্ড</span><span class="stat">ইন্টারনেট ছাড়াও চলে</span></div>
   </section>
+  <h2 class="hsec">সব অংশ, এক চাপে</h2>
+  <div class="hlaunch" id="hlaunch">
+    <a href="#cmd" data-go="magic"><i>⭐</i>ম্যাজিক কমান্ড</a>
+    <a href="#cmd" data-go="course"><i>📚</i>কোর্সের কমান্ড</a>
+    <a href="#cmd" data-go="lib"><i>✨</i>কমান্ড লাইব্রেরি</a>
+    <a href="#cmd" data-go="img"><i>🖼️</i>ছবির প্রম্পট</a>
+    <a href="#cmd" data-go="vid"><i>🎬</i>ভিডিও প্রম্পট</a>
+    <a href="#cmd" data-go="char"><i>🎭</i>একই কার্টুন চরিত্র</a>
+    <a href="#cmd" data-go="skill"><i>🧩</i>Claude স্কিল</a>
+    <a href="#tools"><i>🤖</i>এআই টুল</a>
+    <a href="#guide"><i>📘</i>পেজ ও চ্যানেল গাইড</a>
+    <a href="#free"><i>🎵</i>ফ্রি মিউজিক ও ভিডিও</a>
+    <a href="#earn" class="nw"><i>💰</i>আয়ের সব পথ</a>
+    <a href="#road"><i>🗺️</i>৩০ দিনের রোডম্যাপ</a>
+    <a href="#kits"><i>🎞️</i>ভিডিও কিট</a>
+    <a href="#fix"><i>🛠️</i>সমস্যার সমাধান</a>
+    <a href="#plan"><i>📅</i>পোস্ট প্ল্যানার</a>
+    <a href="#bot"><i>💬</i>সাপোর্ট চ্যাট</a>
+  </div>
   <a class="hmagic" href="#cmd" data-go="magic">⭐ <b>শুরুতেই ৭টা ম্যাজিক কমান্ড</b><span>Muse চালানোর জন্য, ১ থেকে ৭ একটা একটা করে →</span></a>
   <a class="hmagic htools" href="#tools">🤖 <b>নতুন: ৬২৯টা এআই টুল এক জায়গায়</b><span>কাজ লিখে খুঁজুন: ভিডিও, ছবি, ভয়েস, সাবটাইটেল, ওয়েবসাইট। ১০০টায় ধাপে ধাপে পুরো গাইড →</span></a>
   <a class="hmagic hguide" href="#guide">📘 <b>নতুন: পেজ আর চ্যানেল খোলার পুরো গাইড</b><span>ফেসবুক পেজ আর ইউটিউব চ্যানেল শুরু থেকে ধাপে ধাপে, সাথে কোন কাজে মনিটাইজেশন ঝুঁকিতে পড়ে →</span></a>
   <a class="hmagic hfree" href="#free">🎵 <b>নতুন: ফ্রি মিউজিক, SFX, ভিডিও আর ছবির সাইট</b><span>কপিরাইট ঝামেলা ছাড়া কোথা থেকে নেবেন, কোনটায় ক্রেডিট লাগে, ক্লেইম এলে কী করবেন →</span></a>
+  <a class="hmagic hearn" href="#earn">💰 <b>নতুন: কন্টেন্ট থেকে আয়ের সব পথ</b><span>ইউটিউব, ফেসবুক, অ্যাফিলিয়েট, স্পনসর, নিজের প্রোডাক্ট: বাংলাদেশ থেকে কোনটা চালু, আর টাকা কীভাবে আনবেন →</span></a>
   <h2 class="hsec">নতুন যা এসেছে</h2>
   <div class="hgrid">
     <a class="hcard new" href="#cmd" data-go="vid"><i>🎬</i><b>এআই ভিডিও প্রম্পট</b><span>প্রোডাক্ট অ্যাড, সিনেমাটিক, কার্টুন, নিজের ছবি নড়ানো, রিলের বি-রোল</span><em><b id="hVid">…</b>টা</em></a>
@@ -438,17 +482,6 @@ footer img{width:28px;height:28px;border-radius:50%;border:2px solid var(--yello
     <a class="hcard new" href="#cmd" data-go="img"><i>🖼️</i><b>ছবি বানানোর প্রম্পট</b><span>নিজের ছবি বদলানো, প্রোফাইল ছবি, উৎসব, থাম্বনেইল, লোগো, প্রোডাক্ট</span><em><b id="hImg">…</b>টা</em></a>
     <a class="hcard" href="#cmd" data-go="lib"><i>✨</i><b>কমান্ড লাইব্রেরি</b><span>হুক, স্ক্রিপ্ট, ভয়েস, SEO, ক্যাপশন, পেজ গ্রোথ, ক্লায়েন্টের কাজ</span><em><b id="hLib">…</b>টা</em></a>
     <a class="hcard" href="#cmd" data-go="course"><i>📚</i><b>কোর্সের পাঠের কমান্ড</b><span>প্রতিটা পাঠের কমান্ড, পাঠ ধরে সাজানো</span><em><b id="hCourse">…</b>টা</em></a>
-  </div>
-  <h2 class="hsec">আরো যা আছে</h2>
-  <div class="hrow">
-    <a href="#tools"><i>🤖</i>এআই টুল ডিরেক্টরি</a>
-    <a href="#guide"><i>📘</i>পেজ ও চ্যানেল গাইড</a>
-    <a href="#free"><i>🎵</i>ফ্রি মিউজিক ও ভিডিও</a>
-    <a href="#road"><i>🗺️</i>৩০ দিনের রোডম্যাপ</a>
-    <a href="#kits"><i>🎬</i>ভিডিও কিট</a>
-    <a href="#fix"><i>🛠️</i>সমস্যার সমাধান</a>
-    <a href="#plan"><i>📅</i>পোস্ট প্ল্যানার</a>
-    <a href="#bot"><i>💬</i>সাপোর্ট চ্যাট</a>
   </div>
   </div>
 
@@ -525,6 +558,18 @@ footer img{width:28px;height:28px;border-radius:50%;border:2px solid var(--yello
     <div class="seg" id="rseg"><button type="button" data-r="music" class="on">🎵 মিউজিক</button><button type="button" data-r="sfx">🔊 SFX</button><button type="button" data-r="video">🎬 ভিডিও</button><button type="button" data-r="photo">🖼️ ছবি</button><button type="button" data-r="icon">✏️ আইকন</button><button type="button" data-r="safe">🛡️ নিরাপদ থাকুন</button></div>
   </div>
   <main id="resList"></main>
+  </div>
+
+  <div id="vEarn" class="view" hidden>
+  <section class="hero">
+    <h1>💰 <span class="k">কন্টেন্ট থেকে</span><br>আয়ের সব পথ</h1>
+    <p>ইউটিউব, ফেসবুক, টিকটক, অ্যাফিলিয়েট, স্পনসর আর নিজের প্রোডাক্ট। বাংলাদেশ থেকে কোনটা চালু, কী শর্ত, কীভাবে শুরু, আর টাকা কীভাবে আনবেন।</p>
+    <div class="tip" id="enote">প্রতিটা পথের শর্ত আর দেশ সেই প্ল্যাটফর্মের অফিসিয়াল পেজ থেকে মেলানো।</div>
+  </section>
+  <div class="sticky">
+    <div class="seg" id="eseg"><button type="button" data-e="all" class="on">📋 এক নজরে</button><button type="button" data-e="yt">▶️ ইউটিউব</button><button type="button" data-e="fb">📘 ফেসবুক</button><button type="button" data-e="tt">🎵 টিকটক ও ইনস্টা</button><button type="button" data-e="aff">🔗 অ্যাফিলিয়েট</button><button type="button" data-e="spon">🤝 স্পনসর</button><button type="button" data-e="prod">📦 নিজের প্রোডাক্ট</button><button type="button" data-e="pay">🏦 টাকা তোলা</button></div>
+  </div>
+  <main id="earnList"></main>
   </div>
 
   <div id="vRoad" class="view" hidden>
@@ -1012,16 +1057,19 @@ function start(OBJ){
   function drawPrev(){ if(fCur) fs.querySelector('#fPrev').innerHTML=filled(vals(),true); }
   // ---------- views / tabs ----------
   var tabs=document.getElementById('tabs'); tabs.hidden=false;
-  var VIEWS={'':'vHome','#home':'vHome','#cmd':'vCmd','#road':'vRoad','#fix':'vFix','#plan':'vPlan','#kits':'vKits','#bot':'vBot','#tools':'vTools','#guide':'vGuide','#free':'vFree'};
+  var VIEWS={'':'vHome','#home':'vHome','#cmd':'vCmd','#road':'vRoad','#fix':'vFix','#plan':'vPlan','#kits':'vKits','#bot':'vBot','#tools':'vTools','#guide':'vGuide','#free':'vFree','#earn':'vEarn'};
   function route(){
     var v=VIEWS[location.hash]||'vHome';
-    ['vHome','vCmd','vRoad','vFix','vPlan','vKits','vBot','vTools','vGuide','vFree'].forEach(function(id){document.getElementById(id).hidden=(id!==v)});
+    ['vHome','vCmd','vRoad','vFix','vPlan','vKits','vBot','vTools','vGuide','vFree','vEarn'].forEach(function(id){document.getElementById(id).hidden=(id!==v)});
     if(v==='vTools'&&window.__toolsLoad) window.__toolsLoad();
     if(v==='vGuide'&&window.__guideLoad) window.__guideLoad();
     if(v==='vFree'&&window.__resLoad) window.__resLoad();
+    if(v==='vEarn'&&window.__earnLoad) window.__earnLoad();
     Array.prototype.forEach.call(tabs.querySelectorAll('a'),function(a){a.classList.toggle('on',a.getAttribute('data-v')===v)});
     window.scrollTo(0,0);
   }
+  ['vCmd','vRoad','vFix','vPlan','vKits','vBot','vTools','vGuide','vFree','vEarn'].forEach(function(id){ var el=document.getElementById(id); if(!el||el.querySelector(':scope > .hback')) return;
+    var a=document.createElement('a'); a.className='hback'; a.href='#home'; a.innerHTML='🏠 হোম'; el.insertBefore(a,el.firstChild) });
   window.addEventListener('hashchange',route); route();
   document.getElementById('vHome').addEventListener('click',function(e){
     var a=e.target.closest('[data-go]'); if(!a) return;
@@ -1213,6 +1261,49 @@ function start(OBJ){
     seg.addEventListener('click',function(ev){ var b=ev.target.closest('[data-r]'); if(!b) return; tab=b.getAttribute('data-r');
       try{ sessionStorage.setItem('pm_rtab',tab) }catch(x){} render(); var st=document.querySelector('#vFree .sticky'); if(st&&st.scrollIntoView) st.scrollIntoView({block:'start'}) });
     if(location.hash==='#free') load();
+  })();
+
+  // ---------- creator income paths ----------
+  (function(){
+    var D=null, loading=false, tab='all';
+    try{ var st=sessionStorage.getItem('pm_etab'); if(st) tab=st }catch(e){}
+    var list=document.getElementById('earnList'), seg=document.getElementById('eseg'), note=document.getElementById('enote');
+    function e(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+    function safeU(u){return /^https:\/\/[^\s"'<>]+$/.test(u||'')?u:''}
+    function col(c){return c==='g'||c==='r'?c:'y'}
+    function li(a){return (a||[]).map(function(x){return '<li>'+e(x)+'</li>'}).join('')}
+    function sec(s,i){
+      var b='';
+      if(s.p) b+='<p>'+e(s.p)+'</p>';
+      if((s.need||[]).length) b+='<h5>📋 শর্ত আর তথ্য</h5><ul>'+li(s.need)+'</ul>';
+      if((s.steps||[]).length) b+='<h5>🪜 শুরু করার ধাপ</h5><ol>'+li(s.steps)+'</ol>';
+      if((s.yt||[]).length) b+='<h5>▶️ ইউটিউবে</h5><ul>'+li(s.yt)+'</ul>';
+      if((s.fb||[]).length) b+='<h5>📘 ফেসবুকে</h5><ul>'+li(s.fb)+'</ul>';
+      if((s.tips||[]).length) b+='<h5>💡 জেনে রাখুন</h5><ul>'+li(s.tips)+'</ul>';
+      if((s.do||[]).length) b+='<div class="gdo"><h5>✅ এর বদলে যা করবেন</h5><ul>'+li(s.do)+'</ul></div>';
+      if(s.r) b+='<div class="ereal">📌 '+e(s.r)+'</div>';
+      if(s.lk&&/^#[a-z]+$/.test(s.lk[1]||'')) b+='<a class="elk" href="'+e(s.lk[1])+'">'+e(s.lk[0])+' →</a>';
+      var src=(s.src||[]).filter(function(x){return safeU(x[1])});
+      if(src.length) b+='<div class="gsrc">অফিসিয়াল সূত্র: '+src.map(function(x){return '<a href="'+e(x[1])+'" target="_blank" rel="noopener noreferrer">'+e(x[0])+'</a>'}).join(' · ')+'</div>';
+      var bad=s.bd?'<span class="ebad '+col(s.bd[1])+'">'+e(s.bd[0])+'</span>':'';
+      return '<details class="gsec"'+(i===0?' open':'')+'><summary class="esum"><span style="display:flex;gap:10px;align-items:flex-start"><span class="gn">'+bn(i+1)+'</span><span>'+e(s.i||'')+' '+e(s.t)+'</span><span class="ga">▾</span></span>'+bad+'</summary><div class="gbody">'+b+'</div></details>' }
+    function rows(a){ return (a||[]).map(function(r){ return '<button type="button" class="erow" data-to="'+e(r[4])+'"><i>'+e(r[0])+'</i><span class="et"><b>'+e(r[1])+'</b><small>'+e(r[3])+'</small></span><span class="dot '+col(r[2])+'"></span></button>' }).join('') }
+    function render(){ if(!D) return; var T=null; (D.tabs||[]).forEach(function(t){ if(t.id===tab) T=t }); if(!T){ T=D.tabs[0]; tab=T.id }
+      Array.prototype.forEach.call(seg.querySelectorAll('[data-e]'),function(x){x.classList.toggle('on',x.getAttribute('data-e')===tab)});
+      if(D.note) note.textContent=D.note;
+      list.innerHTML='<p class="gintro"><b>'+e(T.h)+'</b><br>'+e(T.intro)+'</p>'+rows(T.rows)+(T.secs||[]).map(sec).join('')+
+        '<div class="gfoot">শেষ মেলানো হয়েছে: '+e(D.checked)+'।<br>প্ল্যাটফর্ম শর্ত বদলাতে পারে, শুরু করার আগে নিচের অফিসিয়াল লিংক একবার দেখে নিন।</div>' }
+    function setTab(t){ tab=t; try{ sessionStorage.setItem('pm_etab',tab) }catch(x){} render(); var st=document.querySelector('#vEarn .sticky'); if(st&&st.scrollIntoView) st.scrollIntoView({block:'start'}) }
+    function fail(){ if(!D) list.innerHTML='<div class="empty">ইন্টারনেট পাওয়া যায়নি।<br>প্রথমবার খুলতে নেট লাগে, তারপর নেট ছাড়াও খুলবে।</div>'; loading=false }
+    function fetchE(ver){ fetch('earn.json',{cache:'no-cache'}).then(function(r){ if(!r.ok) throw 0; return r.json() }).then(function(d){
+        if(d&&d.tabs&&d.ver!==ver){ kvSet('earn',d); D=d; render() } loading=false },fail) }
+    function load(){ if(D||loading) return; loading=true;
+      list.innerHTML='<div class="empty">⏳ গাইড আনা হচ্ছে…</div>';
+      kvGet('earn').then(function(c){ if(c&&c.tabs){ D=c; render(); fetchE(c.ver) } else fetchE('') },function(){ fetchE('') }) }
+    window.__earnLoad=load;
+    seg.addEventListener('click',function(ev){ var b=ev.target.closest('[data-e]'); if(b) setTab(b.getAttribute('data-e')) });
+    list.addEventListener('click',function(ev){ var b=ev.target.closest('[data-to]'); if(b) setTab(b.getAttribute('data-to')) });
+    if(location.hash==='#earn') load();
   })();
 
   // ---------- video kits ----------
