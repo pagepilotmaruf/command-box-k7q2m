@@ -373,6 +373,7 @@ footer img{width:28px;height:28px;border-radius:50%;border:2px solid var(--yello
 .hguide{border-color:rgba(10,102,194,.55)!important;background:linear-gradient(160deg,rgba(10,102,194,.16),var(--panel) 60%)!important}
 #gseg button{font-size:14.5px}
 .gintro{color:var(--muted);font-size:15px;margin:12px 2px 4px;line-height:1.5}
+.hacct{border-color:rgba(228,30,63,.5)!important;background:linear-gradient(160deg,rgba(228,30,63,.10),var(--panel) 60%)!important}
 .gsec{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--cyan);border-radius:14px;margin:10px 0;padding:0 14px}
 .gsec.rule{border-left-color:var(--red)}
 .gsec summary{cursor:pointer;list-style:none;padding:13px 0;font-size:16.5px;font-weight:700;display:flex;gap:10px;align-items:flex-start;line-height:1.35}
@@ -557,6 +558,8 @@ input,textarea,select{color:#050505}
     <a href="#trend" class="nw"><i>📈</i>ট্রেন্ড খোঁজার টুল</a>
     <a href="#play" class="nw"><i>🧪</i>ফ্রি এআই প্লেগ্রাউন্ড</a>
     <a href="#api" class="nw"><i>🔌</i>ফ্রি API</a>
+    <a href="#acct" class="nw"><i>🛡️</i>আইডি-পেজ উদ্ধার</a>
+    <a href="#phone" class="nw"><i>📲</i>ফোনের লুকানো সেটিংস</a>
     <a href="#road"><i>🗺️</i>৩০ দিনের রোডম্যাপ</a>
     <a href="#kits"><i>🎞️</i>ভিডিও কিট</a>
     <a href="#fix"><i>🛠️</i>সমস্যার সমাধান</a>
@@ -564,6 +567,8 @@ input,textarea,select{color:#050505}
     <a href="#bot"><i>💬</i>সাপোর্ট চ্যাট</a>
   </div>
   <a class="hmagic" href="#magic">⭐ <b>শুরুতেই ৭টা ম্যাজিক কমান্ড</b><span>Muse চালানোর জন্য, ১ থেকে ৭ একটা একটা করে →</span></a>
+  <a class="hmagic hacct" href="#acct">🛡️ <b>নতুন: আইডি বা পেজ হ্যাক, ডিজেবল, লক হলে কী করবেন</b><span>ফেসবুক, ইনস্টাগ্রাম, ইউটিউব, হোয়াটসঅ্যাপ, জিমেইল: ধাপে ধাপে উদ্ধার, আর আগে থেকে কীভাবে নিরাপদ রাখবেন →</span></a>
+  <a class="hmagic hguide" href="#phone">📲 <b>নতুন: ফোনের লুকানো সেটিংস</b><span>Android আর iPhone-এ ভালো ভিডিও রেকর্ড, সাউন্ডসহ স্ক্রিন রেকর্ড, বাংলা কিবোর্ড, ফোন ঝটপট করার সেটিং →</span></a>
   <a class="hmagic htools" href="#tools">🤖 <b>নতুন: ৬২৯টা এআই টুল এক জায়গায়</b><span>কাজ লিখে খুঁজুন: ভিডিও, ছবি, ভয়েস, সাবটাইটেল, ওয়েবসাইট। ১০০টায় ধাপে ধাপে পুরো গাইড →</span></a>
   <a class="hmagic hguide" href="#guide">📘 <b>নতুন: পেজ আর চ্যানেল খোলার পুরো গাইড</b><span>ফেসবুক পেজ আর ইউটিউব চ্যানেল শুরু থেকে ধাপে ধাপে, সাথে কোন কাজে মনিটাইজেশন ঝুঁকিতে পড়ে →</span></a>
   <a class="hmagic hfree" href="#free">🎵 <b>নতুন: ফ্রি মিউজিক, SFX, ভিডিও আর ছবির সাইট</b><span>কপিরাইট ঝামেলা ছাড়া কোথা থেকে নেবেন, কোনটায় ক্রেডিট লাগে, ক্লেইম এলে কী করবেন →</span></a>
@@ -645,6 +650,28 @@ input,textarea,select{color:#050505}
     <div class="seg" id="gseg"><button type="button" data-g="fb" class="on">📘 ফেসবুক পেজ</button><button type="button" data-g="yt">▶️ ইউটিউব চ্যানেল</button><button type="button" data-g="rules">⚠️ নিয়ম</button></div>
   </div>
   <main id="guideList"></main>
+  </div>
+
+  <div id="vAcct" class="view" hidden>
+  <section class="hero">
+    <h1>🛡️ <span class="k">আইডি আর পেজ</span><br>উদ্ধারের গাইড</h1>
+    <p>হ্যাক, ডিজেবল, লক বা রেস্ট্রিক্ট হলে কী করবেন, ধাপে ধাপে। সাথে আগে থেকে কীভাবে নিরাপদ রাখবেন।</p>
+    <div class="tip" id="acNote">ধাপগুলো প্রতিটা প্ল্যাটফর্মের অফিসিয়াল সাহায্য পেজ থেকে মেলানো।</div>
+    <div class="tip"><b>⚠️ মনে রাখুন:</b> টাকা নিয়ে "আইডি ফিরিয়ে দেব" বলা লোকেরা প্রায় সবসময় প্রতারক। পাসওয়ার্ড বা ৬ সংখ্যার কোড কাউকে দেবেন না।</div>
+  </section>
+  <div class="sticky"><div class="seg" id="acSeg"></div></div>
+  <main id="acList"></main>
+  </div>
+
+  <div id="vPhone" class="view" hidden>
+  <section class="hero">
+    <h1>📲 <span class="k">ফোনের লুকানো</span><br>সেটিংস</h1>
+    <p>ভিডিও বানানোর কাজে লাগে এমন সেটিং: ভালো রেকর্ড, সাউন্ডসহ স্ক্রিন রেকর্ড, বাংলা টাইপিং, জায়গা খালি করা, ফোন ঝটপট রাখা।</p>
+    <div class="tip" id="phNote">ধাপগুলো Google, Apple আর ফোন কোম্পানির অফিসিয়াল পেজ থেকে মেলানো।</div>
+    <div class="tip">ফোনের ব্র্যান্ড আর ভার্সন ভেদে মেনুর নাম একটু আলাদা হয়। না পেলে Settings-এর ওপরের সার্চে সেটিংয়ের নাম লিখে খুঁজুন।</div>
+  </section>
+  <div class="sticky"><div class="seg" id="phSeg"></div></div>
+  <main id="phList"></main>
   </div>
 
   <div id="vFree" class="view" hidden>
@@ -1485,7 +1512,7 @@ function start(OBJ){
   function drawPrev(){ if(fCur) fs.querySelector('#fPrev').innerHTML=filled(vals(),true); }
   // ---------- views / tabs ----------
   var tabs=document.getElementById('tabs'); tabs.hidden=false;
-  var VIEWS={'':'vHome','#home':'vHome','#cmd':'vCmd','#road':'vRoad','#fix':'vFix','#plan':'vPlan','#kits':'vKits','#bot':'vBot','#tools':'vTools','#guide':'vGuide','#free':'vFree','#earn':'vEarn','#profile':'vProfile','#apps':'vApps','#auto':'vAuto','#learn':'vLearn','#stock':'vStock','#tgwa':'vTgwa','#pages':'vPages','#trend':'vTrend','#play':'vPlay','#api':'vApi','#magic':'vCmd','#course':'vCmd','#lib':'vCmd','#img':'vCmd','#vid':'vCmd','#char':'vCmd','#skill':'vCmd'};
+  var VIEWS={'':'vHome','#home':'vHome','#cmd':'vCmd','#road':'vRoad','#fix':'vFix','#plan':'vPlan','#kits':'vKits','#bot':'vBot','#tools':'vTools','#guide':'vGuide','#free':'vFree','#earn':'vEarn','#profile':'vProfile','#apps':'vApps','#auto':'vAuto','#learn':'vLearn','#stock':'vStock','#tgwa':'vTgwa','#pages':'vPages','#trend':'vTrend','#play':'vPlay','#api':'vApi','#acct':'vAcct','#phone':'vPhone','#magic':'vCmd','#course':'vCmd','#lib':'vCmd','#img':'vCmd','#vid':'vCmd','#char':'vCmd','#skill':'vCmd'};
   var CP={'#magic':['magic','⭐ <span class="k">ম্যাজিক</span> কমান্ড','শুরুতেই এই ৭টা, একটা একটা করে কপি করে দিন।'],'#course':['course','📚 <span class="k">কোর্সের</span> কমান্ড','পাঠ ধরে সাজানো সব কমান্ড। এক চাপে কপি করুন।'],'#lib':['lib','✨ <span class="k">কমান্ড</span> লাইব্রেরি','হুক, স্ক্রিপ্ট, ভয়েস, SEO, ক্যাপশন, পেজ গ্রোথ, ক্লায়েন্টের কাজ।'],'#img':['img','🖼️ <span class="k">ছবির</span> প্রম্পট','নিজের ছবি বদলানো, থাম্বনেইল, লোগো, প্রোডাক্ট, উৎসব।'],'#vid':['vid','🎬 <span class="k">ভিডিও</span> প্রম্পট','প্রোডাক্ট অ্যাড, সিনেমাটিক, কার্টুন, রিলের বি-রোল।'],'#char':['char','🎭 <span class="k">একই কার্টুন</span> চরিত্র','চরিত্র শিট বানিয়ে পুরো গল্পে একই চরিত্র রাখুন।'],'#skill':['skill','🧩 <span class="k">Claude</span> স্কিল','রেডি স্কিল, ZIP নামিয়ে Claude-এ আপলোড করুন।']};
   var NAVN=0, cmdH=null, cmdP=null;
   function cmdPage(){ var vc=document.getElementById('vCmd'), cp=CP[location.hash], h1=vc.querySelector('.hero h1'), hp=vc.querySelector('.hero p');
@@ -1499,7 +1526,7 @@ function start(OBJ){
     },30) }
   function route(){
     var v=VIEWS[location.hash]||'vHome';
-    ['vHome','vCmd','vRoad','vFix','vPlan','vKits','vBot','vTools','vGuide','vFree','vEarn','vProfile','vApps','vAuto','vLearn','vStock','vTgwa','vPages','vTrend','vPlay','vApi'].forEach(function(id){document.getElementById(id).hidden=(id!==v)});
+    ['vHome','vCmd','vRoad','vFix','vPlan','vKits','vBot','vTools','vGuide','vFree','vEarn','vProfile','vApps','vAuto','vLearn','vStock','vTgwa','vPages','vTrend','vPlay','vApi','vAcct','vPhone'].forEach(function(id){document.getElementById(id).hidden=(id!==v)});
     NAVN++; if(v==='vCmd') cmdPage();
     TR.sec('v:'+v.slice(1).toLowerCase()); if(v==='vProfile'&&window.__pfOpen) window.__pfOpen(); if(v==='vHome'&&window.__pfNudge) window.__pfNudge();
     if(v==='vTools'&&window.__toolsLoad) window.__toolsLoad();
@@ -1515,10 +1542,12 @@ function start(OBJ){
     if(v==='vTrend'&&window.__trendLoad) window.__trendLoad();
     if(v==='vPlay'&&window.__playLoad) window.__playLoad();
     if(v==='vApi'&&window.__apiLoad) window.__apiLoad();
+    if(v==='vAcct'&&window.__acctLoad) window.__acctLoad();
+    if(v==='vPhone'&&window.__phoneLoad) window.__phoneLoad();
     Array.prototype.forEach.call(tabs.querySelectorAll('a'),function(a){a.classList.toggle('on',a.getAttribute('data-v')===v)});
     window.scrollTo(0,0);
   }
-  ['vCmd','vRoad','vFix','vPlan','vKits','vBot','vTools','vGuide','vFree','vEarn','vProfile','vApps','vAuto','vLearn','vStock','vTgwa','vPages','vTrend','vPlay','vApi'].forEach(function(id){ var el=document.getElementById(id); if(!el||el.querySelector(':scope > .pnav')) return;
+  ['vCmd','vRoad','vFix','vPlan','vKits','vBot','vTools','vGuide','vFree','vEarn','vProfile','vApps','vAuto','vLearn','vStock','vTgwa','vPages','vTrend','vPlay','vApi','vAcct','vPhone'].forEach(function(id){ var el=document.getElementById(id); if(!el||el.querySelector(':scope > .pnav')) return;
     var old=el.querySelector(':scope > .hback'); if(old) old.remove();
     var d=document.createElement('div'); d.className='pnav'; d.innerHTML='<button class="pback" type="button">← পেছনে</button><a class="hback" href="#home">🏠 হোম</a>'; el.insertBefore(d,el.firstChild) });
   document.addEventListener('click',function(e){ if(!e.target.closest('.pback')) return; if(NAVN>1&&history.length>1) history.back(); else location.hash='#home' });
@@ -1663,6 +1692,47 @@ function start(OBJ){
     seg.addEventListener('click',function(ev){ var b=ev.target.closest('[data-g]'); if(!b) return; tab=b.getAttribute('data-g');
       try{ sessionStorage.setItem('pm_gtab',tab) }catch(x){} render(); var st=document.querySelector('#vGuide .sticky'); if(st&&st.scrollIntoView) st.scrollIntoView({block:'start'}) });
     if(location.hash==='#guide') load();
+  })();
+
+  // ---------- account recovery + phone settings (tabbed guides) ----------
+  (function(){
+    window.__gOpen=window.__gOpen||{};
+    function e(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+    function safeU(u){return /^https:\/\/[^\s"'<>]+$/.test(u||'')?u:''}
+    function li(a){return (a||[]).map(function(x){return '<li>'+e(x)+'</li>'}).join('')}
+    function mk(o){
+      var G=null, loading=false, tab=null, want=null;
+      try{ tab=sessionStorage.getItem('pm_'+o.key+'tab') }catch(x){}
+      var list=document.getElementById(o.list), seg=document.getElementById(o.seg), note=document.getElementById(o.note);
+      function sec(s,i,open){ var b='';
+        if(s.p) b+='<p>'+e(s.p)+'</p>';
+        if((s.steps||[]).length) b+='<h5>🪜 ধাপে ধাপে</h5><ol>'+li(s.steps)+'</ol>';
+        if((s.tips||[]).length) b+='<h5>💡 জেনে রাখুন</h5><ul>'+li(s.tips)+'</ul>';
+        if((s.do||[]).length) b+='<div class="gdo"><h5>✅ এটাও করুন</h5><ul>'+li(s.do)+'</ul></div>';
+        if(s.w) b+='<div class="gwarn">⚠️ '+e(s.w)+'</div>';
+        var src=(s.src||[]).filter(function(x){return safeU(x[1])});
+        if(src.length) b+='<div class="gsrc">অফিসিয়াল সূত্র: '+src.map(function(x){return '<a href="'+e(x[1])+'" target="_blank" rel="noopener noreferrer">'+e(x[0])+'</a>'}).join(' · ')+'</div>';
+        return '<details class="gsec" data-t="'+e(s.t)+'"'+(open?' open':'')+'><summary><span class="gn">'+bn(i+1)+'</span><span>'+e(s.i||'')+' '+e(s.t)+'</span><span class="ga">▾</span></summary><div class="gbody">'+b+'</div></details>' }
+      function render(){ if(!G) return; var T=null; G.tabs.forEach(function(t){ if(t.id===tab) T=t }); if(!T){ T=G.tabs[0]; tab=T.id }
+        seg.innerHTML=G.tabs.map(function(t){ return '<button type="button" data-g="'+e(t.id)+'"'+(t.id===tab?' class="on"':'')+'>'+e(t.i||'')+' '+e(t.tab)+'</button>' }).join('');
+        if(G.note) note.textContent=G.note;
+        list.innerHTML='<p class="gintro"><b>'+e(T.h)+'</b><br>'+e(T.intro)+'</p>'+(T.secs||[]).map(function(s,i){return sec(s,i,i===0&&!want)}).join('')+
+          '<div class="gfoot">শেষ মেলানো হয়েছে: '+e(G.checked)+'।<br>কোথাও না মিললে প্রতিটা অংশের নিচের অফিসিয়াল লিংক খুলে দেখে নিন।</div>';
+        if(want){ var w=want; want=null; var d=null; Array.prototype.forEach.call(list.querySelectorAll('details.gsec'),function(x){ if(!d&&x.getAttribute('data-t')===w) d=x });
+          if(d){ d.open=true; setTimeout(function(){ d.scrollIntoView({block:'start'}); window.scrollBy(0,-140) },60) } } }
+      function openItem(t){ if(G){ G.tabs.forEach(function(T){ (T.secs||[]).forEach(function(s){ if(s.t===t) tab=T.id }) }) } want=t; if(G) render(); else load() }
+      function fail(){ if(!G) list.innerHTML='<div class="empty">ইন্টারনেট পাওয়া যায়নি।<br>প্রথমবার খুলতে নেট লাগে, তারপর নেট ছাড়াও খুলবে।</div>'; loading=false }
+      function fetchG(ver){ fetch(o.file,{cache:'no-cache'}).then(function(r){ if(!r.ok) throw 0; return r.json() }).then(function(d){
+          if(d&&d.tabs&&d.ver!==ver){ kvSet(o.key,d); G=d; if(want) openItem(want); else render() } loading=false },fail) }
+      function load(){ if(G||loading) return; loading=true;
+        list.innerHTML='<div class="empty">⏳ আনা হচ্ছে…</div>';
+        kvGet(o.key).then(function(c){ if(c&&c.tabs){ G=c; if(want) openItem(want); else render(); fetchG(c.ver) } else fetchG('') },function(){ fetchG('') }) }
+      seg.addEventListener('click',function(ev){ var b=ev.target.closest('[data-g]'); if(!b) return; tab=b.getAttribute('data-g');
+        try{ sessionStorage.setItem('pm_'+o.key+'tab',tab) }catch(x){} render(); var st=seg.closest('.sticky'); if(st&&st.scrollIntoView) st.scrollIntoView({block:'start'}) });
+      window['__'+o.key+'Load']=load; window.__gOpen[o.hash]=openItem;
+      if(location.hash===o.hash) load() }
+    mk({key:'acct',hash:'#acct',file:'acct.json',list:'acList',seg:'acSeg',note:'acNote'});
+    mk({key:'phone',hash:'#phone',file:'phone.json',list:'phList',seg:'phSeg',note:'phNote'});
   })();
 
   // ---------- free music / sfx / video / photo sites ----------
@@ -2002,11 +2072,11 @@ function start(OBJ){
       ['#apps','📱','মোবাইল অ্যাপ','app অ্যাপ মোবাইল android iphone'],['#auto','⚙️','অটোমেশন রেসিপি','automation অটো রেসিপি zapier'],['#learn','🎓','ফ্রি শেখার জায়গা','learn course কোর্স শেখা'],
       ['#stock','📸','ছবি-ভিডিও বিক্রির সাইট','stock adobe shutterstock freepik বিক্রি স্টক ভেক্টর আয়'],['#tgwa','💬','টেলিগ্রাম ও হোয়াটসঅ্যাপ টুল','telegram whatsapp টেলিগ্রাম হোয়াটসঅ্যাপ বট'],
       ['#pages','⭐','যাদের দেখে শিখবেন','youtube facebook channel page বাংলা চ্যানেল পেজ ইউটিউবার'],['#trend','📈','ট্রেন্ড খোঁজার টুল','trend ট্রেন্ড ভাইরাল কিওয়ার্ড'],
-      ['#play','🧪','ফ্রি এআই প্লেগ্রাউন্ড','playground এআই মডেল চ্যাট'],['#api','🔌','ফ্রি API','api এপিআই অটোমেশন'],
+      ['#play','🧪','ফ্রি এআই প্লেগ্রাউন্ড','playground এআই মডেল চ্যাট'],['#api','🔌','ফ্রি API','api এপিআই অটোমেশন'],['#acct','🛡️','আইডি-পেজ উদ্ধার','hack হ্যাক উদ্ধার recover ডিজেবল disabled লক ব্যান আপিল পাসওয়ার্ড আইডি পেজ নিরাপত্তা'],['#phone','📲','ফোনের লুকানো সেটিংস','phone ফোন সেটিং setting android অ্যান্ড্রয়েড iphone আইফোন স্ক্রিন রেকর্ড কিবোর্ড'],
       ['#road','🗺️','৩০ দিনের রোডম্যাপ','roadmap রোডম্যাপ প্ল্যান'],['#kits','🎞️','ভিডিও কিট','video kit কিট'],['#fix','🛠️','সমস্যার সমাধান','problem fix সমস্যা সমাধান এরর'],
       ['#plan','📅','পোস্ট প্ল্যানার','planner প্ল্যানার শিডিউল'],['#bot','💬','সাপোর্ট চ্যাট','support সাপোর্ট প্রশ্ন'],['#profile','👤','আমার পেজ প্রোফাইল','profile প্রোফাইল']];
     SECS.forEach(function(s){ s.h=W(s[2]+' '+s[3]) });
-    var SL={'#stock':'📸 ছবি-ভিডিও বিক্রির সাইট','#tgwa':'💬 টেলিগ্রাম ও হোয়াটসঅ্যাপ টুল','#pages':'⭐ যাদের দেখে শিখবেন','#trend':'📈 ট্রেন্ড খোঁজার টুল','#play':'🧪 ফ্রি এআই প্লেগ্রাউন্ড','#api':'🔌 ফ্রি API','#apps':'📱 মোবাইল অ্যাপ','#auto':'⚙️ অটোমেশন রেসিপি','#learn':'🎓 ফ্রি শেখার জায়গা','#tools':'🤖 এআই টুল','#cmd':'📋 কমান্ড ও প্রম্পট'};
+    var SL={'#stock':'📸 ছবি-ভিডিও বিক্রির সাইট','#tgwa':'💬 টেলিগ্রাম ও হোয়াটসঅ্যাপ টুল','#pages':'⭐ যাদের দেখে শিখবেন','#trend':'📈 ট্রেন্ড খোঁজার টুল','#play':'🧪 ফ্রি এআই প্লেগ্রাউন্ড','#api':'🔌 ফ্রি API','#apps':'📱 মোবাইল অ্যাপ','#auto':'⚙️ অটোমেশন রেসিপি','#learn':'🎓 ফ্রি শেখার জায়গা','#tools':'🤖 এআই টুল','#acct':'🛡️ আইডি-পেজ উদ্ধার','#phone':'📲 ফোনের লুকানো সেটিংস','#cmd':'📋 কমান্ড ও প্রম্পট'};
     var QID={'#stock':'dSq','#tgwa':'dTq','#pages':'dPq','#trend':'dNq','#play':'dYq','#api':'dXq','#apps':'dAq','#auto':'dRq','#learn':'dLq','#tools':'tq','#cmd':'q'};
     var IDX=null, idxLoading=false;
     function getIdx(){ if(IDX||idxLoading) return; idxLoading=true;
@@ -2021,7 +2091,8 @@ function start(OBJ){
       ['lib','img','more'].forEach(function(s){ kvGet(s).then(function(c){ if(c&&c.data&&c.data.length) ensure(s).then(run) }) }) }
     function toks(q){ return norm(q).replace(/[(),.;:!?'"\/|\-–—+&_#@]/g,' ').split(' ').filter(function(x){return x.length>0}) }
     function match(tm,h,nh){ var s=0; for(var i=0;i<tm.length;i++){ var x=' '+tm[i]; if(h.indexOf(x)<0) return -1; if(nh.indexOf(x)>=0) s+=2 } return s }
-    function go(sec,q){ location.hash=sec; setTimeout(function(){
+    function go(sec,q){ if(window.__gOpen&&window.__gOpen[sec]&&q!==gq.value.trim()){ location.hash=sec; setTimeout(function(){ window.__gOpen[sec](q) },80); return }
+      location.hash=sec; setTimeout(function(){
         if(sec==='#cmd'){ var a=document.querySelector('#seg [data-s="all"]'); if(a) a.click() }
         if(sec==='#stock'&&window.__stockTab) window.__stockTab('list');
         var i=document.getElementById(QID[sec]); if(!i) return; i.value=q; i.dispatchEvent(new Event('input',{bubbles:true})) },80) }
