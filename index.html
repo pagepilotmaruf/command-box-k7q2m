@@ -497,9 +497,57 @@ input,textarea,select{color:#050505}
 .kv{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:14.5px;margin-top:8px;line-height:1.45}
 .kv b{color:var(--muted);font-weight:700;white-space:nowrap}
 .lrn{margin:6px 0 0;padding-left:20px;font-size:14.5px;line-height:1.5}
+
+/* ---- smooth app feel (Dec 30) ---- */
+.sk{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0}
+.sk i{display:block;height:12px;border-radius:7px;margin:9px 0;background:linear-gradient(90deg,#e9ebee 25%,#f5f6f7 37%,#e9ebee 63%);background-size:400% 100%;animation:smsh 1.25s ease infinite}
+.sk i.h{height:17px;width:58%;margin-top:4px}.sk i.s{width:82%}.sk i.t{width:46%}.sk i.b{height:30px;width:34%;border-radius:10px;margin-bottom:2px}
+@keyframes smsh{0%{background-position:100% 50%}100%{background-position:0 50%}}
+.empty.skt{padding:10px 10px 2px;font-size:14px}
+@media (prefers-reduced-motion:no-preference){
+  button,.hcard,.hlaunch a,.hrow a,.tabs a,.chip,.erow,.gitem,.hmagic,.qcard,.pback,.hback,.nw,.gsec summary,.rcard summary,.sguide summary{transition:transform .14s ease,background-color .2s,color .2s}
+  button:not(.clr):not(.copy):not(:disabled):active,.hcard:active,.hrow a:active,.chip:active,.erow:active,.gitem:active,.pback:active,.hback:active{transform:scale(.95)}
+  .tabs a:active{transform:scale(.9)}
+  .hmagic:active,.qcard:active,.gsec summary:active,.rcard summary:active,.sguide summary:active{transform:scale(.985)}
+  .tabs a span{transition:transform .22s cubic-bezier(.34,1.56,.64,1)}
+  .tabs a.on span{transform:translateY(-2px) scale(1.14)}
+  .view.smin{animation:smin .26s cubic-bezier(.2,.8,.2,1)}
+  @keyframes smin{from{opacity:0;transform:translate(var(--smx,0px),var(--smy,10px))}to{opacity:1;transform:none}}
+}
+@media (prefers-reduced-motion:reduce){.sk i{animation:none}}
 </style>
 </head>
 <body>
+<div id="smSplash" aria-hidden="true"><style>
+#smSplash{position:fixed;inset:0;z-index:200;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;transition:opacity .3s ease,visibility .3s}
+#smSplash.out{opacity:0;visibility:hidden;pointer-events:none}
+#smSplash svg{width:104px;height:104px;filter:drop-shadow(0 10px 22px rgba(24,119,242,.35))}
+#smSplash b{font-size:26px;color:#050505;margin-top:6px}#smSplash b span{color:#1877f2}
+#smSplash small{font-size:14px;color:#65676b}
+#smSplash .smbar{width:120px;height:4px;border-radius:4px;background:#e4e6eb;overflow:hidden;margin-top:14px}
+#smSplash .smbar i{display:block;height:100%;width:40%;border-radius:4px;background:#1877f2}
+@media (prefers-reduced-motion:no-preference){
+#smSplash svg{animation:smpop .5s cubic-bezier(.34,1.56,.64,1) both}
+#smSplash b,#smSplash small{animation:smup .45s .12s ease both}
+#smSplash .smbar i{animation:smrun 1s ease-in-out infinite}
+#smSplash .cur{animation:smblink 1s steps(1) infinite}
+@keyframes smpop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+@keyframes smup{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
+@keyframes smrun{from{transform:translateX(-110%)}to{transform:translateX(260%)}}
+@keyframes smblink{50%{opacity:0}}}
+</style>
+<svg viewBox="0 0 120 120" role="img" aria-label="কমান্ড বক্স"><defs><linearGradient id="smg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2d8cff"/><stop offset="1" stop-color="#0a5bd6"/></linearGradient></defs>
+<rect x="4" y="4" width="112" height="112" rx="30" fill="url(#smg)"/>
+<path d="M28 42l14 10-14 10" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="50" y="64" font-family="system-ui,Arial,sans-serif" font-size="30" font-weight="800" fill="#fff">PM</text>
+<rect class="cur" x="28" y="78" width="30" height="7" rx="3.5" fill="#ffd400"/></svg>
+<b>কমান্ড <span>বক্স</span></b><small>Pagepilot Maruf</small><div class="smbar"><i></i></div></div>
+<script>
+window.SKH=function(n){var h='';for(var i=0;i<(n||4);i++)h+='<div class="sk" aria-hidden="true"><i class="h"></i><i class="s"></i><i class="t"></i><i class="b"></i></div>';return h};
+(function(){var s=document.getElementById('smSplash');try{if(sessionStorage.getItem('pm_splash')){s.parentNode.removeChild(s);return}sessionStorage.setItem('pm_splash','1')}catch(e){}
+window.__smHide=function(){if(!s||s.classList.contains('out'))return;s.classList.add('out');setTimeout(function(){if(s.parentNode)s.parentNode.removeChild(s)},400)};
+setTimeout(window.__smHide,3000)})();
+</script>
 <div class="gate" id="gate">
   <form class="gbox" id="gform" autocomplete="on">
     <img src="img/maruf.jpg" alt="Pagepilot Maruf">
@@ -1298,7 +1346,7 @@ function start(OBJ){
     }
     shownN=0; lastM=null; lastL=null; list.innerHTML='';
     var pend=pending(); pend.forEach(ensure);
-    if(!matches.length&&pend.length){ list.innerHTML='<div class="empty">⏳ কমান্ড আনা হচ্ছে…<br>প্রথমবার একটু সময় লাগে, তারপর নেট ছাড়াও খুলবে।</div>'; result.textContent=''; return }
+    if(!matches.length&&pend.length){ list.innerHTML='<div class="empty skt">⏳ কমান্ড আনা হচ্ছে…<br>প্রথমবার একটু সময় লাগে, তারপর নেট ছাড়াও খুলবে।</div>'+SKH(); result.textContent=''; return }
     if(!matches.length){
       list.innerHTML='<div class="empty">'+(state.mod==='fav'&&!terms.length?'এখনো কিছু প্রিয়তে রাখেননি।<br>যেকোনো কমান্ডের পাশের ☆ চাপুন।':'কিছু পাওয়া যায়নি।<br>অন্য শব্দে খুঁজুন, বা উপরে "সব" চাপুন।')+'</div>';
     } else {
@@ -1527,6 +1575,7 @@ function start(OBJ){
   function route(){
     var v=VIEWS[location.hash]||'vHome';
     ['vHome','vCmd','vRoad','vFix','vPlan','vKits','vBot','vTools','vGuide','vFree','vEarn','vProfile','vApps','vAuto','vLearn','vStock','vTgwa','vPages','vTrend','vPlay','vApi','vAcct','vPhone'].forEach(function(id){document.getElementById(id).hidden=(id!==v)});
+    if(window.__smV) window.__smV(v,NAVN);
     NAVN++; if(v==='vCmd') cmdPage();
     TR.sec('v:'+v.slice(1).toLowerCase()); if(v==='vProfile'&&window.__pfOpen) window.__pfOpen(); if(v==='vHome'&&window.__pfNudge) window.__pfNudge();
     if(v==='vTools'&&window.__toolsLoad) window.__toolsLoad();
@@ -1591,7 +1640,7 @@ function start(OBJ){
         if(j&&j.ok&&!j.same&&j.data){ kvSet('tools',{ver:j.ver,data:j.data}); setData(j.data) }
         else if(!(j&&j.ok)) fail(); },fail) }
     function load(){ if(TOOLS||loading) return; loading=true;
-      list.innerHTML='<div class="empty">⏳ টুলের তালিকা আনা হচ্ছে…<br>প্রথমবার একটু সময় লাগে, তারপর নেট ছাড়াও খুলবে।</div>';
+      list.innerHTML='<div class="empty skt">⏳ টুলের তালিকা আনা হচ্ছে…<br>প্রথমবার একটু সময় লাগে, তারপর নেট ছাড়াও খুলবে।</div>'+SKH();
       kvGet('tools').then(function(c){ if(c&&c.data&&c.data.length){ setData(c.data); fetchT(c.ver) } else fetchT('') }) }
     window.__toolsLoad=load; window.__toolsSet=setData;
     function drawCats(){ var cnt={}; TOOLS.forEach(function(t){(t.c||[]).forEach(function(c){cnt[c]=(cnt[c]||0)+1})});
@@ -1686,7 +1735,7 @@ function start(OBJ){
     function fetchG(ver){ fetch('guide.json',{cache:'no-cache'}).then(function(r){ if(!r.ok) throw 0; return r.json() }).then(function(d){
         if(d&&d.tabs&&d.ver!==ver){ kvSet('guide',d); G=d; render() } loading=false },fail) }
     function load(){ if(G||loading) return; loading=true;
-      list.innerHTML='<div class="empty">⏳ গাইড আনা হচ্ছে…</div>';
+      list.innerHTML='<div class="empty skt">⏳ গাইড আনা হচ্ছে…</div>'+SKH();
       kvGet('guide').then(function(c){ if(c&&c.tabs){ G=c; render(); fetchG(c.ver) } else fetchG('') },function(){ fetchG('') }) }
     window.__guideLoad=load;
     seg.addEventListener('click',function(ev){ var b=ev.target.closest('[data-g]'); if(!b) return; tab=b.getAttribute('data-g');
@@ -1725,7 +1774,7 @@ function start(OBJ){
       function fetchG(ver){ fetch(o.file,{cache:'no-cache'}).then(function(r){ if(!r.ok) throw 0; return r.json() }).then(function(d){
           if(d&&d.tabs&&d.ver!==ver){ kvSet(o.key,d); G=d; if(want) openItem(want); else render() } loading=false },fail) }
       function load(){ if(G||loading) return; loading=true;
-        list.innerHTML='<div class="empty">⏳ আনা হচ্ছে…</div>';
+        list.innerHTML='<div class="empty skt">⏳ আনা হচ্ছে…</div>'+SKH();
         kvGet(o.key).then(function(c){ if(c&&c.tabs){ G=c; if(want) openItem(want); else render(); fetchG(c.ver) } else fetchG('') },function(){ fetchG('') }) }
       seg.addEventListener('click',function(ev){ var b=ev.target.closest('[data-g]'); if(!b) return; tab=b.getAttribute('data-g');
         try{ sessionStorage.setItem('pm_'+o.key+'tab',tab) }catch(x){} render(); var st=seg.closest('.sticky'); if(st&&st.scrollIntoView) st.scrollIntoView({block:'start'}) });
@@ -1777,7 +1826,7 @@ function start(OBJ){
     function fetchR(ver){ fetch('resources.json',{cache:'no-cache'}).then(function(r){ if(!r.ok) throw 0; return r.json() }).then(function(d){
         if(d&&d.tabs&&d.ver!==ver){ kvSet('res',d); D=d; render() } loading=false },fail) }
     function load(){ if(D||loading) return; loading=true;
-      list.innerHTML='<div class="empty">⏳ তালিকা আনা হচ্ছে…</div>';
+      list.innerHTML='<div class="empty skt">⏳ তালিকা আনা হচ্ছে…</div>'+SKH();
       kvGet('res').then(function(c){ if(c&&c.tabs){ D=c; render(); fetchR(c.ver) } else fetchR('') },function(){ fetchR('') }) }
     window.__resLoad=load;
     seg.addEventListener('click',function(ev){ var b=ev.target.closest('[data-r]'); if(!b) return; tab=b.getAttribute('data-r');
@@ -1820,7 +1869,7 @@ function start(OBJ){
     function fetchE(ver){ fetch('earn.json',{cache:'no-cache'}).then(function(r){ if(!r.ok) throw 0; return r.json() }).then(function(d){
         if(d&&d.tabs&&d.ver!==ver){ kvSet('earn',d); D=d; render() } loading=false },fail) }
     function load(){ if(D||loading) return; loading=true;
-      list.innerHTML='<div class="empty">⏳ গাইড আনা হচ্ছে…</div>';
+      list.innerHTML='<div class="empty skt">⏳ গাইড আনা হচ্ছে…</div>'+SKH();
       kvGet('earn').then(function(c){ if(c&&c.tabs){ D=c; render(); fetchE(c.ver) } else fetchE('') },function(){ fetchE('') }) }
     window.__earnLoad=load;
     seg.addEventListener('click',function(ev){ var b=ev.target.closest('[data-e]'); if(b) setTab(b.getAttribute('data-e')) });
@@ -1852,7 +1901,7 @@ function start(OBJ){
       function fetchD(ver){ fetch(c.file,{cache:'no-cache'}).then(function(r){ if(!r.ok) throw 0; return r.json() }).then(function(d){
           if(d&&d.items&&d.ver!==ver){ kvSet(c.key,d); setData(d) } loading=false },fail) }
       function load(){ if(D||loading) return; loading=true;
-        list.innerHTML='<div class="empty">⏳ তালিকা আনা হচ্ছে…<br>প্রথমবার একটু সময় লাগে, তারপর নেট ছাড়াও খুলবে।</div>';
+        list.innerHTML='<div class="empty skt">⏳ তালিকা আনা হচ্ছে…<br>প্রথমবার একটু সময় লাগে, তারপর নেট ছাড়াও খুলবে।</div>'+SKH();
         kvGet(c.key).then(function(x){ if(x&&x.items&&x.items.length){ setData(x); fetchD(x.ver) } else fetchD('') },function(){ fetchD('') }) }
       function drawCats(){ var cnt={}; D.items.forEach(function(t){cnt[t.cat]=(cnt[t.cat]||0)+1});
         cats.innerHTML='<button class="chip'+(ST.cat==='all'?' on':'')+'" data-c="all" type="button">সব বিভাগ</button>'+
@@ -2671,6 +2720,45 @@ function start(OBJ){
   if('serviceWorker' in navigator && location.protocol==='https:'){
     window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(function(r){r.update&&r.update()}).catch(function(){})});
   }
+})();
+</script>
+<script>
+// ---- smooth app feel: page transition, swipe between bottom tabs, splash hide ----
+(function(){
+  var TABS=['vHome','vCmd','vRoad','vFix','vPlan','vKits','vBot'], prev=(document.querySelector('.view:not([hidden])')||{}).id||null, dir=0;
+  var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.__smV=function(v,n){
+    var el=document.getElementById(v); if(!el) return;
+    var a=TABS.indexOf(prev), b=TABS.indexOf(v), d=dir; dir=0;
+    if(!d&&a>-1&&b>-1&&a!==b) d=b>a?1:-1;
+    var same=(prev===v); prev=v;
+    if(!n||same||RM) return;
+    el.style.setProperty('--smx',(d?d*28:0)+'px'); el.style.setProperty('--smy',(d?0:10)+'px');
+    el.classList.remove('smin'); void el.offsetWidth; el.classList.add('smin');
+    setTimeout(function(){el.classList.remove('smin')},320);
+  };
+  function open(){ if(document.body.style.overflow==='hidden') return true;
+    var g=document.getElementById('gate'); if(g&&!g.classList.contains('hide')) return true;
+    var ss=document.querySelectorAll('.psheet,.fsheet'); for(var i=0;i<ss.length;i++) if(!ss[i].hidden) return true; return false }
+  function scrollX(t){ for(var el=t;el&&el!==document.body&&el.nodeType===1;el=el.parentNode){
+      var tg=el.tagName; if(tg==='INPUT'||tg==='TEXTAREA'||tg==='SELECT'||el.isContentEditable) return true;
+      if(el.scrollWidth>el.clientWidth+2){ var ox=getComputedStyle(el).overflowX; if(ox==='auto'||ox==='scroll') return true } }
+    return false }
+  var sx=0, sy=0, st=0, ok=false;
+  document.addEventListener('touchstart',function(e){ ok=false; if(e.touches.length!==1) return;
+    var t=e.touches[0]; sx=t.clientX; sy=t.clientY; st=Date.now();
+    if(sx<22||sx>innerWidth-22||open()||scrollX(e.target)) return; ok=true },{passive:true});
+  document.addEventListener('touchmove',function(e){ if(e.touches.length>1) ok=false },{passive:true});
+  document.addEventListener('touchend',function(e){ if(!ok) return; ok=false;
+    var t=e.changedTouches[0], dx=t.clientX-sx, dy=t.clientY-sy;
+    if(Math.abs(dx)<70||Math.abs(dx)<Math.abs(dy)*1.8||Date.now()-st>700) return;
+    var sel=window.getSelection&&String(window.getSelection()); if(sel) return;
+    var cur=document.querySelector('.view:not([hidden])'), i=cur?TABS.indexOf(cur.id):-1; if(i<0) return;
+    var j=i+(dx<0?1:-1); if(j<0||j>=TABS.length) return;
+    var a=document.querySelector('#tabs a[data-v="'+TABS[j]+'"]'); if(!a) return;
+    dir=dx<0?1:-1; a.click() },{passive:true});
+  var wait=Math.max(0,(RM?250:650)-(window.performance?performance.now():0));
+  setTimeout(function(){ if(window.__smHide) window.__smHide() },wait);
 })();
 </script>
 </body>
