@@ -1,0 +1,2 @@
+Extra Bangla fonts (baloo, anek, serif, galada, atma) are subsets of Baloo Da 2, Anek Bangla, Noto Serif Bengali, Galada and Atma from Google Fonts.
+Licensed under the SIL Open Font License 1.1: https://openfontlicense.org
