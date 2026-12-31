@@ -537,6 +537,33 @@ input,textarea,select{color:#050505}
   @keyframes smin{from{opacity:0;transform:translate(var(--smx,0px),var(--smy,10px))}to{opacity:1;transform:none}}
 }
 @media (prefers-reduced-motion:reduce){.sk i{animation:none}}
+
+/* ---- online income roadmap ---- */
+#iRoad .hsec{margin:18px 0 6px}
+.iaz{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--yellow);color:#fff;font-weight:700;margin-right:9px;flex:none}
+.iaz.ok{background:#1a7f37}
+#iRoad summary small{color:var(--muted);font-weight:400;font-size:13px}
+.ibody .row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
+.ibody .row a.ghost{text-decoration:none}
+.ipr{white-space:pre-wrap;overflow-wrap:anywhere;background:rgba(24,119,242,.07);border:1px dashed rgba(24,119,242,.45);border-radius:12px;padding:10px;font-size:14px;line-height:1.5;margin:4px 0 8px}
+.iprog{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:10px 0}
+.iprog span{display:block;height:8px;border-radius:8px;background:var(--line);margin-top:6px;overflow:hidden}
+.iprog i{display:block;height:100%;background:#1a7f37;width:0;transition:width .3s}
+.ibd{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:9px 12px;margin:7px 0;line-height:1.45}
+.ibd b{display:block}.ibd span{font-size:14.5px}
+/* ---- bottom bar with every icon (dock.js) ---- */
+.tabs .tstrip{flex:1;min-width:0;position:relative;display:flex;gap:2px;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.tabs .tstrip::-webkit-scrollbar{display:none}
+.tabs .tstrip a{flex:0 0 auto;min-width:60px;max-width:none;padding:4px 5px!important;white-space:nowrap;font-size:12px!important}
+.tabs .tstrip a.on span{transform:scale(1.06)}
+.tabs .tall{flex:0 0 auto;min-width:58px;margin-left:4px;font:inherit;font-size:13px;font-weight:700;line-height:1.3;color:#fff;background:var(--yellow);border:0;border-radius:12px;padding:4px 6px;cursor:pointer;box-shadow:-8px 0 10px rgba(255,255,255,.95)}
+.tabs .tall span{display:block;font-size:19px}
+.dsheet .pbox{display:flex;flex-direction:column;max-height:82vh;max-height:82dvh;padding:12px 12px 8px}
+.dhead{display:flex;align-items:center;justify-content:space-between}
+.dhead h3{margin:0 4px}
+.dhead .dx{font:inherit;font-size:28px;line-height:1;width:44px;height:44px;border:0;background:transparent;color:var(--muted);cursor:pointer}
+.dsheet .dgrid{overflow-y:auto;overscroll-behavior:contain;margin:6px 0 0;padding-bottom:6px}
+.dsheet .dgrid a.on{border-color:var(--yellow);background:rgba(24,119,242,.1);color:var(--yellow)}
 </style>
 </head>
 <body>
@@ -605,6 +632,14 @@ setTimeout(window.__smHide,3000)})();
   </section>
   <div class="hnotes" id="hNotes"></div>
   <a class="pfnudge" href="#profile" id="pfNudge">👤 <b>আমার পেজ প্রোফাইল</b><span>একবার পেজের নাম আর বিষয় লিখে রাখুন, প্রতিটা কমান্ডে নিজে বসে যাবে →</span></a>
+  <h2 class="hsec">🧭 নতুন: অনলাইন ইনকাম A থেকে Z</h2>
+  <div class="hlaunch" style="grid-template-columns:1fr">
+    <a href="#income" class="nw"><i>🧭</i>রোডম্যাপ আর ১০০০ উপায়</a>
+  </div>
+  <h2 class="hsec">🎬 নতুন: গল্প লিখলেই কার্টুন</h2>
+  <div class="hlaunch" style="grid-template-columns:1fr">
+    <a href="#toon" class="nw"><i>🎬</i>বাংলা কার্টুন মেকার</a>
+  </div>
   <h2 class="hsec">নতুন ৪টা ফ্রি টুল, ফোনেই চলে</h2>
   <div class="hlaunch" style="grid-template-columns:1fr 1fr">
     <a href="#thumb" class="nw"><i>🅱️</i>থাম্বনেইলে বাংলা লেখা</a>
@@ -740,6 +775,14 @@ setTimeout(window.__smHide,3000)})();
   </section>
   <div class="sticky"><div class="seg" id="acSeg"></div></div>
   <main id="acList"></main>
+  </div>
+
+  <div id="vToon" class="view" hidden>
+    <section class="hero">
+      <h1>বাংলা <span class="k">কার্টুন মেকার</span></h1>
+      <p>গল্প লিখুন, চরিত্র নিজে নড়বে আর কথা বলবে, ভিডিও সেভ করুন। পুরো ফ্রি, ফোনেই চলে।</p>
+    </section>
+    <div id="toonBox"></div>
   </div>
 
   <div id="vThumb" class="view" hidden>
@@ -892,6 +935,31 @@ setTimeout(window.__smHide,3000)})();
     <div class="result" id="dLres"></div>
   </div>
   <main id="dLList"></main>
+  </div>
+
+  <div id="vIncome" class="view" hidden>
+  <section class="hero">
+    <h1>🧭 <span class="k">অনলাইন ইনকাম</span><br>A থেকে Z</h1>
+    <p>কোথা থেকে শুরু করবেন, কী শিখবেন, প্রথম ক্রেতা কীভাবে পাবেন, টাকা কীভাবে আনবেন: ২৬ ধাপের রোডম্যাপ। সাথে ১০০০টা উপায়, প্রতিটায় কী করবেন, প্রথম নমুনা কাজ, ধাপ, কোথায় ক্রেতা আর কপি করার প্রম্পট।</p>
+    <div class="stats"><span class="stat"><b>২৬</b> ধাপ</span><span class="stat"><b>১০০০</b>টা উপায়</span><span class="stat"><b>৪০</b> বিভাগ</span></div>
+    <div class="tip">আয়ের কোনো গ্যারান্টি নেই। আয় নির্ভর করে দক্ষতা, সময় আর ক্রেতার ওপর। জুয়া, ক্রিপ্টো, নকল লাইক বা "টাকা জমা দিলে কাজ" ধরনের কিছু এখানে রাখা হয়নি।</div>
+  </section>
+  <div class="stabs" id="itabs"><button type="button" data-t="road" class="on">🗺️ A–Z রোডম্যাপ</button><button type="button" data-t="ways">💡 ১০০০ উপায়</button><button type="button" data-t="info">🛡️ টাকা ও প্রতারণা</button></div>
+  <div class="sguide" id="iRoad"></div>
+  <div class="sguide" id="iInfo" hidden></div>
+  <div class="dlist" id="dIWrap" hidden>
+  <div class="sticky">
+    <div class="search">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#1877f2" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="M16 16l5 5"/></svg>
+      <input id="dIq" type="search" inputmode="search" autocomplete="off" placeholder="উপায় খুঁজুন: রান্না, এডিটিং, লেখা, গ্রাম…" aria-label="খুঁজুন">
+      <button class="clr" id="dIclr" type="button" aria-label="মুছুন">×</button>
+    </div>
+    <div class="seg dseg" id="dIseg"><button type="button" data-f="all" class="on">সব</button><button type="button" data-f="mob">📱 ফোনেই হয়</button><button type="button" data-f="easy">নতুনদের সহজ</button><button type="button" data-f="fav">⭐ আমার বাছাই</button></div>
+    <div class="chips" id="dIcats"></div>
+    <div class="result" id="dIres"></div>
+  </div>
+  <main id="dIList"></main>
+  </div>
   </div>
 
   <div id="vStock" class="view" hidden>
@@ -1633,7 +1701,7 @@ function start(OBJ){
   var tabs=document.getElementById('tabs'); tabs.hidden=false;
   var VIEWS={'':'vHome','#home':'vHome','#cmd':'vCmd','#road':'vRoad','#fix':'vFix','#plan':'vPlan','#kits':'vKits','#bot':'vBot','#tools':'vTools','#guide':'vGuide','#free':'vFree','#earn':'vEarn','#profile':'vProfile','#apps':'vApps','#auto':'vAuto','#learn':'vLearn','#stock':'vStock','#tgwa':'vTgwa','#pages':'vPages','#trend':'vTrend','#play':'vPlay','#api':'vApi','#acct':'vAcct','#phone':'vPhone','#voice':'vVoice','#magic':'vCmd','#course':'vCmd','#lib':'vCmd','#img':'vCmd','#vid':'vCmd','#char':'vCmd','#skill':'vCmd'};
   var CP={'#magic':['magic','⭐ <span class="k">ম্যাজিক</span> কমান্ড','শুরুতেই এই ৭টা, একটা একটা করে কপি করে দিন।'],'#course':['course','📚 <span class="k">কোর্সের</span> কমান্ড','পাঠ ধরে সাজানো সব কমান্ড। এক চাপে কপি করুন।'],'#lib':['lib','✨ <span class="k">কমান্ড</span> লাইব্রেরি','হুক, স্ক্রিপ্ট, ভয়েস, SEO, ক্যাপশন, পেজ গ্রোথ, ক্লায়েন্টের কাজ।'],'#img':['img','🖼️ <span class="k">ছবির</span> প্রম্পট','নিজের ছবি বদলানো, থাম্বনেইল, লোগো, প্রোডাক্ট, উৎসব।'],'#vid':['vid','🎬 <span class="k">ভিডিও</span> প্রম্পট','প্রোডাক্ট অ্যাড, সিনেমাটিক, কার্টুন, রিলের বি-রোল।'],'#char':['char','🎭 <span class="k">একই কার্টুন</span> চরিত্র','চরিত্র শিট বানিয়ে পুরো গল্পে একই চরিত্র রাখুন।'],'#skill':['skill','🧩 <span class="k">Claude</span> স্কিল','রেডি স্কিল, ZIP নামিয়ে Claude-এ আপলোড করুন।']};
-  var LAB={'#thumb':'vThumb','#resize':'vResize','#srt':'vSrt','#n8n':'vN8n'}, LABV=Object.keys(LAB).map(function(k){VIEWS[k]=LAB[k];return LAB[k]});
+  var LAB={'#income':'vIncome','#toon':'vToon','#thumb':'vThumb','#resize':'vResize','#srt':'vSrt','#n8n':'vN8n'}, LABV=Object.keys(LAB).map(function(k){VIEWS[k]=LAB[k];return LAB[k]});
   var NAVN=0, cmdH=null, cmdP=null;
   function cmdPage(){ var vc=document.getElementById('vCmd'), cp=CP[location.hash], h1=vc.querySelector('.hero h1'), hp=vc.querySelector('.hero p');
     if(cmdH===null){ cmdH=h1.innerHTML; cmdP=hp.innerHTML }
@@ -1655,6 +1723,7 @@ function start(OBJ){
     if(v==='vGuide'&&window.__guideLoad) window.__guideLoad();
     if(v==='vFree'&&window.__resLoad) window.__resLoad();
     if(v==='vEarn'&&window.__earnLoad) window.__earnLoad();
+    if(v==='vIncome'&&window.__incomeLoad) window.__incomeLoad();
     if(v==='vApps'&&window.__appsLoad) window.__appsLoad();
     if(v==='vAuto'&&window.__autoLoad) window.__autoLoad();
     if(v==='vLearn'&&window.__learnLoad) window.__learnLoad();
@@ -2116,6 +2185,52 @@ function start(OBJ){
           (g?GS.map(function(s){ return (g[s[0]]||[]).length?'<h5>'+s[1]+'</h5><ol>'+li(g[s[0]])+'</ol>':'' }).join(''):steps(t))+
           (t.app==='yes'?'<p class="tm">📱 কন্ট্রিবিউটরদের জন্য অফিসিয়াল অ্যাপ আছে।</p>':'')+warn(t)+'</div></article>' } });
 
+    // ---- online income: A-Z roadmap + 1000 ways
+    var ILV={1:['নতুনদের সহজ','pf'],2:['একটু শেখা লাগে','pt'],3:['দক্ষতা লাগে','pp']}, IBD={g:'✅',y:'🟡',r:'❌'}, incD=null;
+    function jget(k){ try{ return JSON.parse(ls(k)||'{}')||{} }catch(x){ return {} } }
+    var iFav=jget('pm_inc_fav'), iDone=jget('pm_inc_done');
+    function iFill(s,t){ return String(s).replace(/\{([ndg])\}/g,function(m,k){return t[k]}) }
+    function iPr(txt,lbl){ return '<h5>🤖 কপি করার প্রম্পট</h5><div class="ipr">'+e(txt)+'</div><button class="copy icp" type="button">📋 '+lbl+'</button>' }
+    function iTab(t){ document.querySelectorAll('#itabs button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-t')===t)});
+      document.getElementById('iRoad').hidden=t!=='road'; document.getElementById('iInfo').hidden=t!=='info'; document.getElementById('dIWrap').hidden=t!=='ways' }
+    function iGo(t){ iTab(t); var b=document.getElementById('itabs'); if(b.scrollIntoView) b.scrollIntoView({block:'start'}) }
+    function iProg(){ var n=incD.road.filter(function(r){return iDone[r.a]}).length, b=document.getElementById('iProg'); if(b){ b.querySelector('b').textContent=bn(n)+' / '+bn(26)+' ধাপ শেষ'; b.querySelector('i').style.width=(n/26*100)+'%' } }
+    function iDraw(){ var ph='', nx=null, GO={ways:'💡 ১০০০ উপায় দেখুন',info:'🏦 টাকা আনার তথ্য দেখুন',scam:'🚩 প্রতারণা চিনুন'};
+      incD.road.forEach(function(r){ if(!nx&&!iDone[r.a]) nx=r.a });
+      document.getElementById('iRoad').innerHTML='<div class="iprog" id="iProg"><b></b><span><i></i></span></div>'+incD.road.map(function(r){
+        var h=r.ph!==ph?'<h2 class="hsec">'+e(ph=r.ph)+'</h2>':'', to=r.to==='bd'?'info':r.to;
+        return h+'<details'+(r.a===nx?' open':'')+'><summary><span class="iaz'+(iDone[r.a]?' ok':'')+'">'+(iDone[r.a]?'✓':r.a)+'</span>'+e(r.t)+' <small>'+e(r.w)+'</small></summary><div class="ibody"><p>🎯 '+e(r.goal)+'</p><ol>'+li(r.s)+'</ol><p>✅ <b>শেষে হাতে থাকবে:</b> '+e(r.out)+'</p>'+
+          (r.p?iPr(r.p,'প্রম্পট কপি করুন'):'')+'<div class="row">'+(to?(to.charAt(0)==='#'?'<a class="ghost" href="'+e(to)+'">এই অংশটা খুলুন →</a>':'<button class="ghost" type="button" data-it="'+e(to)+'">'+GO[to]+'</button>'):'')+
+          '<button class="ghost" type="button" data-id="'+r.a+'">'+(iDone[r.a]?'↩️ শেষ হয়নি':'✓ এই ধাপ শেষ')+'</button></div></div></details>' }).join('');
+      iProg() }
+    function iInfoDraw(){ document.getElementById('iInfo').innerHTML='<h2 class="hsec">🇧🇩 বাংলাদেশ থেকে কোনটা চলে</h2>'+incD.bd.map(function(b){ return '<div class="ibd"><b>'+IBD[b[0]]+' '+e(b[1])+'</b><span>'+e(b[2])+'</span></div>' }).join('')+
+      '<p class="tm">✅ চলে · 🟡 আগে দেখে নিন · ❌ বাংলাদেশ থেকে চলে না। '+e(incD.checked)+' তারিখে মেলানো, নিয়ম বদলাতে পারে।</p><h2 class="hsec" id="iScam">🚩 প্রতারণা চিনুন</h2>'+
+      incD.scam.map(function(s,i){ return '<details'+(i===0?' open':'')+'><summary>'+e(s[0])+'</summary><ul>'+li(s[1])+'</ul></details>' }).join('')+
+      '<p class="tm">সূত্র: '+incD.src.map(function(s){ return '<a href="'+e(s[1])+'" target="_blank" rel="noopener noreferrer">'+e(s[0])+'</a>' }).join(' · ')+'</p>' }
+    document.getElementById('itabs').addEventListener('click',function(ev){ var b=ev.target.closest('[data-t]'); if(b) iGo(b.getAttribute('data-t')) });
+    document.getElementById('vIncome').addEventListener('click',function(ev){ var b;
+      if(b=ev.target.closest('.icp')){ copyText(b.previousElementSibling.textContent).then(function(){showToast('কপি হয়েছে ✓ এবার এআই-তে পেস্ট করুন')},function(){showToast('কপি হলো না, লেখাটা চেপে ধরে কপি করুন')}); return }
+      if(b=ev.target.closest('[data-it]')){ var t=b.getAttribute('data-it'); iGo(t==='scam'?'info':t); if(t==='scam') document.getElementById('iScam').scrollIntoView({block:'start'}); return }
+      if(b=ev.target.closest('[data-id]')){ var a=b.getAttribute('data-id'); if(iDone[a]) delete iDone[a]; else iDone[a]=1; ls('pm_inc_done',JSON.stringify(iDone)); iDraw();
+        var op=document.querySelector('#iRoad details[open]'); if(op) op.scrollIntoView({block:'center'}); return }
+      if(b=ev.target.closest('[data-if]')){ var k=b.getAttribute('data-if'); if(iFav[k]) delete iFav[k]; else iFav[k]=1; ls('pm_inc_fav',JSON.stringify(iFav));
+        b.textContent=iFav[k]?'⭐ বাছাই করা':'☆ বাছাই করুন'; showToast(iFav[k]?'"আমার বাছাই"-এ রাখা হলো ⭐':'বাছাই থেকে সরানো হলো') } });
+    window.__incTab=iTab;
+    make({p:'dI',hash:'#income',w:'__incomeLoad',file:'income.json',key:'income',unit:'টা উপায়',onData:function(d){ incD=d; iDraw(); iInfoDraw() },
+      none:'অন্যভাবে লিখে দেখুন, যেমন "রান্না", "ভিডিও", "লেখা"। "আমার বাছাই" খালি থাকলে কার্ডে ☆ চাপুন।',
+      stop:{'উপায়':1,'উপায়':1,'আয়':1,'আয়':1,'ইনকাম':1,'income':1,'অনলাইন':1,'online':1},
+      hay:function(t){ return t.d+' '+t.g+' '+t.pl.map(function(p){return incD.plat[p].n}).join(' ')+' '+incD.types[incD.meta[t.cat].t].l },
+      f:function(t,f){ if(f==='mob') return t.m==='m'; if(f==='easy') return t.l===1; if(f==='fav') return !!iFav[t.id]; return true },
+      card:function(t,cx){ var M=incD.meta[t.cat], T=incD.types[M.t], lv=ILV[t.l];
+        return '<article class="tcard"><div class="th"><b>'+bn(t.id)+'. '+e(t.n)+'</b></div>'+
+          '<div class="dsub"><span class="tb '+lv[1]+'">'+lv[0]+'</span><span class="tb os">'+(t.m==='m'?'📱 ফোনেই হয়':'💻 কম্পিউটার সুবিধা')+'</span><span class="tb gd">'+e(T.l)+'</span></div>'+
+          '<div class="td">'+e(t.d)+'।</div><div class="tm">'+catl(cx)+'</div>'+
+          '<div class="kv"><b>🧪 প্রথম কাজ</b><span>'+e(t.g)+'</span><b>🛒 কোথায়</b><span>'+e(t.pl.map(function(p){return incD.plat[p].n}).join(', '))+'</span></div>'+
+          '<div class="row">'+dxb('পুরো নিয়ম')+'<button class="ghost" type="button" data-if="'+t.id+'">'+(iFav[t.id]?'⭐ বাছাই করা':'☆ বাছাই করুন')+'</button></div>'+
+          '<div class="dx" hidden><h5>🪜 ধাপে ধাপে</h5><ol>'+li(T.s.map(function(s){return iFill(s,t)}))+'</ol><h5>🎯 এই কাজের কৌশল</h5><ul>'+li(M.how)+'</ul>'+
+          '<h5>🛒 কোথায় শুরু করবেন</h5><ul>'+t.pl.map(function(p){ var x=incD.plat[p], u=safeU(x.u); return '<li>'+(x.bd==='y'?'🟡 ':'')+(u?'<a href="'+e(u)+'" target="_blank" rel="noopener noreferrer">'+e(x.n)+'</a>':'<b>'+e(x.n)+'</b>')+': '+e(x.w)+(x.to?' <a href="'+e(x.to)+'">অংশটা খুলুন</a>':'')+'</li>' }).join('')+'</ul>'+
+          '<h5>💵 টাকা আসে কীভাবে</h5><p>'+e(T.pay)+'</p>'+iPr(iFill(T.p,t),'প্রম্পট কপি করুন')+'<div class="dwarn">⚠️ '+e(M.w)+'</div></div></article>' } });
+
     // ---- telegram + whatsapp
     var HOW={bot:'✈️ টেলিগ্রামের ভেতরে বট',app:'📱 অ্যাপ',web:'🌐 ওয়েবসাইট',api:'🔌 API প্ল্যাটফর্ম'};
     make({p:'dT',hash:'#tgwa',w:'__tgwaLoad',file:'tgwa.json',key:'tgwa',unit:'টা টুল',
@@ -2200,9 +2315,10 @@ function start(OBJ){
       ['#road','🗺️','৩০ দিনের রোডম্যাপ','roadmap রোডম্যাপ প্ল্যান'],['#kits','🎞️','ভিডিও কিট','video kit কিট'],['#fix','🛠️','সমস্যার সমাধান','problem fix সমস্যা সমাধান এরর'],
       ['#voice','🎙️','ভয়েস রেকর্ডার','voice record recorder ভয়েস রেকর্ড অডিও মাইক স্ক্রিপ্ট'],['#plan','📅','পোস্ট প্ল্যানার','planner প্ল্যানার শিডিউল'],['#bot','💬','সাপোর্ট চ্যাট','support সাপোর্ট প্রশ্ন'],['#profile','👤','আমার পেজ প্রোফাইল','profile প্রোফাইল']];
     SECS.push(['#thumb','🅱️','থাম্বনেইলে বাংলা লেখা','thumbnail text থাম্বনেইল লেখা ফন্ট ছবি এডিট'],['#resize','🗂️','একসাথে অনেক ছবির মাপ','resize crop size compress ছবি মাপ সাইজ ছোট কাটা mb'],['#srt','📝','সাবটাইটেল ঠিক করা','srt subtitle caption vtt সাবটাইটেল ক্যাপশন'],['#n8n','🔗','রেডি n8n ফাইল','n8n workflow automation অটোমেশন ওয়ার্কফ্লো অটো পোস্ট']);
+    SECS.push(['#income','🧭','অনলাইন ইনকাম A থেকে Z','online income earn roadmap ইনকাম আয় রোডম্যাপ উপায় ১০০০ 1000 ফ্রিল্যান্সিং freelancing টাকা প্রতারণা ব্যবসা'],['#toon','🎬','বাংলা কার্টুন মেকার','cartoon animation toon কার্টুন এনিমেশন অ্যানিমেশন গল্প ভিডিও চরিত্র মোশন remotion'],['#thumb','🅱️','থাম্বনেইলে বাংলা লেখা','thumbnail text থাম্বনেইল লেখা ফন্ট ছবি এডিট'],['#resize','🗂️','একসাথে অনেক ছবির মাপ','resize crop size compress ছবি মাপ সাইজ ছোট কাটা mb'],['#srt','📝','সাবটাইটেল ঠিক করা','srt subtitle caption vtt সাবটাইটেল ক্যাপশন'],['#n8n','🔗','রেডি n8n ফাইল','n8n workflow automation অটোমেশন ওয়ার্কফ্লো অটো পোস্ট']);
     SECS.forEach(function(s){ s.h=W(s[2]+' '+s[3]) });
-    var SL={'#stock':'📸 ছবি-ভিডিও বিক্রির সাইট','#tgwa':'💬 টেলিগ্রাম ও হোয়াটসঅ্যাপ টুল','#pages':'⭐ যাদের দেখে শিখবেন','#trend':'📈 ট্রেন্ড খোঁজার টুল','#play':'🧪 ফ্রি এআই প্লেগ্রাউন্ড','#api':'🔌 ফ্রি API','#apps':'📱 মোবাইল অ্যাপ','#auto':'⚙️ অটোমেশন রেসিপি','#learn':'🎓 ফ্রি শেখার জায়গা','#tools':'🤖 এআই টুল','#acct':'🛡️ আইডি-পেজ উদ্ধার','#phone':'📲 ফোনের লুকানো সেটিংস','#cmd':'📋 কমান্ড ও প্রম্পট'};
-    var QID={'#stock':'dSq','#tgwa':'dTq','#pages':'dPq','#trend':'dNq','#play':'dYq','#api':'dXq','#apps':'dAq','#auto':'dRq','#learn':'dLq','#tools':'tq','#cmd':'q'};
+    var SL={'#income':'🧭 অনলাইন ইনকামের উপায়','#stock':'📸 ছবি-ভিডিও বিক্রির সাইট','#tgwa':'💬 টেলিগ্রাম ও হোয়াটসঅ্যাপ টুল','#pages':'⭐ যাদের দেখে শিখবেন','#trend':'📈 ট্রেন্ড খোঁজার টুল','#play':'🧪 ফ্রি এআই প্লেগ্রাউন্ড','#api':'🔌 ফ্রি API','#apps':'📱 মোবাইল অ্যাপ','#auto':'⚙️ অটোমেশন রেসিপি','#learn':'🎓 ফ্রি শেখার জায়গা','#tools':'🤖 এআই টুল','#acct':'🛡️ আইডি-পেজ উদ্ধার','#phone':'📲 ফোনের লুকানো সেটিংস','#cmd':'📋 কমান্ড ও প্রম্পট'};
+    var QID={'#income':'dIq','#stock':'dSq','#tgwa':'dTq','#pages':'dPq','#trend':'dNq','#play':'dYq','#api':'dXq','#apps':'dAq','#auto':'dRq','#learn':'dLq','#tools':'tq','#cmd':'q'};
     var IDX=null, idxLoading=false;
     function getIdx(){ if(IDX||idxLoading) return; idxLoading=true;
       function f(ver){ fetch('search.json',{cache:'no-cache'}).then(function(r){ if(!r.ok) throw 0; return r.json() }).then(function(d){ if(d&&d.items&&d.ver!==ver){ kvSet('gsearch',d); setIdx(d) } idxLoading=false },function(){ idxLoading=false }) }
@@ -2219,6 +2335,7 @@ function start(OBJ){
     function go(sec,q){ if(window.__gOpen&&window.__gOpen[sec]&&q!==gq.value.trim()){ location.hash=sec; setTimeout(function(){ window.__gOpen[sec](q) },80); return }
       location.hash=sec; setTimeout(function(){
         if(sec==='#cmd'){ var a=document.querySelector('#seg [data-s="all"]'); if(a) a.click() }
+        if(sec==='#income'&&window.__incTab) window.__incTab('ways');
         if(sec==='#stock'&&window.__stockTab) window.__stockTab('list');
         var i=document.getElementById(QID[sec]); if(!i) return; i.value=q; i.dispatchEvent(new Event('input',{bubbles:true})) },80) }
     var CUR={};
@@ -2799,6 +2916,9 @@ function start(OBJ){
 })();
 </script>
 <script src="lab.js"></script>
+<script src="toon.js"></script>
+<script src="dock.js"></script>
+<script src="premium.js"></script>
 <script>
 // ---- smooth app feel: page transition, swipe between bottom tabs, splash hide ----
 (function(){

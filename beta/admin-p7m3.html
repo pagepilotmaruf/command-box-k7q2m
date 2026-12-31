@@ -378,7 +378,13 @@ $('addMany').addEventListener('submit',function(e){
 });
 
 // ---- list
-var ALL=[];
+var ALL=[], PREM=null;   // PREM: premium lock per student id (no row = locked, no code made yet)
+function premMsg(s,c){return 'আসসালামু আলাইকুম '+s.name+',\nঅ্যাপের প্রিমিয়াম টুল খোলার কোড: '+c+'\n\nঅ্যাপে তালা দেওয়া যেকোনো টুলে ঢুকে কোডটা লিখে "তালা খুলুন" চাপুন। একবার লিখলেই সব প্রিমিয়াম টুল খুলে যাবে।\n'+APP}
+function premHTML(s){ if(!PREM) return ''; var p=PREM[s.id];
+  if(p&&p.open) return '<div class="code">প্রিমিয়াম: 🔓 খোলা<span class="row2"><button class="btn g s" data-act="plock">আবার লক করুন</button></span></div>';
+  return '<div class="code">প্রিমিয়াম: 🔒 লক'+(p?' · কোড: <b>'+esc(p.code)+'</b>':'')+'<span class="row2">'+
+    (p?'<button class="btn grn s" type="button" data-copy="'+esc(premMsg(s,p.code))+'">মেসেজ কপি</button><a class="btn g s" style="text-decoration:none" target="_blank" rel="noopener" href="'+esc('https://wa.me/'+s.phone.replace(/^0/,'880')+'?text='+encodeURIComponent(premMsg(s,p.code)))+'">WhatsApp</a>'
+      :'<button class="btn grn s" data-act="pcode">খোলার কোড বানান</button>')+'<button class="btn g s" data-act="popen">কোড ছাড়াই খুলুন</button></span></div>' }
 function ago(t){if(!t)return 'এখনো খোলেনি';var d=(Date.now()-new Date(t).getTime())/60000;
   if(d<60)return bn(Math.max(1,Math.round(d)))+' মিনিট আগে খুলেছে'; d/=60; if(d<24)return bn(Math.round(d))+' ঘণ্টা আগে খুলেছে'; return bn(Math.round(d/24))+' দিন আগে খুলেছে'}
 
@@ -438,6 +444,7 @@ function renderRoads(){
 $('rfil').addEventListener('click',function(e){var b=e.target.closest('[data-rf]');if(!b)return;rf=b.getAttribute('data-rf');renderRoads()});
 function load(){
   rpc('cb_admin_list',{p_token:tok()}).then(function(j){ALL=j.students||[];render()},function(){});
+  rpc('cb_admin_premium',{p_token:tok()}).then(function(j){PREM={};(j.rows||[]).forEach(function(x){PREM[x.id]=x});render()},function(){});
   loadRoads();
 }
 function render(){
@@ -454,6 +461,7 @@ function render(){
       (s.code ? '<div class="code">লগইন কোড: <b>'+esc(s.code)+'</b><span class="row2"><button class="btn grn s" type="button" data-copy="'+esc(msgFor(s))+'">মেসেজ কপি</button>'+
         '<a class="btn g s" style="text-decoration:none" target="_blank" rel="noopener" href="'+esc(waLink(s))+'">WhatsApp</a></span></div>'
        : '<div class="code muted">কোডটা দেখা যাচ্ছে না। "নতুন কোড" চাপলে নতুন কোড এখানে দেখাবে।</div>')+
+      premHTML(s)+
       '<div class="acts"><button class="btn g s" data-act="code">নতুন কোড</button><button class="btn g s" data-act="reset">ফোন রিসেট</button><button class="btn g s" data-act="hist">লগইন ইতিহাস</button>'+
       '<button class="btn red s" data-act="del">মুছুন</button></div><div class="out"></div></div>';
   }).join('');
@@ -465,6 +473,10 @@ $('list').addEventListener('click',function(e){
   if(act==='toggle'){
     b.disabled=true;
     rpc('cb_admin_set_active',{p_token:tok(),p_id:id,p_active:!s.active}).then(function(){s.active=!s.active;render();toast(s.active?s.name+' চালু হলো':s.name+' বন্ধ হলো')},function(){b.disabled=false;toast('হয়নি, আবার চাপুন')});
+  } else if(act==='pcode'||act==='popen'||act==='plock'){
+    if(act==='plock'&&!confirm(s.name+'-এর প্রিমিয়াম টুল আবার লক করবেন?'))return;
+    b.disabled=true;
+    rpc('cb_admin_premium_set',{p_token:tok(),p_id:id,p_open:act==='popen'}).then(function(j){if(!j.ok)throw 0;PREM[id]=j;render();toast(j.open?s.name+': প্রিমিয়াম খুলে গেছে':act==='plock'?s.name+': লক হলো':'কোড: '+j.code)}).catch(function(){b.disabled=false;toast('হয়নি, আবার চাপুন')});
   } else if(act==='code'){
     if(!confirm(s.name+'-এর নতুন কোড বানাবেন? পুরনো কোড আর চলবে না, তার ফোনগুলো থেকেও লগআউট হবে।'))return;
     rpc('cb_admin_new_code',{p_token:tok(),p_id:id}).then(function(j){if(j.ok){s.code=j.code;s.devices=0;render();toast('নতুন কোড: '+j.code)}},function(){toast('হয়নি, আবার চাপুন')});
@@ -614,7 +626,7 @@ $('list').addEventListener('click',function(e){ var b=e.target.closest('[data-ac
 var SECL={'v:home':'🏠 হোম (অ্যাপ খোলা)','v:cmd':'📋 কমান্ড পাতা','v:tools':'🤖 এআই টুল','v:voice':'🎙️ ভয়েস রেকর্ডার','v:guide':'📘 পেজ ও চ্যানেল গাইড','v:free':'🎵 ফ্রি মিউজিক ও ভিডিও','v:earn':'💰 আয়ের সব পথ','v:road':'🗺️ ৩০ দিনের রোডম্যাপ','v:fix':'🛠️ সমস্যার সমাধান','v:plan':'📅 পোস্ট প্ল্যানার','v:bot':'💬 সাপোর্ট চ্যাট','v:kits':'🎞️ ভিডিও কিট','v:profile':'👤 আমার পেজ প্রোফাইল',
   'c:all':'কমান্ড: সব','c:course':'কমান্ড: কোর্স','c:lib':'কমান্ড: লাইব্রেরি','c:img':'কমান্ড: ছবির প্রম্পট','c:vid':'কমান্ড: ভিডিও প্রম্পট','c:skill':'কমান্ড: স্কিল','c:fav':'কমান্ড: প্রিয়',
   'h:magic':'হোম বোতাম: ম্যাজিক কমান্ড','h:course':'হোম বোতাম: কোর্সের কমান্ড','h:lib':'হোম বোতাম: লাইব্রেরি','h:img':'হোম বোতাম: ছবির প্রম্পট','h:vid':'হোম বোতাম: ভিডিও প্রম্পট','h:char':'হোম বোতাম: কার্টুন চরিত্র','h:skill':'হোম বোতাম: স্কিল'};
-SECL['v:thumb']='🅱️ থাম্বনেইলে বাংলা লেখা'; SECL['v:resize']='🗂️ অনেক ছবির মাপ'; SECL['v:srt']='📝 সাবটাইটেল ঠিক করা'; SECL['v:n8n']='🔗 রেডি n8n ফাইল';
+SECL['v:income']='🧭 অনলাইন ইনকাম'; SECL['v:toon']='🎬 কার্টুন মেকার'; SECL['v:thumb']='🅱️ থাম্বনেইলে বাংলা লেখা'; SECL['v:resize']='🗂️ অনেক ছবির মাপ'; SECL['v:srt']='📝 সাবটাইটেল ঠিক করা'; SECL['v:n8n']='🔗 রেডি n8n ফাইল';
 function secName(k){return SECL[k]||k}
 var UD=30;
 $('uDays').addEventListener('click',function(e){var b=e.target.closest('[data-d]');if(!b)return;UD=+b.getAttribute('data-d');[].forEach.call($('uDays').querySelectorAll('button'),function(x){x.classList.toggle('on',x===b)});loadUse()});
