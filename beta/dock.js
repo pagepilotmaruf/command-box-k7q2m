@@ -2,7 +2,7 @@
 // The list is read from the home page icons, so a new icon added there shows up here by itself.
 (function(){
   var nav=document.getElementById('tabs'), home=document.getElementById('vHome'); if(!nav||!home) return;
-  var SHORT={'#toon':'কার্টুন','#thumb':'থাম্বনেইল','#resize':'ছবির মাপ','#srt':'সাবটাইটেল','#n8n':'n8n ফাইল','#profile':'প্রোফাইল','#magic':'ম্যাজিক','#course':'কোর্স','#lib':'লাইব্রেরি','#img':'ছবি','#vid':'ভিডিও','#char':'চরিত্র','#skill':'স্কিল','#tools':'এআই টুল','#guide':'পেজ গাইড','#free':'মিউজিক','#earn':'আয়','#apps':'অ্যাপ','#auto':'অটোমেশন','#learn':'শেখা','#stock':'ছবি বিক্রি','#tgwa':'টেলিগ্রাম','#pages':'সেরা পেজ','#trend':'ট্রেন্ড','#play':'এআই ট্রাই','#api':'ফ্রি API','#acct':'আইডি উদ্ধার','#phone':'ফোন সেটিং'};
+  var SHORT={'#income':'১০০০ উপায়','#toon':'কার্টুন','#thumb':'থাম্বনেইল','#resize':'ছবির মাপ','#srt':'সাবটাইটেল','#n8n':'n8n ফাইল','#profile':'প্রোফাইল','#magic':'ম্যাজিক','#course':'কোর্স','#lib':'লাইব্রেরি','#img':'ছবি','#vid':'ভিডিও','#char':'চরিত্র','#skill':'স্কিল','#tools':'এআই টুল','#guide':'পেজ গাইড','#free':'মিউজিক','#earn':'আয়','#apps':'অ্যাপ','#auto':'অটোমেশন','#learn':'শেখা','#stock':'ছবি বিক্রি','#tgwa':'টেলিগ্রাম','#pages':'সেরা পেজ','#trend':'ট্রেন্ড','#play':'এআই ট্রাই','#api':'ফ্রি API','#acct':'আইডি উদ্ধার','#phone':'ফোন সেটিং'};
   var strip=document.createElement('div'); strip.className='tstrip';
   while(nav.firstChild) strip.appendChild(nav.firstChild);
   var seen={}, all=[];
