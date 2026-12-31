@@ -5,6 +5,7 @@ const FILES = ['./','index.html','manifest.webmanifest','fonts/hind-siliguri-bol
 FILES.push('lab.js','n8n.json');
 FILES.push('dock.js','premium.js','retention.js');
 FILES.push('toon.js','snd/click.mp3','snd/impact.mp3','snd/boom.mp3','snd/ding.mp3','snd/whoosh.mp3','snd/cash.mp3','snd/cam.mp3');
+FILES.push('voice.js');
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, {cache: 'reload'})))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
