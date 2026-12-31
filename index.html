@@ -319,6 +319,28 @@ footer img{width:28px;height:28px;border-radius:50%;border:2px solid var(--yello
 .bform label{display:flex;gap:8px;align-items:center;font-size:14.5px;margin:10px 0}
 .bform input[type=checkbox]{width:20px;height:20px;accent-color:#1877f2}
 
+/* ---- voice recorder ---- */
+.vcp{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0}
+.vcp .two,.vcp .wide{margin-top:10px}
+.vcp .two .copy,.vcp .two .ghost{width:100%;padding-left:6px;padding-right:6px}
+.vcp button:disabled{opacity:.45;box-shadow:none}
+.vcs{scroll-margin-top:10px}.vcs.on{border:2px solid var(--red)}
+.vcl{display:block;margin-bottom:6px}
+#vcText{width:100%;font:inherit;font-size:16px;color:var(--text);background:var(--panel2);border:2px solid rgba(24,119,242,.4);border-radius:12px;padding:10px 12px;outline:none;resize:vertical}
+#vcText:focus{border-color:var(--yellow)}
+.vch{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--muted)}
+.vcr{color:var(--red)}
+.vct{font-size:22px;line-height:1.55;margin:10px 0 4px;overflow-wrap:anywhere}
+.vcm{height:8px;background:var(--bg1);border-radius:99px;overflow:hidden;margin-top:10px}
+.vcm i{display:block;height:100%;width:0;background:var(--green)}
+.vcq,.vcerr{font-size:14px;color:#a3132b;margin:8px 0 0}.vcerr{padding:0 4px}
+.vcrow{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:8px;align-items:center;width:100%;min-height:46px;text-align:left;font:inherit;font-size:15px;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin:6px 0;cursor:pointer}
+.vcrow b{color:var(--muted)}.vcrow span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vcrow em{font-style:normal;font-size:13px;color:var(--muted)}.vcrow.ok em{color:#1a7f37}
+.vcrow.on{border-color:var(--yellow);box-shadow:inset 0 0 0 1px var(--yellow)}
+.vck{display:flex;gap:10px;align-items:center;font-size:14.5px;margin-top:10px}.vck input{width:22px;height:22px;flex:none}
+#vcAll{width:100%;margin-top:12px}.vcd{justify-content:center}.vcb{margin:4px 0 20px}
+
 /* ---- video kits ---- */
 .tabs a{font-size:12.5px}
 .kitsteps{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:4px 14px;margin:10px 0}
@@ -628,6 +650,7 @@ setTimeout(window.__smHide,3000)})();
   <h2 class="hsec">সব অংশ, এক চাপে</h2>
   <div class="hlaunch" id="hlaunch">
     <a href="#profile" class="nw"><i>👤</i>আমার পেজ প্রোফাইল</a>
+    <a href="#voice" class="nw"><i>🎙️</i>ভয়েস রেকর্ডার</a>
     <a href="#magic"><i>⭐</i>ম্যাজিক কমান্ড</a>
     <a href="#course"><i>📚</i>কোর্সের কমান্ড</a>
     <a href="#lib"><i>✨</i>কমান্ড লাইব্রেরি</a>
@@ -657,6 +680,7 @@ setTimeout(window.__smHide,3000)})();
     <a href="#bot"><i>💬</i>সাপোর্ট চ্যাট</a>
   </div>
   <a class="hmagic" href="#magic">⭐ <b>শুরুতেই ৭টা ম্যাজিক কমান্ড</b><span>Muse চালানোর জন্য, ১ থেকে ৭ একটা একটা করে →</span></a>
+  <a class="hmagic hguide" href="#voice">🎙️ <b>নতুন: ভয়েস রেকর্ডার</b><span>স্ক্রিপ্ট দেখে লাইন ধরে রেকর্ড, খারাপ লাইন শুধু সেটাই আবার, শেষে এক ফাইল →</span></a>
   <a class="hmagic hacct" href="#acct">🛡️ <b>নতুন: আইডি বা পেজ হ্যাক, ডিজেবল, লক হলে কী করবেন</b><span>ফেসবুক, ইনস্টাগ্রাম, ইউটিউব, হোয়াটসঅ্যাপ, জিমেইল: ধাপে ধাপে উদ্ধার, আর আগে থেকে কীভাবে নিরাপদ রাখবেন →</span></a>
   <a class="hmagic hguide" href="#phone">📲 <b>নতুন: ফোনের লুকানো সেটিংস</b><span>Android আর iPhone-এ ভালো ভিডিও রেকর্ড, সাউন্ডসহ স্ক্রিন রেকর্ড, বাংলা কিবোর্ড, ফোন ঝটপট করার সেটিং →</span></a>
   <a class="hmagic htools" href="#tools">🤖 <b>নতুন: ৬২৯টা এআই টুল এক জায়গায়</b><span>কাজ লিখে খুঁজুন: ভিডিও, ছবি, ভয়েস, সাবটাইটেল, ওয়েবসাইট। ১০০টায় ধাপে ধাপে পুরো গাইড →</span></a>
@@ -1093,6 +1117,14 @@ setTimeout(window.__smHide,3000)})();
       <div class="result" id="fresult"></div>
     </div>
     <main id="flist"></main>
+  </div>
+
+  <div id="vVoice" class="view" hidden>
+    <section class="hero">
+      <h1>ভয়েস <span class="k">রেকর্ডার</span></h1>
+      <p>স্ক্রিপ্ট দেখে এক লাইন করে বলুন। কোনো লাইন খারাপ হলে শুধু সেটাই আবার নিন।</p>
+    </section>
+    <div id="voiceBox"></div>
   </div>
 
   <div id="vPlan" class="view" hidden>
@@ -1667,7 +1699,7 @@ function start(OBJ){
   function drawPrev(){ if(fCur) fs.querySelector('#fPrev').innerHTML=filled(vals(),true); }
   // ---------- views / tabs ----------
   var tabs=document.getElementById('tabs'); tabs.hidden=false;
-  var VIEWS={'':'vHome','#home':'vHome','#cmd':'vCmd','#road':'vRoad','#fix':'vFix','#plan':'vPlan','#kits':'vKits','#bot':'vBot','#tools':'vTools','#guide':'vGuide','#free':'vFree','#earn':'vEarn','#profile':'vProfile','#apps':'vApps','#auto':'vAuto','#learn':'vLearn','#stock':'vStock','#tgwa':'vTgwa','#pages':'vPages','#trend':'vTrend','#play':'vPlay','#api':'vApi','#acct':'vAcct','#phone':'vPhone','#magic':'vCmd','#course':'vCmd','#lib':'vCmd','#img':'vCmd','#vid':'vCmd','#char':'vCmd','#skill':'vCmd'};
+  var VIEWS={'':'vHome','#home':'vHome','#cmd':'vCmd','#road':'vRoad','#fix':'vFix','#plan':'vPlan','#kits':'vKits','#bot':'vBot','#tools':'vTools','#guide':'vGuide','#free':'vFree','#earn':'vEarn','#profile':'vProfile','#apps':'vApps','#auto':'vAuto','#learn':'vLearn','#stock':'vStock','#tgwa':'vTgwa','#pages':'vPages','#trend':'vTrend','#play':'vPlay','#api':'vApi','#acct':'vAcct','#phone':'vPhone','#voice':'vVoice','#magic':'vCmd','#course':'vCmd','#lib':'vCmd','#img':'vCmd','#vid':'vCmd','#char':'vCmd','#skill':'vCmd'};
   var CP={'#magic':['magic','⭐ <span class="k">ম্যাজিক</span> কমান্ড','শুরুতেই এই ৭টা, একটা একটা করে কপি করে দিন।'],'#course':['course','📚 <span class="k">কোর্সের</span> কমান্ড','পাঠ ধরে সাজানো সব কমান্ড। এক চাপে কপি করুন।'],'#lib':['lib','✨ <span class="k">কমান্ড</span> লাইব্রেরি','হুক, স্ক্রিপ্ট, ভয়েস, SEO, ক্যাপশন, পেজ গ্রোথ, ক্লায়েন্টের কাজ।'],'#img':['img','🖼️ <span class="k">ছবির</span> প্রম্পট','নিজের ছবি বদলানো, থাম্বনেইল, লোগো, প্রোডাক্ট, উৎসব।'],'#vid':['vid','🎬 <span class="k">ভিডিও</span> প্রম্পট','প্রোডাক্ট অ্যাড, সিনেমাটিক, কার্টুন, রিলের বি-রোল।'],'#char':['char','🎭 <span class="k">একই কার্টুন</span> চরিত্র','চরিত্র শিট বানিয়ে পুরো গল্পে একই চরিত্র রাখুন।'],'#skill':['skill','🧩 <span class="k">Claude</span> স্কিল','রেডি স্কিল, ZIP নামিয়ে Claude-এ আপলোড করুন।']};
   var LAB={'#income':'vIncome','#toon':'vToon','#thumb':'vThumb','#resize':'vResize','#srt':'vSrt','#n8n':'vN8n'}, LABV=Object.keys(LAB).map(function(k){VIEWS[k]=LAB[k];return LAB[k]});
   var NAVN=0, cmdH=null, cmdP=null;
@@ -1682,7 +1714,7 @@ function start(OBJ){
     },30) }
   function route(){
     var v=VIEWS[location.hash]||'vHome';
-    ['vHome','vCmd','vRoad','vFix','vPlan','vKits','vBot','vTools','vGuide','vFree','vEarn','vProfile','vApps','vAuto','vLearn','vStock','vTgwa','vPages','vTrend','vPlay','vApi','vAcct','vPhone'].forEach(function(id){document.getElementById(id).hidden=(id!==v)});
+    ['vHome','vCmd','vRoad','vFix','vPlan','vKits','vBot','vTools','vGuide','vFree','vEarn','vProfile','vApps','vAuto','vLearn','vStock','vTgwa','vPages','vTrend','vPlay','vApi','vAcct','vPhone','vVoice'].forEach(function(id){document.getElementById(id).hidden=(id!==v)});
     if(window.__smV) window.__smV(v,NAVN);
     LABV.forEach(function(id){document.getElementById(id).hidden=(id!==v)});
     NAVN++; if(v==='vCmd') cmdPage();
@@ -1703,10 +1735,11 @@ function start(OBJ){
     if(v==='vApi'&&window.__apiLoad) window.__apiLoad();
     if(v==='vAcct'&&window.__acctLoad) window.__acctLoad();
     if(v==='vPhone'&&window.__phoneLoad) window.__phoneLoad();
+    if(window.__voiceRoute) window.__voiceRoute(v);
     Array.prototype.forEach.call(tabs.querySelectorAll('a'),function(a){a.classList.toggle('on',a.getAttribute('data-v')===v)});
     window.scrollTo(0,0);
   }
-  ['vCmd','vRoad','vFix','vPlan','vKits','vBot','vTools','vGuide','vFree','vEarn','vProfile','vApps','vAuto','vLearn','vStock','vTgwa','vPages','vTrend','vPlay','vApi','vAcct','vPhone'].forEach(function(id){ var el=document.getElementById(id); if(!el||el.querySelector(':scope > .pnav')) return;
+  ['vCmd','vRoad','vFix','vPlan','vKits','vBot','vTools','vGuide','vFree','vEarn','vProfile','vApps','vAuto','vLearn','vStock','vTgwa','vPages','vTrend','vPlay','vApi','vAcct','vPhone','vVoice'].forEach(function(id){ var el=document.getElementById(id); if(!el||el.querySelector(':scope > .pnav')) return;
     var old=el.querySelector(':scope > .hback'); if(old) old.remove();
     var d=document.createElement('div'); d.className='pnav'; d.innerHTML='<button class="pback" type="button">← পেছনে</button><a class="hback" href="#home">🏠 হোম</a>'; el.insertBefore(d,el.firstChild) });
   LABV.forEach(function(id){ var el=document.getElementById(id), d=document.createElement('div'); d.className='pnav'; d.innerHTML='<button class="pback" type="button">← পেছনে</button><a class="hback" href="#home">🏠 হোম</a>'; el.insertBefore(d,el.firstChild) });
@@ -2280,7 +2313,8 @@ function start(OBJ){
       ['#pages','⭐','যাদের দেখে শিখবেন','youtube facebook channel page বাংলা চ্যানেল পেজ ইউটিউবার'],['#trend','📈','ট্রেন্ড খোঁজার টুল','trend ট্রেন্ড ভাইরাল কিওয়ার্ড'],
       ['#play','🧪','ফ্রি এআই প্লেগ্রাউন্ড','playground এআই মডেল চ্যাট'],['#api','🔌','ফ্রি API','api এপিআই অটোমেশন'],['#acct','🛡️','আইডি-পেজ উদ্ধার','hack হ্যাক উদ্ধার recover ডিজেবল disabled লক ব্যান আপিল পাসওয়ার্ড আইডি পেজ নিরাপত্তা'],['#phone','📲','ফোনের লুকানো সেটিংস','phone ফোন সেটিং setting android অ্যান্ড্রয়েড iphone আইফোন স্ক্রিন রেকর্ড কিবোর্ড'],
       ['#road','🗺️','৩০ দিনের রোডম্যাপ','roadmap রোডম্যাপ প্ল্যান'],['#kits','🎞️','ভিডিও কিট','video kit কিট'],['#fix','🛠️','সমস্যার সমাধান','problem fix সমস্যা সমাধান এরর'],
-      ['#plan','📅','পোস্ট প্ল্যানার','planner প্ল্যানার শিডিউল'],['#bot','💬','সাপোর্ট চ্যাট','support সাপোর্ট প্রশ্ন'],['#profile','👤','আমার পেজ প্রোফাইল','profile প্রোফাইল']];
+      ['#voice','🎙️','ভয়েস রেকর্ডার','voice record recorder ভয়েস রেকর্ড অডিও মাইক স্ক্রিপ্ট'],['#plan','📅','পোস্ট প্ল্যানার','planner প্ল্যানার শিডিউল'],['#bot','💬','সাপোর্ট চ্যাট','support সাপোর্ট প্রশ্ন'],['#profile','👤','আমার পেজ প্রোফাইল','profile প্রোফাইল']];
+    SECS.push(['#thumb','🅱️','থাম্বনেইলে বাংলা লেখা','thumbnail text থাম্বনেইল লেখা ফন্ট ছবি এডিট'],['#resize','🗂️','একসাথে অনেক ছবির মাপ','resize crop size compress ছবি মাপ সাইজ ছোট কাটা mb'],['#srt','📝','সাবটাইটেল ঠিক করা','srt subtitle caption vtt সাবটাইটেল ক্যাপশন'],['#n8n','🔗','রেডি n8n ফাইল','n8n workflow automation অটোমেশন ওয়ার্কফ্লো অটো পোস্ট']);
     SECS.push(['#income','🧭','অনলাইন ইনকাম A থেকে Z','online income earn roadmap ইনকাম আয় রোডম্যাপ উপায় ১০০০ 1000 ফ্রিল্যান্সিং freelancing টাকা প্রতারণা ব্যবসা'],['#toon','🎬','বাংলা কার্টুন মেকার','cartoon animation toon কার্টুন এনিমেশন অ্যানিমেশন গল্প ভিডিও চরিত্র মোশন remotion'],['#thumb','🅱️','থাম্বনেইলে বাংলা লেখা','thumbnail text থাম্বনেইল লেখা ফন্ট ছবি এডিট'],['#resize','🗂️','একসাথে অনেক ছবির মাপ','resize crop size compress ছবি মাপ সাইজ ছোট কাটা mb'],['#srt','📝','সাবটাইটেল ঠিক করা','srt subtitle caption vtt সাবটাইটেল ক্যাপশন'],['#n8n','🔗','রেডি n8n ফাইল','n8n workflow automation অটোমেশন ওয়ার্কফ্লো অটো পোস্ট']);
     SECS.forEach(function(s){ s.h=W(s[2]+' '+s[3]) });
     var SL={'#income':'🧭 অনলাইন ইনকামের উপায়','#stock':'📸 ছবি-ভিডিও বিক্রির সাইট','#tgwa':'💬 টেলিগ্রাম ও হোয়াটসঅ্যাপ টুল','#pages':'⭐ যাদের দেখে শিখবেন','#trend':'📈 ট্রেন্ড খোঁজার টুল','#play':'🧪 ফ্রি এআই প্লেগ্রাউন্ড','#api':'🔌 ফ্রি API','#apps':'📱 মোবাইল অ্যাপ','#auto':'⚙️ অটোমেশন রেসিপি','#learn':'🎓 ফ্রি শেখার জায়গা','#tools':'🤖 এআই টুল','#acct':'🛡️ আইডি-পেজ উদ্ধার','#phone':'📲 ফোনের লুকানো সেটিংস','#cmd':'📋 কমান্ড ও প্রম্পট'};
@@ -2924,5 +2958,6 @@ function start(OBJ){
   setTimeout(function(){ if(window.__smHide) window.__smHide() },wait);
 })();
 </script>
+<script src="voice.js"></script>
 </body>
 </html>
