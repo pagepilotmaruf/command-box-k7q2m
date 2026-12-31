@@ -583,6 +583,10 @@ setTimeout(window.__smHide,3000)})();
   </section>
   <div class="hnotes" id="hNotes"></div>
   <a class="pfnudge" href="#profile" id="pfNudge">👤 <b>আমার পেজ প্রোফাইল</b><span>একবার পেজের নাম আর বিষয় লিখে রাখুন, প্রতিটা কমান্ডে নিজে বসে যাবে →</span></a>
+  <h2 class="hsec">🎬 নতুন: গল্প লিখলেই কার্টুন</h2>
+  <div class="hlaunch" style="grid-template-columns:1fr">
+    <a href="#toon" class="nw"><i>🎬</i>বাংলা কার্টুন মেকার</a>
+  </div>
   <h2 class="hsec">নতুন ৪টা ফ্রি টুল, ফোনেই চলে</h2>
   <div class="hlaunch" style="grid-template-columns:1fr 1fr">
     <a href="#thumb" class="nw"><i>🅱️</i>থাম্বনেইলে বাংলা লেখা</a>
@@ -716,6 +720,14 @@ setTimeout(window.__smHide,3000)})();
   </section>
   <div class="sticky"><div class="seg" id="acSeg"></div></div>
   <main id="acList"></main>
+  </div>
+
+  <div id="vToon" class="view" hidden>
+    <section class="hero">
+      <h1>বাংলা <span class="k">কার্টুন মেকার</span></h1>
+      <p>গল্প লিখুন, চরিত্র নিজে নড়বে আর কথা বলবে, ভিডিও সেভ করুন। পুরো ফ্রি, ফোনেই চলে।</p>
+    </section>
+    <div id="toonBox"></div>
   </div>
 
   <div id="vThumb" class="view" hidden>
@@ -1601,7 +1613,7 @@ function start(OBJ){
   var tabs=document.getElementById('tabs'); tabs.hidden=false;
   var VIEWS={'':'vHome','#home':'vHome','#cmd':'vCmd','#road':'vRoad','#fix':'vFix','#plan':'vPlan','#kits':'vKits','#bot':'vBot','#tools':'vTools','#guide':'vGuide','#free':'vFree','#earn':'vEarn','#profile':'vProfile','#apps':'vApps','#auto':'vAuto','#learn':'vLearn','#stock':'vStock','#tgwa':'vTgwa','#pages':'vPages','#trend':'vTrend','#play':'vPlay','#api':'vApi','#acct':'vAcct','#phone':'vPhone','#magic':'vCmd','#course':'vCmd','#lib':'vCmd','#img':'vCmd','#vid':'vCmd','#char':'vCmd','#skill':'vCmd'};
   var CP={'#magic':['magic','⭐ <span class="k">ম্যাজিক</span> কমান্ড','শুরুতেই এই ৭টা, একটা একটা করে কপি করে দিন।'],'#course':['course','📚 <span class="k">কোর্সের</span> কমান্ড','পাঠ ধরে সাজানো সব কমান্ড। এক চাপে কপি করুন।'],'#lib':['lib','✨ <span class="k">কমান্ড</span> লাইব্রেরি','হুক, স্ক্রিপ্ট, ভয়েস, SEO, ক্যাপশন, পেজ গ্রোথ, ক্লায়েন্টের কাজ।'],'#img':['img','🖼️ <span class="k">ছবির</span> প্রম্পট','নিজের ছবি বদলানো, থাম্বনেইল, লোগো, প্রোডাক্ট, উৎসব।'],'#vid':['vid','🎬 <span class="k">ভিডিও</span> প্রম্পট','প্রোডাক্ট অ্যাড, সিনেমাটিক, কার্টুন, রিলের বি-রোল।'],'#char':['char','🎭 <span class="k">একই কার্টুন</span> চরিত্র','চরিত্র শিট বানিয়ে পুরো গল্পে একই চরিত্র রাখুন।'],'#skill':['skill','🧩 <span class="k">Claude</span> স্কিল','রেডি স্কিল, ZIP নামিয়ে Claude-এ আপলোড করুন।']};
-  var LAB={'#thumb':'vThumb','#resize':'vResize','#srt':'vSrt','#n8n':'vN8n'}, LABV=Object.keys(LAB).map(function(k){VIEWS[k]=LAB[k];return LAB[k]});
+  var LAB={'#toon':'vToon','#thumb':'vThumb','#resize':'vResize','#srt':'vSrt','#n8n':'vN8n'}, LABV=Object.keys(LAB).map(function(k){VIEWS[k]=LAB[k];return LAB[k]});
   var NAVN=0, cmdH=null, cmdP=null;
   function cmdPage(){ var vc=document.getElementById('vCmd'), cp=CP[location.hash], h1=vc.querySelector('.hero h1'), hp=vc.querySelector('.hero p');
     if(cmdH===null){ cmdH=h1.innerHTML; cmdP=hp.innerHTML }
@@ -2166,7 +2178,7 @@ function start(OBJ){
       ['#play','🧪','ফ্রি এআই প্লেগ্রাউন্ড','playground এআই মডেল চ্যাট'],['#api','🔌','ফ্রি API','api এপিআই অটোমেশন'],['#acct','🛡️','আইডি-পেজ উদ্ধার','hack হ্যাক উদ্ধার recover ডিজেবল disabled লক ব্যান আপিল পাসওয়ার্ড আইডি পেজ নিরাপত্তা'],['#phone','📲','ফোনের লুকানো সেটিংস','phone ফোন সেটিং setting android অ্যান্ড্রয়েড iphone আইফোন স্ক্রিন রেকর্ড কিবোর্ড'],
       ['#road','🗺️','৩০ দিনের রোডম্যাপ','roadmap রোডম্যাপ প্ল্যান'],['#kits','🎞️','ভিডিও কিট','video kit কিট'],['#fix','🛠️','সমস্যার সমাধান','problem fix সমস্যা সমাধান এরর'],
       ['#plan','📅','পোস্ট প্ল্যানার','planner প্ল্যানার শিডিউল'],['#bot','💬','সাপোর্ট চ্যাট','support সাপোর্ট প্রশ্ন'],['#profile','👤','আমার পেজ প্রোফাইল','profile প্রোফাইল']];
-    SECS.push(['#thumb','🅱️','থাম্বনেইলে বাংলা লেখা','thumbnail text থাম্বনেইল লেখা ফন্ট ছবি এডিট'],['#resize','🗂️','একসাথে অনেক ছবির মাপ','resize crop size compress ছবি মাপ সাইজ ছোট কাটা mb'],['#srt','📝','সাবটাইটেল ঠিক করা','srt subtitle caption vtt সাবটাইটেল ক্যাপশন'],['#n8n','🔗','রেডি n8n ফাইল','n8n workflow automation অটোমেশন ওয়ার্কফ্লো অটো পোস্ট']);
+    SECS.push(['#toon','🎬','বাংলা কার্টুন মেকার','cartoon animation toon কার্টুন এনিমেশন অ্যানিমেশন গল্প ভিডিও চরিত্র মোশন remotion'],['#thumb','🅱️','থাম্বনেইলে বাংলা লেখা','thumbnail text থাম্বনেইল লেখা ফন্ট ছবি এডিট'],['#resize','🗂️','একসাথে অনেক ছবির মাপ','resize crop size compress ছবি মাপ সাইজ ছোট কাটা mb'],['#srt','📝','সাবটাইটেল ঠিক করা','srt subtitle caption vtt সাবটাইটেল ক্যাপশন'],['#n8n','🔗','রেডি n8n ফাইল','n8n workflow automation অটোমেশন ওয়ার্কফ্লো অটো পোস্ট']);
     SECS.forEach(function(s){ s.h=W(s[2]+' '+s[3]) });
     var SL={'#stock':'📸 ছবি-ভিডিও বিক্রির সাইট','#tgwa':'💬 টেলিগ্রাম ও হোয়াটসঅ্যাপ টুল','#pages':'⭐ যাদের দেখে শিখবেন','#trend':'📈 ট্রেন্ড খোঁজার টুল','#play':'🧪 ফ্রি এআই প্লেগ্রাউন্ড','#api':'🔌 ফ্রি API','#apps':'📱 মোবাইল অ্যাপ','#auto':'⚙️ অটোমেশন রেসিপি','#learn':'🎓 ফ্রি শেখার জায়গা','#tools':'🤖 এআই টুল','#acct':'🛡️ আইডি-পেজ উদ্ধার','#phone':'📲 ফোনের লুকানো সেটিংস','#cmd':'📋 কমান্ড ও প্রম্পট'};
     var QID={'#stock':'dSq','#tgwa':'dTq','#pages':'dPq','#trend':'dNq','#play':'dYq','#api':'dXq','#apps':'dAq','#auto':'dRq','#learn':'dLq','#tools':'tq','#cmd':'q'};
@@ -2766,6 +2778,7 @@ function start(OBJ){
 })();
 </script>
 <script src="lab.js"></script>
+<script src="toon.js"></script>
 <script>
 // ---- smooth app feel: page transition, swipe between bottom tabs, splash hide ----
 (function(){
