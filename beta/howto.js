@@ -39,6 +39,7 @@
       ['#api','🔌','ফ্রি API','অটোমেশন যারা একটু জানেন তাদের জন্য।',dir('নতুন হলে এটা পরে দেখুন, আগে অটোমেশন রেসিপি।')]
     ]],
     ['💰','আয় আর পেজ বড় করা',[
+      ['#usa','🌎','USA চ্যানেল A থেকে Z','বাংলাদেশ থেকে USA দর্শকের YouTube আর Facebook চালানো।',['ওপরের ঘরে চ্যানেলের বিষয় ইংরেজিতে লিখুন। ঠিক না হলে A আর B আগে করুন।','একটা ধাপ খুলে পড়ুন, তারপর <b>🚀 চালান</b> বা <b>📋 কপি করুন</b> চাপুন।','কাজ হলে <b>✓ এই ধাপ শেষ</b> চাপুন, পরের ধাপ খুলে যাবে।']],
       ['#income','🧭','অনলাইন ইনকামের ১০০০ উপায়','শূন্য থেকে আয়ের ২৬ ধাপ আর ১০০০ উপায়।',['<b>A–Z রোডম্যাপ</b>-এর A থেকে শুরু করুন।','<b>💡 ১০০০ উপায়</b>-এ নিজের পছন্দের কাজ লিখে খুঁজুন।','কাজ নেওয়ার আগে <b>🛡️ টাকা ও প্রতারণা</b> পড়ে নিন।']],
       ['#earn','💰','আয়ের সব পথ','ইউটিউব, ফেসবুক, স্পনসর থেকে আয়ের শর্ত।',['<b>📋 এক নজরে</b> দেখুন বাংলাদেশ থেকে কোনটা চালু।','নিজের পথটা বেছে শর্ত আর ধাপ পড়ুন।']],
       ['#guide','📘','পেজ ও চ্যানেল গাইড','ফেসবুক পেজ আর ইউটিউব চ্যানেল খোলা।',['ফেসবুক না ইউটিউব, বেছে নিন।','ওপর থেকে একটা একটা ধাপ খুলে করুন।']],
@@ -61,7 +62,7 @@
     ]]
   ];
   // same 5 groups as the home page
-  var ORDER=[["g1", "বানান", ["ai", "make", "toon", "voice", "thumb", "resize", "srt", "retain", "kits", "plan"]], ["g2", "কমান্ড", ["magic", "course", "lib", "img", "vid", "char", "skill", "profile", "cmd"]], ["g3", "অটোমেশন", ["pilot", "auto", "n8n", "tgwa", "api"]], ["g4", "আয় ও পেজ বড় করা", ["income", "earn", "guide", "stock", "trend", "pages"]], ["g5", "শেখা, টুল ও সাহায্য", ["how", "road", "learn", "tools", "apps", "free", "play", "fix", "bot", "acct", "phone"]]], BY={};
+  var ORDER=[["g1", "বানান", ["ai", "make", "toon", "voice", "thumb", "resize", "srt", "retain", "kits", "plan"]], ["g2", "কমান্ড", ["magic", "course", "lib", "img", "vid", "char", "skill", "profile", "cmd"]], ["g3", "অটোমেশন", ["pilot", "auto", "n8n", "tgwa", "api"]], ["g4", "আয় ও পেজ বড় করা", ["usa", "income", "earn", "guide", "stock", "trend", "pages"]], ["g5", "শেখা, টুল ও সাহায্য", ["how", "road", "learn", "tools", "apps", "free", "play", "fix", "bot", "acct", "phone"]]], BY={};
   G.forEach(function(g){ g[2].forEach(function(t){ BY[t[0]]=t }) });
   G=ORDER.map(function(o){ return [o[0],o[1],o[2].map(function(k){ var t=BY['#'+k]; delete BY['#'+k]; return t }).filter(Boolean)] });
   Object.keys(BY).forEach(function(k){ G[G.length-1][2].push(BY[k]) });
