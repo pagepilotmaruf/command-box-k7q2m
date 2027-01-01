@@ -1227,6 +1227,7 @@ setTimeout(window.__smHide,3000)})();
 </div>
 <div class="toast" id="toast">কপি হয়েছে ✓</div>
 
+<script src="send.js"></script>
 <script>
 (function(){
 var SB='https://mwwfqppokywmzbluxzyz.supabase.co/rest/v1/rpc/', SBKEY='sb_publishable_lnhjEv9AytDIgqh4myl54w_CbvCczTZ';
@@ -1470,7 +1471,7 @@ function start(OBJ){
       '<button class="star'+(favs[p.id]?' on':'')+'" data-star="'+p.id+'" aria-label="প্রিয়তে রাখুন">'+(favs[p.id]?'★':'☆')+'</button></div>'+
       (p.context?'<div class="ctx">'+hl(p.context,terms)+'</div>':'')+
       '<pre class="'+(long&&!terms.length?'clip':'')+'">'+fillMark(hl(p.text,terms))+'</pre>'+
-      '<div class="row">'+(isSk?'<button class="copy" data-zip="'+p.id+'">⬇️ ZIP ডাউনলোড</button>':'')+'<button class="'+(isSk?'ghost':'copy')+'" data-copy="'+p.id+'">📋 কপি করুন</button>'+
+      '<div class="row">'+(isSk?'<button class="copy" data-zip="'+p.id+'">⬇️ ZIP ডাউনলোড</button>':'')+'<button class="'+(isSk?'ghost':'copy')+'" data-copy="'+p.id+'">📋 কপি করুন</button>'+(isSk?'':__runBtn('data-copy="'+p.id+'"'))+
       (hasFill?'<button class="ghost fillbtn" data-fill="'+p.id+'">✏️ ঘর পূরণ করুন</button>':'')+
       (long&&!terms.length?'<button class="ghost" data-more="'+p.id+'">পুরোটা দেখুন</button>':'')+'</div>'+(isSk?'<div class="ctx skhow">কম্পিউটার বা ফোনের ব্রাউজারে claude.ai খুলে Settings → Capabilities → Skills → Upload skill-এ এই ZIP দিন।</div>':'')+'</article>';
   }
@@ -1586,6 +1587,7 @@ function start(OBJ){
     var b=e.target.closest('[data-copy]');
     if(b){var cit=byId[b.getAttribute('data-copy')], p=cit.p;
       TR.copy('p:'+p.id,(p.title||'')+' · '+(cit.m.label||'')+' '+(cit.m.name||''));
+      if(b.hasAttribute('data-run')){ if(!p.skill&&/\[[^\]\n]+\]/.test(PF.apply(p.text,{line:false}))) openFill(p.text,p.title||'','p:'+p.id,!(cit.m.img||cit.m.vid)); else __run(PF.apply(p.text,{line:!(cit.m.img||cit.m.vid)})); return }
       copyText(PF.apply(p.text,{line:!(cit.m.img||cit.m.vid||cit.m.skill||p.skill)})).then(function(){b.classList.add('done');b.textContent='✓ কপি হয়েছে';showToast('কপি হয়েছে ✓ এবার পেস্ট করুন');
         setTimeout(function(){b.classList.remove('done');b.textContent='📋 কপি করুন'},2200)},
         function(){showToast('কপি হয়নি, লেখাটা চেপে ধরে কপি করুন')});return}
@@ -1644,7 +1646,7 @@ function start(OBJ){
       return '<article class="card"><div class="t"><span class="num">'+bn(m.n)+'</span><div>কমান্ড '+bn(m.n)+' · '+esc(m.title)+
         (/\[[^\]\n]+\]/.test(m.text)?' <span class="fill">নিজের কথা বসান</span>':'')+'</div></div>'+
         '<pre class="'+(long?'clip':'')+'">'+fillMark(esc(m.text))+'</pre>'+
-        '<div class="row"><button class="copy" data-mcopy="'+i+'">📋 কপি করুন</button>'+
+        '<div class="row"><button class="copy" data-mcopy="'+i+'">📋 কপি করুন</button>'+__runBtn('data-mcopy="'+i+'"')+
         (/\[[^\]\n]+\]/.test(m.text)?'<button class="ghost fillbtn" data-mfill="'+i+'">✏️ ঘর পূরণ করুন</button>':'')+
         (long?'<button class="ghost" data-mmore>পুরোটা দেখুন</button>':'')+'</div></article>';
     }).join(''); };
@@ -1654,7 +1656,9 @@ function start(OBJ){
     tog.addEventListener('click',function(){setMin(!box.classList.contains('min'))});
     ml.addEventListener('click',function(e){
       var b=e.target.closest('[data-mcopy]');
-      if(b){var mg0=MAGIC[+b.getAttribute('data-mcopy')]; TR.copy('m:'+mg0.n,'ম্যাজিক কমান্ড '+bn(mg0.n)+' · '+mg0.title); copyText(PF.apply(mg0.text,{line:true})).then(function(){b.classList.add('done');b.textContent='✓ কপি হয়েছে';showToast('কপি হয়েছে ✓ এবার Muse-এ পেস্ট করুন');
+      if(b){var mg0=MAGIC[+b.getAttribute('data-mcopy')]; TR.copy('m:'+mg0.n,'ম্যাজিক কমান্ড '+bn(mg0.n)+' · '+mg0.title);
+        if(b.hasAttribute('data-run')){ if(/\[[^\]\n]+\]/.test(PF.apply(mg0.text,{line:false}))) openFill(mg0.text,'কমান্ড '+bn(mg0.n)+' · '+mg0.title,'m:'+mg0.n,true); else __run(PF.apply(mg0.text,{line:true})); return }
+        copyText(PF.apply(mg0.text,{line:true})).then(function(){b.classList.add('done');b.textContent='✓ কপি হয়েছে';showToast('কপি হয়েছে ✓ এবার Muse-এ পেস্ট করুন');
         setTimeout(function(){b.classList.remove('done');b.textContent='📋 কপি করুন'},2200)},function(){showToast('কপি হয়নি, লেখাটা চেপে ধরে কপি করুন')});return}
       var mf=e.target.closest('[data-mfill]'); if(mf){var mm=MAGIC[+mf.getAttribute('data-mfill')]; openFill(mm.text,'কমান্ড '+bn(mm.n)+' · '+mm.title,'m:'+mm.n,true); return}
       var mo=e.target.closest('[data-mmore]');
@@ -1672,22 +1676,24 @@ function start(OBJ){
     fs.innerHTML='<div class="fbox" role="dialog" aria-modal="true"><div class="fhead"><b id="fTitle"></b><button class="fx" id="fClose" type="button" aria-label="বন্ধ করুন">×</button></div>'+
       '<div class="fbody"><p class="fhint">প্রতিটা ঘরে নিজের তথ্য লিখুন। খালি রাখলে সেই জায়গায় [ ] থেকে যাবে। আপনার লেখা এই ফোনে মনে থাকবে, পরের কমান্ডে একই ঘর নিজে থেকে ভরে যাবে।</p>'+
       '<div id="fFields"></div><div class="fprevh">👀 পূরণ করা কমান্ড</div><pre class="fprev" id="fPrev"></pre></div>'+
-      '<div class="ffoot"><button class="copy" id="fCopy" type="button">📋 পূরণ করা কমান্ড কপি</button><button class="ghost" id="fClear" type="button">মুছুন</button></div></div>';
+      '<div class="ffoot"><button class="copy" id="fCopy" type="button">📋 পূরণ করা কমান্ড কপি</button><button class="ghost" id="fClear" type="button">মুছুন</button>'+__runBtn('id="fRun"')+'</div></div>';
     document.body.appendChild(fs);
     fs.addEventListener('click',function(e){ if(e.target===fs) closeFill(); });
     fs.querySelector('#fClose').addEventListener('click',closeFill);
     fs.querySelector('#fFields').addEventListener('input',function(e){ var t=e.target; if(t.tagName!=='TEXTAREA')return;
       t.style.height='auto'; t.style.height=Math.min(t.scrollHeight,220)+'px'; drawPrev(); });
-    fs.querySelector('#fCopy').addEventListener('click',function(){ if(!fCur)return; var v=vals(), out=PF.apply(filled(v,false),{line:fCur.line}), b=this;
+    fs.querySelector('#fRun').addEventListener('click',fUse); fs.querySelector('#fCopy').addEventListener('click',fUse);
+    function fUse(){ if(!fCur)return; var v=vals(), out=PF.apply(filled(v,false),{line:fCur.line}), b=this;
       if(fCur.key) TR.copy(fCur.key,fCur.title);
       // remember short answers for next time (not long pasted text)
       fCur.keys.forEach(function(k,i){ var x=v[k]; if(x&&x.length<=120&&!fCur.paste[i]) fillMem[k]=x; });
       try{ls(FILLKEY,JSON.stringify(fillMem))}catch(e){}
       var left=fCur.keys.filter(function(k){return !v[k]}).length;
+      if(b.id==='fRun'){ __run(out); return }
       copyText(out).then(function(){ b.textContent='✓ কপি হয়েছে'; setTimeout(function(){b.textContent='📋 পূরণ করা কমান্ড কপি'},2200);
         showToast(left?'কপি হয়েছে ✓ '+bn(left)+'টা ঘর খালি ছিল':'কপি হয়েছে ✓ এবার পেস্ট করুন'); },
         function(){ showToast('কপি হয়নি, লেখাটা চেপে ধরে কপি করুন') });
-    });
+    }
     fs.querySelector('#fClear').addEventListener('click',function(){ Array.prototype.forEach.call(fs.querySelectorAll('#fFields textarea'),function(t){t.value='';t.style.height='auto'}); drawPrev(); });
     document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&fs&&!fs.hidden) closeFill(); });
     return fs;
@@ -2212,7 +2218,7 @@ function start(OBJ){
     function jget(k){ try{ return JSON.parse(ls(k)||'{}')||{} }catch(x){ return {} } }
     var iFav=jget('pm_inc_fav'), iDone=jget('pm_inc_done');
     function iFill(s,t){ return String(s).replace(/\{([ndg])\}/g,function(m,k){return t[k]}) }
-    function iPr(txt,lbl){ return '<h5>🤖 কপি করার প্রম্পট</h5><div class="ipr">'+e(txt)+'</div><button class="copy icp" type="button">📋 '+lbl+'</button>' }
+    function iPr(txt,lbl){ return '<h5>🤖 কপি করার প্রম্পট</h5><div class="ipr">'+e(txt)+'</div><button class="copy icp" type="button">📋 '+lbl+'</button>'+__runBtn('data-irun="1"') }
     function iTab(t){ document.querySelectorAll('#itabs button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-t')===t)});
       document.getElementById('iRoad').hidden=t!=='road'; document.getElementById('iInfo').hidden=t!=='info'; document.getElementById('dIWrap').hidden=t!=='ways' }
     function iGo(t){ iTab(t); var b=document.getElementById('itabs'); if(b.scrollIntoView) b.scrollIntoView({block:'start'}) }
@@ -2231,6 +2237,7 @@ function start(OBJ){
       '<p class="tm">সূত্র: '+incD.src.map(function(s){ return '<a href="'+e(s[1])+'" target="_blank" rel="noopener noreferrer">'+e(s[0])+'</a>' }).join(' · ')+'</p>' }
     document.getElementById('itabs').addEventListener('click',function(ev){ var b=ev.target.closest('[data-t]'); if(b) iGo(b.getAttribute('data-t')) });
     document.getElementById('vIncome').addEventListener('click',function(ev){ var b;
+      if(b=ev.target.closest('[data-irun]')){ __run(b.closest('.runs').previousElementSibling.previousElementSibling.textContent); return }
       if(b=ev.target.closest('.icp')){ copyText(b.previousElementSibling.textContent).then(function(){showToast('কপি হয়েছে ✓ এবার এআই-তে পেস্ট করুন')},function(){showToast('কপি হলো না, লেখাটা চেপে ধরে কপি করুন')}); return }
       if(b=ev.target.closest('[data-it]')){ var t=b.getAttribute('data-it'); iGo(t==='scam'?'info':t); if(t==='scam') document.getElementById('iScam').scrollIntoView({block:'start'}); return }
       if(b=ev.target.closest('[data-id]')){ var a=b.getAttribute('data-id'); if(iDone[a]) delete iDone[a]; else iDone[a]=1; ls('pm_inc_done',JSON.stringify(iDone)); iDraw();
@@ -2693,7 +2700,7 @@ function start(OBJ){
     // ---- roadmap ----
     var CMD={}, cmdN=0;
     function cmdHTML(text,title){var id='rc'+(cmdN++); CMD[id]=text;
-      return '<div class="rcmd"><div class="rct">'+esc(title)+'</div><pre class="clip">'+fillMark(esc(text))+'</pre><div class="row"><button class="copy" data-rc="'+id+'">📋 কপি করুন</button><button class="ghost" data-rmore="'+id+'">পুরোটা দেখুন</button></div></div>'}
+      return '<div class="rcmd"><div class="rct">'+esc(title)+'</div><pre class="clip">'+fillMark(esc(text))+'</pre><div class="row"><button class="copy" data-rc="'+id+'">📋 কপি করুন</button>'+__runBtn('data-rc="'+id+'"')+'<button class="ghost" data-rmore="'+id+'">পুরোটা দেখুন</button></div></div>'}
     function dayHTML(d,a,tn){
       var s=pdate(road.start), dt=new Date(s.getFullYear(),s.getMonth(),s.getDate()+d.n-1), done=road.done.indexOf(d.n)>=0;
       var isT=d.n===tn, title, body='';
@@ -2743,7 +2750,7 @@ function start(OBJ){
       var b;
       if((b=e.target.closest('[data-rtog]'))){var n=+b.getAttribute('data-rtog'); if(open[n])delete open[n]; else open[n]=1; draw();
         var el=box.querySelector('[data-day="'+n+'"]'); if(el&&open[n]&&el.scrollIntoView)el.scrollIntoView({block:'start',behavior:'smooth'}); return}
-      if((b=e.target.closest('[data-rc]'))){TR.copy('r:cmd','রোডম্যাপের কমান্ড');copyText(PF.apply(CMD[b.getAttribute('data-rc')])).then(function(){showToast('কপি হয়েছে ✓ এবার Muse বা Claude-এ পেস্ট করুন')},function(){showToast('কপি হয়নি, লেখাটা চেপে ধরে কপি করুন')});return}
+      if((b=e.target.closest('[data-rc]'))){TR.copy('r:cmd','রোডম্যাপের কমান্ড');if(b.hasAttribute('data-run')){__run(PF.apply(CMD[b.getAttribute('data-rc')]));return}copyText(PF.apply(CMD[b.getAttribute('data-rc')])).then(function(){showToast('কপি হয়েছে ✓ এবার Muse বা Claude-এ পেস্ট করুন')},function(){showToast('কপি হয়নি, লেখাটা চেপে ধরে কপি করুন')});return}
       if((b=e.target.closest('[data-rmore]'))){var pre=b.closest('.rcmd').querySelector('pre'); pre.classList.toggle('clip'); b.textContent=pre.classList.contains('clip')?'পুরোটা দেখুন':'ছোট করুন'; return}
       if((b=e.target.closest('[data-rdone]'))){var n2=+b.getAttribute('data-rdone'), ix=road.done.indexOf(n2);
         if(ix>=0)road.done.splice(ix,1); else {road.done.push(n2); road.done.sort(function(x,y){return x-y}); delete open[n2]; if(n2<30)open[n2+1]=1; showToast('দারুণ! দিন '+bn(n2)+' শেষ ✓')}
@@ -2875,12 +2882,12 @@ function start(OBJ){
     var lines=rows.map(function(r,ix){return bn(ix+1)+'. '+bdate(r.d)+' ('+DAYS[r.d.getDay()]+')'+(tm?', '+tm:'')+' | '+r.f+' | '+r.tp});
     lastPlan='নিচে আমার পেজের ৩০ দিনের পোস্ট প্ল্যানের খসড়া।\nপেজের বিষয়: '+t+(a?'\nদর্শক: '+a:'')+
       '\nপ্রতিটা দিনের টপিক আমার পেজের জন্য নির্দিষ্ট আর নতুন করে লেখো। তারিখ আর ফরম্যাট একই রাখো। প্রতিটার পাশে প্রথম ২ সেকেন্ডের একটা হুক দাও। সব বাংলায়, টেবিল আকারে দাও। কোথাও পোস্ট বা শিডিউল করবে না।\n\n'+lines.join('\n');
-    pout.innerHTML='<div class="plan"><div class="row"><button class="copy" id="pcopy">📋 এজেন্টের জন্য কমান্ডসহ কপি</button></div>'+
+    pout.innerHTML='<div class="plan"><div class="row"><button class="copy" id="pcopy">📋 এজেন্টের জন্য কমান্ডসহ কপি</button>'+__runBtn('id="prun"')+'</div>'+
       '<p class="note">'+bn(rows.length)+'টা পোস্ট, '+bdate(rows[0].d)+' থেকে '+bdate(rows[rows.length-1].d)+'। পোস্টের সময় নিজের পেজের ডেটা দেখে ঠিক করুন (পাঠ ৩৫)।</p>'+
       rows.map(function(r){return '<div class="prow"><div class="d"><b>'+bn(r.d.getDate())+'</b>'+MONTHS[r.d.getMonth()]+'<br>'+DAYS[r.d.getDay()]+'</div><div><span class="f">'+esc(r.f)+'</span><div class="tp">'+esc(r.tp)+'</div></div></div>'}).join('')+'</div>';
     pout.scrollIntoView&&pout.scrollIntoView({behavior:'smooth',block:'start'});
   });
-  pout.addEventListener('click',function(e){if(!e.target.closest('#pcopy'))return;
+  pout.addEventListener('click',function(e){if(e.target.closest('#prun')){__run(lastPlan);return} if(!e.target.closest('#pcopy'))return;
     copyText(lastPlan).then(function(){showToast('কপি হয়েছে ✓ এবার Muse বা Claude-এ পেস্ট করুন')},function(){showToast('কপি হয়নি, আবার চেষ্টা করুন')})});
 }
 // home screen install: Android uses the browser prompt, iPhone and in-app browsers get short steps
