@@ -1,9 +1,9 @@
 // Pagepilot Maruf command box: home-screen app cache
 // Only this site's own files are cached. Login and data (Supabase) always go straight to the internet.
-const CACHE = 'pm-prompts-premium-voice-live1';
+const CACHE = 'pm-prompts-retain-live1';
 const FILES = ['./','index.html','manifest.webmanifest','fonts/hind-siliguri-bold.woff2','img/maruf.jpg','icons/icon-192.png','icons/icon-512.png','icons/apple-touch-icon.png'];
 FILES.push('lab.js','n8n.json');
-FILES.push('dock.js','premium.js');
+FILES.push('dock.js','premium.js','retention.js');
 FILES.push('toon.js','snd/click.mp3','snd/impact.mp3','snd/boom.mp3','snd/ding.mp3','snd/whoosh.mp3','snd/cash.mp3','snd/cam.mp3');
 FILES.push('voice.js');
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, {cache: 'reload'})))).then(() => self.skipWaiting())); });
