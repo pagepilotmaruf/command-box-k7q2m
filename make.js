@@ -116,6 +116,6 @@
     '#makeBox a{color:var(--yellow);font-weight:700}';
   document.head.appendChild(st);
   form();
-  window.__MK={bn:bn,esc:esc,p2:p2,iso:iso,clock:clock,zone:zone,prof:prof,page:page,lang:lang,names:names,plats:plats,need:need,copy:copy,toast:toast,dayEn:function(d){return slotEn(d,'').trim()}}; // shared with pilot.js
+  window.__MK={bn:bn,esc:esc,p2:p2,iso:iso,clock:clock,zone:zone,prof:prof,page:page,lang:lang,names:names,plats:plats,need:need,copy:copy,copyT:copyT,toast:toast,dayEn:function(d){return slotEn(d,'').trim()}}; // shared with pilot.js
   window.__makeCommand=command; // used by tests
 })();
