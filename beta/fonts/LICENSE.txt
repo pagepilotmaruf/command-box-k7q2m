@@ -1,2 +1,5 @@
 Extra Bangla fonts (baloo, anek, serif, galada, atma) are subsets of Baloo Da 2, Anek Bangla, Noto Serif Bengali, Galada and Atma from Google Fonts.
 Licensed under the SIL Open Font License 1.1: https://openfontlicense.org
+
+Hind Siliguri (hind-siliguri-*.woff2) by Indian Type Foundry, SIL Open Font License 1.1, from Google Fonts.
+Icons inside index.html are from Lucide (https://lucide.dev), ISC License, Copyright (c) Lucide Icons and Contributors.

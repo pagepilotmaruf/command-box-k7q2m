@@ -57,33 +57,41 @@
       ['#phone','📲','ফোনের লুকানো সেটিংস','ভালো রেকর্ড আর ফোন ঝটপট রাখা।',['অ্যান্ড্রয়েড না আইফোন, বেছে নিন।','যে সেটিং দরকার সেটা খুলে ধাপ ধরে করুন।']]
     ]]
   ];
+  // same 5 groups as the home page
+  var ORDER=[["g1", "বানান", ["toon", "voice", "thumb", "resize", "srt", "retain", "kits", "plan"]], ["g2", "কমান্ড", ["magic", "course", "lib", "img", "vid", "char", "skill", "profile", "cmd"]], ["g3", "অটোমেশন", ["auto", "n8n", "tgwa", "api"]], ["g4", "আয় ও পেজ বড় করা", ["income", "earn", "guide", "stock", "trend", "pages"]], ["g5", "শেখা, টুল ও সাহায্য", ["how", "road", "learn", "tools", "apps", "free", "play", "fix", "bot", "acct", "phone"]]], BY={};
+  G.forEach(function(g){ g[2].forEach(function(t){ BY[t[0]]=t }) });
+  G=ORDER.map(function(o){ return [o[0],o[1],o[2].map(function(k){ var t=BY['#'+k]; delete BY['#'+k]; return t }).filter(Boolean)] });
+  Object.keys(BY).forEach(function(k){ G[G.length-1][2].push(BY[k]) });
+  function ic(k){ return '<svg class="ic" aria-hidden="true"><use href="#i-'+k+'"/></svg>' }
   var BASIC=[
-    ['সব ঘর নিচের বারে','বারটা আঙুলে পাশে টানুন, বা ডান কোণার <b>☰ সব</b> চাপলে সব একসাথে দেখবেন।'],
+    ['সব টুল ৫টা ভাগে','হোমে একটা ভাগে চাপলে তার টুলগুলো খুলবে। যেকোনো পেজ থেকে নিচের <b>সব</b> চাপলেও সব পাবেন।'],
     ['কোনটা লাগবে জানেন না?','একদম ওপরের খোঁজার ঘরে কাজটা লিখুন, যেমন <b>থাম্বনেইল</b>।'],
     ['কমান্ড চালানো','<b>📋 কপি করুন</b> চাপুন, Muse, Claude বা ChatGPT খুলে পেস্ট করুন, পাঠান। কাজটা ওই এআই করে দেবে।'],
     ['আরও সহজ: এক চাপে চালানো','কমান্ডের নিচে <b>🚀 Muse-এ চালান</b> চাপুন। এআই খুলে কমান্ড লেখা থাকবে, শুধু পাঠান চাপুন। লেখা না এলে পেস্ট করুন। পাশের <b>▾</b> চেপে Claude বা ChatGPT বাছা যায়।'],
     ['[ ] চিহ্ন দেখলে','ওখানে নিজের কথা বসাতে হয়। <b>✏️ ঘর পূরণ করুন</b> চাপলে সহজে বসবে।'],
-    ['আটকে গেলে','<b>🛠️ সমস্যা</b> বা <b>💬 সাপোর্ট</b> ঘরে লিখুন। 🔒 থাকলে সেই ঘরেই লেখা আছে কীভাবে খুলবেন।']
+    ['আটকে গেলে','নিচের <b>সাপোর্ট</b> চেপে লিখুন, বা <b>সমস্যার সমাধান</b> দেখুন। 🔒 থাকলে সেই ঘরেই লেখা আছে কীভাবে খুলবেন।']
   ];
   var BN='০১২৩৪৫৬৭৮৯'; function bn(n){return String(n).replace(/\d/g,function(d){return BN[d]})}
   function basic(){ return '<ol class="hwb">'+BASIC.map(function(b){return '<li><b>'+b[0]+'</b><span>'+b[1]+'</span></li>'}).join('')+'</ol>' }
   function groups(){ return G.map(function(g){
-    return '<details class="hwg"><summary><i>'+g[0]+'</i><span>'+g[1]+'</span><em>'+bn(g[2].length)+'টা ▾</em></summary>'+g[2].map(function(t){
-      return '<div class="hwt"><h4>'+t[1]+' '+t[2]+'</h4><p>'+t[3]+'</p><ol>'+t[4].map(function(s){return '<li>'+s+'</li>'}).join('')+'</ol><a class="hwo" href="'+t[0]+'">এই ঘরটা খুলুন →</a></div>' }).join('')+'</details>' }).join('') }
+    return '<details class="hwg"><summary><i>'+ic(g[0])+'</i><span>'+g[1]+'</span><em>'+bn(g[2].length)+'টা ▾</em></summary>'+g[2].map(function(t){
+      return '<div class="hwt"><h4>'+ic(t[0].slice(1))+t[2]+'</h4><p>'+t[3]+'</p><ol>'+t[4].map(function(s){return '<li>'+s+'</li>'}).join('')+'</ol><a class="hwo" href="'+t[0]+'">এই ঘরটা খুলুন →</a></div>' }).join('')+'</details>' }).join('') }
   var H='<h3 class="hwh">কোন ঘর কীভাবে চালাবেন</h3><p class="hwp">যা করতে চান সেটায় চাপুন, ধাপ খুলে যাবে।</p>';
   var st=document.createElement('style');
   st.textContent='.how{background:var(--panel);border:2px solid var(--yellow);border-radius:18px;padding:14px 14px 12px;margin:10px 0 14px}'+
-    '.hwtop{display:flex;align-items:center;gap:10px}.hwtop h2{flex:1;margin:0;font-size:20px;line-height:1.3}.hwtog{flex:none;font:inherit;font-size:14px;font-weight:700;color:var(--cyan);background:rgba(24,119,242,.08);border:0;border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer}'+
-    '.hwb{list-style:none;counter-reset:h;margin:12px 0 0;padding:0}.hwb li{counter-increment:h;position:relative;padding:0 0 12px 42px}.hwb li:before{content:counter(h,bengali);position:absolute;left:0;top:1px;width:30px;height:30px;border-radius:50%;background:var(--yellow);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:16px}.hwb li>b{display:block;font-size:16.5px;line-height:1.35}.hwb li>span{display:block;font-size:15px;line-height:1.5}'+
-    '.hwh{margin:8px 0 0;font-size:17.5px}.hwp{margin:2px 0 8px;color:var(--muted);font-size:14.5px}'+
-    '.hwg{border-top:1px solid var(--line)}.hwg summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 0;font-size:16px;font-weight:700;line-height:1.35}.hwg summary::-webkit-details-marker{display:none}.hwg summary i{font-style:normal;font-size:22px;flex:none}.hwg summary span{flex:1}.hwg summary em{flex:none;font-style:normal;font-weight:400;font-size:13.5px;color:var(--muted)}.hwg[open] summary{color:var(--cyan)}'+
-    '.hwt{background:var(--bg1);border-radius:14px;padding:12px 12px 12px;margin:0 0 10px}.hwt h4{margin:0;font-size:16.5px;line-height:1.35}.hwt p{margin:2px 0 6px;color:var(--muted);font-size:14.5px;line-height:1.45}.hwt ol{margin:0;padding-left:24px;font-size:15px;line-height:1.5}.hwt ol{list-style:bengali}.hwt li{margin:3px 0}.hwt li b,.hwb li span b{color:var(--cyan)}.hwt li::marker{font-weight:700;color:var(--cyan)}.hwo{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:10px;border-radius:12px;background:var(--yellow);color:#fff;text-decoration:none;font-weight:700;font-size:15px}';
+    '.hwtop{display:flex;align-items:center;gap:10px}.hwtop h2{flex:1;margin:0;font-size:20px;line-height:1.3}.hwtog{flex:none;font:inherit;font-size:15px;font-weight:700;color:var(--cyan);background:rgba(24,119,242,.08);border:0;border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer}'+
+    '.hwb{list-style:none;counter-reset:h;margin:12px 0 0;padding:0}.hwb li{counter-increment:h;position:relative;padding:0 0 12px 42px}.hwb li:before{content:counter(h,bengali);position:absolute;left:0;top:1px;width:30px;height:30px;border-radius:50%;background:var(--btn);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:17px}.hwb li>b{display:block;font-size:17px;line-height:1.35}.hwb li>span{display:block;font-size:15px;line-height:1.5}'+
+    '.hwh{margin:8px 0 0;font-size:17px}.hwp{margin:2px 0 8px;color:var(--muted);font-size:15px}'+
+    '.hwg{border-top:1px solid var(--line)}.hwg summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 0;font-size:17px;font-weight:700;line-height:1.35}.hwg summary::-webkit-details-marker{display:none}.hwg summary i{font-style:normal;font-size:20px;flex:none}.hwg summary span{flex:1}.hwg summary em{flex:none;font-style:normal;font-weight:400;font-size:13px;color:var(--muted)}.hwg[open] summary{color:var(--cyan)}'+
+    '.hwt{background:var(--bg1);border-radius:14px;padding:12px 12px 12px;margin:0 0 10px}.hwt h4{margin:0;font-size:17px;line-height:1.35}.hwt p{margin:2px 0 6px;color:var(--muted);font-size:15px;line-height:1.45}.hwt ol{margin:0;padding-left:24px;font-size:15px;line-height:1.5}.hwt ol{list-style:bengali}.hwt li{margin:3px 0}.hwt li b,.hwb li span b{color:var(--cyan)}.hwt li::marker{font-weight:700;color:var(--cyan)}.hwo{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:10px;border-radius:12px;background:var(--btn);color:#fff;text-decoration:none;font-weight:700;font-size:15px}';
   document.head.appendChild(st);
 
   var box=document.getElementById('howBox'), page=document.getElementById('howPage'), K='pm_how_min';
-  function min(){try{return localStorage.getItem(K)==='1'}catch(e){return false}}
+  var FIRST=true; try{FIRST=!localStorage.getItem('pm_tok')}catch(e){} // open only right after the first login, one line after that
+  function min(){try{var v=localStorage.getItem(K); return v===null?!FIRST:v==='1'}catch(e){return false}}
   if(box){
-    box.innerHTML='<div class="hwtop"><h2>📖 অ্যাপটা কীভাবে চালাবেন</h2><button class="hwtog" type="button" aria-controls="howIn"></button></div><div id="howIn">'+basic()+H+groups()+'</div>';
+    box.innerHTML='<div class="hwtop"><i>'+ic('how')+'</i><h2>অ্যাপটা কীভাবে চালাবেন</h2><button class="hwtog" type="button" aria-controls="howIn"></button></div><div id="howIn">'+basic()+'<details class="hwall"><summary>কোন টুল কীভাবে চালাবেন</summary>'+groups()+'</details></div>';
+    if(!min()){ var hero=document.querySelector('#vHome .hhero'); hero.parentNode.insertBefore(box,hero) }
     var tog=box.querySelector('.hwtog'), inn=box.querySelector('#howIn');
     var paint=function(){ var m=min(); inn.hidden=m; tog.textContent=m?'দেখুন ▾':'ছোট করুন ▴'; tog.setAttribute('aria-expanded',String(!m)) };
     tog.addEventListener('click',function(){ try{localStorage.setItem(K,min()?'0':'1')}catch(e){} paint() }); paint();
