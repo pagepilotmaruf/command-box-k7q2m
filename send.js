@@ -7,6 +7,10 @@
     claude:{n:'Claude',i:'🟠',home:'https://claude.ai/new',q:'https://claude.ai/new?q=',d:'স্ক্রিপ্ট, লেখা, ভিডিওর কাজ'},
     gpt:{n:'ChatGPT',i:'🟢',home:'https://chatgpt.com/',q:'https://chatgpt.com/?q=',d:'লেখা আর ছবি'}
   };
+  // muse.ai hands only its /chat address to the Muse app, not its front page. The link must be a real one in the same window.
+  // The Muse iPhone app opens but drops the text in the link, so iPhone users paste it (see museSheet).
+  var UA=navigator.userAgent||'', IOS=/iPhone|iPad|iPod/.test(UA)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1), PHONE=IOS||/Android/i.test(UA);
+  if(PHONE){ AI.muse.home='https://muse.ai/chat'; AI.muse.q='https://muse.ai/chat?prompt='; AI.muse.app=true }
   function saved(){ var v=null; try{v=localStorage.getItem(K)}catch(e){} return AI[v]?v:null }
   function cur(){ return AI[saved()||'muse'] }
   function label(){ return '🚀 '+cur().n+'-এ চালান' }
@@ -18,8 +22,22 @@
     return ok }
   function go(text){ var a=cur(), e; try{e=encodeURIComponent(text)}catch(x){e=null}
     var fits=e!==null&&e.length<=MAX, ok=copyNow(text), l=document.createElement('a');
-    l.href=fits?a.q+e:a.home; l.target='_blank'; l.rel='noopener noreferrer'; document.body.appendChild(l); l.click(); l.remove();
+    if(a.app&&IOS){ museSheet(fits?a.q+e:a.home,ok,text); return }
+    l.href=fits?a.q+e:a.home; if(!a.app) l.target='_blank'; l.rel='noopener noreferrer'; document.body.appendChild(l); l.click(); l.remove();
     toast(fits?a.n+' খুলছে। লেখা বসে গেলে পাঠান চাপুন, না বসলে পেস্ট করুন।':(ok?'কমান্ডটা লম্বা, তাই কপি করা আছে। '+a.n+'-এ পেস্ট করে পাঠান।':'কমান্ডটা লম্বা। ফিরে এসে 📋 কপি করুন চাপুন, তারপর পেস্ট করুন।')) }
+
+  var ms=null;
+  function museSheet(url,ok,text){
+    if(!ms){ ms=document.createElement('div'); ms.className='psheet rsheet'; ms.setAttribute('role','dialog'); ms.setAttribute('aria-modal','true'); ms.setAttribute('aria-label','Muse অ্যাপে চালান');
+      document.body.appendChild(ms);
+      ms.addEventListener('click',function(e){ if(e.target.closest('.mcp')){ var c=copyNow(ms.txt); toast(c?'কপি হয়েছে ✓':'কপি হয়নি, আবার চাপুন'); return }
+        if(e.target===ms||e.target.closest('.dx')) ms.hidden=true; else if(e.target.closest('.mgo')) setTimeout(function(){ms.hidden=true},1500) });
+      document.addEventListener('keydown',function(e){ if(e.key==='Escape') ms.hidden=true }) }
+    ms.txt=text;
+    ms.innerHTML='<div class="pbox"><div class="dhead"><h3>'+(ok?'কমান্ড কপি হয়েছে ✓':'আগে কমান্ড কপি করুন')+'</h3><button type="button" class="dx" aria-label="বন্ধ করুন">×</button></div>'+
+      '<ol class="mst"><li>নিচের বাটন চাপুন, Muse অ্যাপ খুলবে।</li><li>লেখার ঘরে চেপে ধরে <b>Paste</b> দিন।</li><li><b>পাঠান</b> চাপুন।</li></ol>'+
+      '<a class="copy mgo" rel="noopener noreferrer">🟣 Muse অ্যাপ খুলুন</a><button type="button" class="ghost mcp">📋 আবার কপি করুন</button></div>';
+    ms.querySelector('.mgo').href=url; ms.hidden=false; ms.querySelector('.mgo').focus({preventScroll:true}) }
 
   var sh=null, wait=null, back=null;
   function sheet(){ if(sh) return sh;
@@ -47,6 +65,7 @@
   var st=document.createElement('style');
   st.textContent='.runs{display:inline-flex;max-width:100%}.runb,.runx{font:inherit;border:0;background:var(--okb);color:#fff;font-weight:700;min-height:44px;cursor:pointer}.runb{font-size:17px;padding:10px 14px;border-radius:12px 0 0 12px}.runx{font-size:17px;width:44px;border-radius:0 12px 12px 0;border-left:1px solid rgba(255,255,255,.45)}'+
     '.runb,.runx{background:rgba(20,100,214,.12);color:var(--yellow)}.runx{border-left:1px solid var(--line)}.ffoot{flex-wrap:wrap}.ffoot .runs{flex:1 0 100%}.ffoot .runb{flex:1}.magic.min .card .runs{display:none}.ipr~.runs{margin:8px 0 0}'+
+    '.mst{margin:10px 0 14px;padding-left:26px;list-style:bengali;font-size:17px;line-height:1.6}.mgo{width:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;text-decoration:none;min-height:52px}.mcp{width:100%;margin-top:10px}'+
     '.rsheet{z-index:90}.rai{display:flex;align-items:center;gap:12px;width:100%;font:inherit;text-align:left;color:var(--text);background:var(--bg1);border:2px solid transparent;border-radius:14px;padding:10px 12px;margin:8px 0;min-height:56px;cursor:pointer}.rai.on{border-color:var(--yellow)}.rai i{font-style:normal;font-size:20px}.rai span{font-size:16px;color:var(--muted);line-height:1.4}.rai b{display:block;font-size:17px;color:var(--text)}.rsheet .pnote{margin:10px 0 0}';
   document.head.appendChild(st);
 })();

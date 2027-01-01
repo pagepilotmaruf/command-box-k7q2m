@@ -1,6 +1,6 @@
 // Pagepilot Maruf command box: home-screen app cache
 // Only this site's own files are cached. Login and data (Supabase) always go straight to the internet.
-const CACHE='pm-prompts-howto-beta1-send1-pro2-make1';
+const CACHE='pm-prompts-howto-beta1-send2-pro2-make1';
 const FILES = ['./','index.html','manifest.webmanifest','fonts/hind-siliguri-bold.woff2','fonts/hind-siliguri-500-bn.woff2','fonts/hind-siliguri-500-latin.woff2','img/maruf.jpg','icons/icon-192.png','icons/icon-512.png','icons/apple-touch-icon.png'];
 FILES.push('lab.js','n8n.json');
 FILES.push('home.js','dock.js','premium.js','retention.js','howto.js');
