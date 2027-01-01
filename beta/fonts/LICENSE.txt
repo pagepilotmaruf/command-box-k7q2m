@@ -3,3 +3,5 @@ Licensed under the SIL Open Font License 1.1: https://openfontlicense.org
 
 Hind Siliguri (hind-siliguri-*.woff2) by Indian Type Foundry, SIL Open Font License 1.1, from Google Fonts.
 Icons inside index.html are from Lucide (https://lucide.dev), ISC License, Copyright (c) Lucide Icons and Contributors.
+
+bangla-one-500.woff2 holds only the digit ১, redrawn from Hind Siliguri Bold because the Medium outline is broken. Same SIL Open Font License 1.1.
