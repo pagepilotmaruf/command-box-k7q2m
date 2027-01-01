@@ -76,7 +76,7 @@
   function draw(){ var o=$('mkOut'); if(!job){ o.innerHTML=''; return }
     var d=done(), all=job.v.length*STEPS.length, own=job.f.voice==='own';
     o.innerHTML='<section class="panel mko"><h2>'+(d===all?'সব কাজ শেষ 🎉':d?'বাকি কাজ চালান':'কমান্ড রেডি')+'</h2>'+
-      (d===all?'<p>নতুন ভিডিওর জন্য ওপরের ঘর পূরণ করুন।</p>':'<p>'+(d?'যেটুকু হয়েছে সেটা বাদ দিয়ে এআই শুধু বাকিটা করবে।':'নিচের বাটন চাপুন, এআই খুললে <b>পাঠান</b> চাপুন।'+(job.f.ok==='ask'?' ভিডিও দেখে <b>ok</b> লিখলে শিডিউল হবে।':''))+'</p>'+
+      (d===all?'<p>নতুন ভিডিওর জন্য ওপরের ঘর পূরণ করুন।</p>':'<p>'+(d?'যেটুকু হয়েছে সেটা বাদ দিয়ে এআই শুধু বাকিটা করবে।':'নিচের বাটন চাপুন, এআই খুললে <b>পাঠান</b> চাপুন। লেখা না দেখলে আগে <b>Paste</b> দিন।'+(job.f.ok==='ask'?' ভিডিও দেখে <b>ok</b> লিখলে শিডিউল হবে।':''))+'</p>'+
       '<div class="row">'+__runBtn('data-mk="run"')+'<button class="ghost" type="button" data-mk="copy">📋 কপি করুন</button></div>'+
       (own?'<p class="note">এআই ভয়েসের লেখা দিয়ে থামবে। <a href="#voice">ভয়েস রেকর্ডার</a>-এ রেকর্ড করে ফাইলটা তাকে দিন।</p>':'')+
       '<details class="mkd"><summary>কমান্ডটা দেখুন</summary><div class="ipr" lang="en">'+esc(command())+'</div><p class="note">কমান্ডটা ইংরেজিতে, যাতে এক চাপে খোলে। উত্তর আর ভিডিও আপনার ভাষাতেই হবে।</p></details>')+
