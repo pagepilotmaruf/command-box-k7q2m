@@ -31,6 +31,7 @@
       ['#retain','🚪','দর্শক পালানোর ল্যাব','ভিডিওর কোন জায়গায় মানুষ চলে যায়, দেখা।',['<b>🎬 ভিডিও বাছুন</b>। প্রথমবার হলে <b>👀 আগে একটা উদাহরণ দেখি</b> চেপে দেখুন।','সেই ভিডিওর রিটেনশন গ্রাফের স্ক্রিনশট দিন।','<b>✓ মিলেছে, ফল দেখাও</b> চাপুন।']]
     ]],
     ['⚙️','কাজ অটো করা',[
+      ['#pilot','🛫','অটো পাইলট পেজ','রোজ একটা পোস্ট, এআই বানিয়ে পোস্ট করবে।',['পেজের বিষয়, সময় আর কোথায় যাবে দিন। একবার দিলেই মনে থাকবে।','রোজ <b>🚀 চালান</b> চাপুন, পোস্ট দেখে <b>ok</b> লিখুন, তারপর <b>✓ আজকেরটা হয়েছে</b> চাপুন।','এআই-তে রোজের কাজ সেট করার সুবিধা থাকলে <b>নিজে নিজে চলবে</b> বেছে একবার চালান।']],
       ['#auto','⚙️','অটোমেশন রেসিপি','একবার সেট করলে কাজ নিজে চলে।',dir('ধাপগুলো দেখে একবার সেট করুন। নতুন হলে আগে <b>সহজগুলো</b> বাছুন।')],
       ['#n8n','🔗','রেডি n8n ফাইল','n8n-এ বসানোর রেডি ফাইল।',['আগে ওপরের <b>প্রথমবার? n8n-এ ফাইল বসানোর নিয়ম</b> পড়ুন।','একটা কাজ বেছে নিজের তথ্য লিখুন, <b>⬇️ ফাইল নামান</b>।','n8n-এ Import from File দিয়ে বসিয়ে চালু করুন।']],
       ['#tgwa','💬','টেলিগ্রাম ও হোয়াটসঅ্যাপ টুল','বট, অটো উত্তর, চ্যানেলে পোস্ট।',dir('লিংকে চেপে টুলটা খুলুন।')],
@@ -59,7 +60,7 @@
     ]]
   ];
   // same 5 groups as the home page
-  var ORDER=[["g1", "বানান", ["make", "toon", "voice", "thumb", "resize", "srt", "retain", "kits", "plan"]], ["g2", "কমান্ড", ["magic", "course", "lib", "img", "vid", "char", "skill", "profile", "cmd"]], ["g3", "অটোমেশন", ["auto", "n8n", "tgwa", "api"]], ["g4", "আয় ও পেজ বড় করা", ["income", "earn", "guide", "stock", "trend", "pages"]], ["g5", "শেখা, টুল ও সাহায্য", ["how", "road", "learn", "tools", "apps", "free", "play", "fix", "bot", "acct", "phone"]]], BY={};
+  var ORDER=[["g1", "বানান", ["make", "toon", "voice", "thumb", "resize", "srt", "retain", "kits", "plan"]], ["g2", "কমান্ড", ["magic", "course", "lib", "img", "vid", "char", "skill", "profile", "cmd"]], ["g3", "অটোমেশন", ["pilot", "auto", "n8n", "tgwa", "api"]], ["g4", "আয় ও পেজ বড় করা", ["income", "earn", "guide", "stock", "trend", "pages"]], ["g5", "শেখা, টুল ও সাহায্য", ["how", "road", "learn", "tools", "apps", "free", "play", "fix", "bot", "acct", "phone"]]], BY={};
   G.forEach(function(g){ g[2].forEach(function(t){ BY[t[0]]=t }) });
   G=ORDER.map(function(o){ return [o[0],o[1],o[2].map(function(k){ var t=BY['#'+k]; delete BY['#'+k]; return t }).filter(Boolean)] });
   Object.keys(BY).forEach(function(k){ G[G.length-1][2].push(BY[k]) });

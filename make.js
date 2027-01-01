@@ -27,17 +27,27 @@
   function zone(){ var o=-new Date().getTimezoneOffset(), z=''; try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){} return (z?z+' ':'')+'GMT'+(o<0?'-':'+')+p2(Math.floor(Math.abs(o)/60))+':'+p2(Math.abs(o)%60) }
   function prof(){ var d={}; try{d=JSON.parse(localStorage.getItem('pm_profile')||'{}')||{}}catch(e){} return d }
 
+  function page(){ var d=prof(); return [['name',d.page],['niche',d.topic],['audience',d.aud],['tone',d.tone]].filter(function(x){return x[1]&&String(x[1]).trim()}).map(function(x){return x[0]+' '+String(x[1]).trim()}).join('; ') }
+  function lang(){ var l=prof().lang; return l&&String(l).trim()||'Bangla, in Bangla script' }
+  function names(pl){ return PLAT.filter(function(p){return pl.indexOf(p[0])>=0}).map(function(p){return p[1]}).join(', ') }
+  function plats(name,pl){ return '<fieldset class="mkp"><legend>কোথায় যাবে</legend>'+PLAT.map(function(p){return '<label><input type="checkbox" name="'+name+'" value="'+p[0]+'"'+(pl.indexOf(p[0])>=0?' checked':'')+'><span>'+p[1]+'</span></label>'}).join('')+'</fieldset>' }
+  function need(){ return '<ol>'+
+      '<li>আপনার এআই-তে পেজ আর চ্যানেল জোড়া থাকতে হবে। <a href="#magic">ম্যাজিক কমান্ড</a>-এর ১ নম্বরটা চালালে সে ধাপে ধাপে জোড়া লাগিয়ে দেবে।</li>'+
+      '<li>Claude দিয়ে শিডিউল করতে Metricool জোড়া লাগে। নিয়ম <a href="#course">কোর্সের পাঠ ৪</a>-এ।</li>'+
+      '<li><a href="#profile">আমার পেজ প্রোফাইল</a> ভরে রাখুন, পেজের নাম আর বিষয় নিজে বসবে।</li>'+
+      '<li>অ্যাপ কমান্ড বানায়, কাজ করে আপনার এআই। কোনো ধাপের টুল তার না থাকলে সে থেমে জানাবে।</li></ol>' }
+  function copy(t){ copyT(t).then(function(){toast('কপি হয়েছে ✓ এবার এআই-তে পেস্ট করুন')},function(){toast('কপি হয়নি, আবার চেষ্টা করুন')}) }
+
   function command(){
-    var f=job.f, d=prof(), own=f.voice==='own', left=job.v.some(function(v){return v.done.length}), L=[];
+    var f=job.f, own=f.voice==='own', left=job.v.some(function(v){return v.done.length}), L=[];
     L.push('You are my video automation agent. Do this whole job yourself, step by step. No routine questions. Talk to me in Bangla.');
-    var pg=[['name',d.page],['niche',d.topic],['audience',d.aud],['tone',d.tone]].filter(function(x){return x[1]&&String(x[1]).trim()}).map(function(x){return x[0]+' '+String(x[1]).trim()});
-    if(pg.length) L.push('MY PAGE: '+pg.join('; '));
+    if(page()) L.push('MY PAGE: '+page());
     L.push('VIDEOS ('+zone()+'):');
     job.v.forEach(function(v,i){ if(v.done.length===STEPS.length) return;
       L.push((i+1)+') '+slotEn(v.d,v.t)+' | '+(v.tp||'pick a fresh trending topic for my page')+(v.done.length?' | ALREADY DONE: '+STEPS.filter(function(s){return v.done.indexOf(s[0])>=0}).map(function(s){return EN[s[0]]}).join(', '):'')) });
     if(left) L.push('This job was started before. Do only the steps that are not done. Never schedule the same video twice: check the planner first. If a finished file is not in this chat, ask me for it.');
     if(job.v.some(late)) L.push('Some times above have already passed. Ask me for a new time for those before scheduling.');
-    L.push('FORMAT: '+(f.size==='16:9'?'16:9, 1920x1080':'9:16, 1080x1920')+', about '+(+f.len>=120?f.len/60+' minutes':f.len+' seconds')+'. STYLE: '+STYLE[f.style][1]+'. LANGUAGE: '+(d.lang&&String(d.lang).trim()||'Bangla, in Bangla script')+'. POST TO: '+PLAT.filter(function(p){return f.pl.indexOf(p[0])>=0}).map(function(p){return p[1]}).join(', ')+'.');
+    L.push('FORMAT: '+(f.size==='16:9'?'16:9, 1920x1080':'9:16, 1080x1920')+', about '+(+f.len>=120?f.len/60+' minutes':f.len+' seconds')+'. STYLE: '+STYLE[f.style][1]+'. LANGUAGE: '+lang()+'. POST TO: '+names(f.pl)+'.');
     L.push('\nFor each video, in this order:');
     L.push('1. SCRIPT: 1 best title. Show the result in the first 2 seconds, then fast steps. True facts only, no income promises.');
     L.push('2. THUMBNAIL: clean graphic, 3 to 5 big words, no human face. Check the spelling.');
@@ -56,18 +66,14 @@
       '<label>কয়টা ভিডিও<select id="mkN">'+[1,2,3,5,7].map(function(n){return opt(n,bn(n)+'টা',F.n)}).join('')+'</select></label><div id="mkT"></div>'+
       '<div class="two"><label>প্রথমটা কবে যাবে<input id="mkD" type="date" required min="'+iso(new Date())+'" max="'+iso(mx)+'" value="'+iso(t)+'"></label><label>কয়টায়<input id="mkH" type="time" required value="'+esc(F.time)+'"></label></div>'+
       '<label id="mkGL">পরেরগুলো<select id="mkG">'+opt(1,'রোজ একটা',F.gap)+opt(2,'এক দিন পরপর',F.gap)+'</select></label>'+
-      '<fieldset class="mkp"><legend>কোথায় যাবে</legend>'+PLAT.map(function(p){return '<label><input type="checkbox" name="mkP" value="'+p[0]+'"'+(F.pl.indexOf(p[0])>=0?' checked':'')+'><span>'+p[1]+'</span></label>'}).join('')+'</fieldset>'+
+      plats('mkP',F.pl)+
       '<div class="two"><label>মাপ<select id="mkS">'+opt('9:16','রিল ৯:১৬',F.size)+opt('16:9','ইউটিউব ১৬:৯',F.size)+'</select></label><label>কত লম্বা<select id="mkL">'+[['30','৩০ সেকেন্ড'],['40','৪০ সেকেন্ড'],['60','৬০ সেকেন্ড'],['180','৩ মিনিট'],['300','৫ মিনিট']].map(function(o){return opt(o[0],o[1],F.len)}).join('')+'</select></label></div>'+
       '<label>কেমন ভিডিও<select id="mkY">'+Object.keys(STYLE).map(function(k){return opt(k,STYLE[k][0],F.style)}).join('')+'</select></label>'+
       '<label>ভয়েস<select id="mkV">'+opt('ai','এআই ভয়েস দেবে',F.voice)+opt('own','আমি নিজে ভয়েস দেব',F.voice)+'</select></label>'+
       '<label>শিডিউলের আগে<select id="mkO">'+opt('ask','আমাকে দেখাবে, ok বললে শিডিউল',F.ok)+opt('auto','না দেখিয়ে নিজেই শিডিউল করবে',F.ok)+'</select></label>'+
       '<div class="mke" id="mkE" role="alert"></div><button class="copy wide" type="submit">✨ এক কমান্ড বানান</button>'+
       (job?'<p class="note">নতুন কমান্ড বানালে নিচের তালিকাটা বদলে যাবে।</p>':'')+'</form><div id="mkOut"></div>'+
-      '<details class="mkd"><summary>প্রথমবার? আগে একবার যা লাগবে</summary><ol>'+
-      '<li>আপনার এআই-তে পেজ আর চ্যানেল জোড়া থাকতে হবে। <a href="#magic">ম্যাজিক কমান্ড</a>-এর ১ নম্বরটা চালালে সে ধাপে ধাপে জোড়া লাগিয়ে দেবে।</li>'+
-      '<li>Claude দিয়ে শিডিউল করতে Metricool জোড়া লাগে। নিয়ম <a href="#course">কোর্সের পাঠ ৪</a>-এ।</li>'+
-      '<li><a href="#profile">আমার পেজ প্রোফাইল</a> ভরে রাখুন, পেজের নাম আর বিষয় নিজে বসবে।</li>'+
-      '<li>অ্যাপ কমান্ড বানায়, কাজ করে আপনার এআই। কোনো ধাপের টুল তার না থাকলে সে থেমে জানাবে।</li></ol></details>';
+      '<details class="mkd"><summary>প্রথমবার? আগে একবার যা লাগবে</summary>'+need()+'</details>';
     topics(); draw() }
   function topics(){ var n=+$('mkN').value, h=''; [].forEach.call(box.querySelectorAll('.mktp'),function(x,i){F.tp[i]=x.value});
     for(var i=0;i<n;i++) h+='<label>'+(n>1?bn(i+1)+' নম্বর ভিডিওর ':'ভিডিওর ')+'টপিক<input class="mktp" type="text" maxlength="120" value="'+esc(F.tp[i]||'')+'" placeholder="খালি রাখলে এআই বাছবে"></label>';
@@ -98,7 +104,7 @@
       var f=box.querySelector('[data-mv="'+b.getAttribute('data-mv')+'"][data-ms="'+s+'"]'); if(f) f.focus({preventScroll:true}); return }
     var k=b.getAttribute('data-mk'); if(!k) return; try{ TR.copy('make:'+k,'এক কমান্ডে পুরো ভিডিও') }catch(x){}
     if(k==='run') __run(command());
-    else copyT(command()).then(function(){toast('কপি হয়েছে ✓ এবার এআই-তে পেস্ট করুন')},function(){toast('কপি হয়নি, আবার চেষ্টা করুন')}) });
+    else copy(command()) });
 
   var st=document.createElement('style');
   st.textContent='.mkp{border:0;margin:0 0 12px;padding:0;display:flex;flex-wrap:wrap;gap:8px}.mkp legend{font-size:16px;color:var(--muted);padding:0 0 5px}.panel .mkp label{margin:0;position:relative}.panel .mkp input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}'+
@@ -110,5 +116,6 @@
     '#makeBox a{color:var(--yellow);font-weight:700}';
   document.head.appendChild(st);
   form();
+  window.__MK={bn:bn,esc:esc,p2:p2,iso:iso,clock:clock,zone:zone,prof:prof,page:page,lang:lang,names:names,plats:plats,need:need,copy:copy,toast:toast,dayEn:function(d){return slotEn(d,'').trim()}}; // shared with pilot.js
   window.__makeCommand=command; // used by tests
 })();
