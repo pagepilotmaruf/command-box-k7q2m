@@ -1,5 +1,5 @@
 // Free creator tools that run fully inside the browser (nothing is uploaded):
-// #thumb Bangla text on a thumbnail, #resize many photos to one size, #srt subtitle fixer, #n8n ready workflow files.
+// #thumb Bangla text on a thumbnail, #resize many photos to one size, #srt subtitle fixer and maker (speech part in asr.js, the only one that sends sound out, to Google), #n8n ready workflow files.
 (function(){
   var RT={};                                                     // hash view id -> open/close functions
   var $=function(i){return document.getElementById(i)};
@@ -184,7 +184,7 @@
 
   // ================= #srt =================
   RT.vSrt=(function(){
-    var root=$('srtBox'), SK='pm_srt', Q=[], hist=[], sel=-1, shown=100, ready=false, name='subtitle', V=null, vurl='', now=-1;
+    var root=$('srtBox'), SK='pm_srt', Q=[], hist=[], sel=-1, shown=100, ready=false, name='subtitle', tag='bn_IN', V=null, vurl='', now=-1;
     var TIME='(?:(\\d{1,3}):)?(\\d{1,2}):(\\d{1,2})(?:[,.](\\d{1,3}))?', LINE=new RegExp('^\\s*'+TIME+'\\s*-+>\\s*'+TIME);
     function ms(a,i){ return ((+a[i]||0)*3600+(+a[i+1])*60+(+a[i+2]))*1000+(a[i+3]?+(a[i+3]+'00').slice(0,3):0) }
     function pad(n,l){return ('000'+n).slice(-l)}
@@ -202,7 +202,7 @@
     function guess(txt){ var t=0, out=[]; txt.replace(/\r/g,'').split('\n').forEach(function(p){ (p.match(/[^।?!]+[।?!]*/g)||[]).forEach(function(s){ s=s.replace(/\s+/g,' ').trim(); if(!s) return;
         var w=s.split(' '), c=''; function push(){ if(!c) return; var d=Math.max(1000,c.length*75); out.push({s:t,e:t+d-60,t:c}); t+=d; c='' } w.forEach(function(x){ if(c&&(c+' '+x).length>55) push(); c=c?c+' '+x:x }); push() }) }); return out }
     function keep(){ hist.push(JSON.stringify(Q)); if(hist.length>40) hist.shift() }
-    function persist(){ store(SK,{name:name,q:Q}) }
+    function persist(){ store(SK,{name:name,q:Q,tag:tag}) }
     function prob(i){ var c=Q[i], n=Q[i+1], d=c.e-c.s; if(!c.t.trim()) return 'লেখা ফাঁকা'; if(d<=0) return 'শেষ সময় ভুল'; if(n&&n.s<c.s) return 'ক্রম উল্টো'; if(n&&c.e>n.s) return 'পরেরটার সাথে মিশেছে'; if(d<600) return 'খুব কম সময়'; if(c.t.length/(d/1000)>22) return 'পড়ার সময় কম'; if(d>9000) return 'অনেকক্ষণ থাকে'; return '' }
     function row(i){ var c=Q[i], p=prob(i);
       if(i===sel) return '<div class="lb sed" id="sE"><div class="two" style="margin-top:0"><label class="f" style="margin:0">শুরু<input type="text" id="sS" inputmode="decimal" value="'+fmt(c.s,'.')+'"></label><label class="f" style="margin:0">শেষ<input type="text" id="sEn" inputmode="decimal" value="'+fmt(c.e,'.')+'"></label></div>'+
@@ -214,29 +214,58 @@
     function act(fn){ keep(); fn(); persist(); list() }
     function fix(){ Q=Q.filter(function(c){return c.t.trim()}); Q.sort(function(a,b){return a.s-b.s});
       Q.forEach(function(c,i){ var n=Q[i+1], room=n?n.s:Infinity, need=Math.max(1000,c.t.length/18*1000); if(c.e<=c.s||c.e-c.s<need) c.e=Math.max(c.e,c.s+need); if(c.e-c.s>9000) c.e=c.s+Math.min(9000,Math.max(7000,need)); if(c.e>room) c.e=Math.max(c.s+1,room-20) }) }
-    function start(q,nm){ if(!q.length){ toast('এখানে কোনো সাবটাইটেল পাওয়া গেল না'); return } Q=q; name=nm||'subtitle'; hist=[]; sel=-1; shown=100; persist(); edit() }
+    function start(q,nm,tg){ if(!q.length){ toast('এখানে কোনো সাবটাইটেল পাওয়া গেল না'); return } Q=q; name=nm||'subtitle'; tag=tg||'bn_IN'; hist=[]; sel=-1; shown=100; persist(); edit() }
     function decode(buf){ var u=new Uint8Array(buf); return new TextDecoder(u[0]===255&&u[1]===254?'utf-16le':u[0]===254&&u[1]===255?'utf-16be':'utf-8').decode(buf) }
     function out(vtt){ var T=Q.filter(function(c){return c.t.trim()&&c.e>c.s}).sort(function(a,b){return a.s-b.s}); return (vtt?'WEBVTT\n\n':'')+T.map(function(c,i){ return (vtt?'':(i+1)+'\n')+fmt(c.s,vtt?'.':',')+' --> '+fmt(c.e,vtt?'.':',')+'\n'+c.t.trim().replace(/\n{2,}/g,'\n')+'\n' }).join('\n') }
-    function home(){ dropV(); root.innerHTML='<div class="lb"><label class="copy wide lbfile" style="margin-top:0">📂 SRT বা VTT ফাইল দিন<input type="file" id="sF" accept=".srt,.vtt,.txt,text/plain,text/vtt,application/x-subrip"></label><label class="f">অথবা এখানে পেস্ট করুন<textarea id="sP0" rows="7" placeholder="সাবটাইটেল পেস্ট করুন। শুধু স্ক্রিপ্ট দিলেও হবে, তখন সময় আন্দাজে বসবে।"></textarea></label><button class="copy alt wide" type="button" data-a="paste">শুরু করুন</button>'+(Q.length?'<button class="ghost wide" type="button" data-a="back">আগের কাজে ফিরুন ('+bn(Q.length)+'টা লাইন)</button>':'')+'<p class="note">CapCut বা অন্য অ্যাপ থেকে SRT ফাইল নামিয়ে এখানে বাংলা বানান আর সময় ঠিক করুন। ফাইল কোথাও আপলোড হয় না।</p></div>' }
+    function home(){ dropV(); root.innerHTML='<div id="sAu"></div><div class="lb"><h2>📝 SRT আগে থেকেই আছে?</h2><label class="copy wide lbfile" style="margin-top:0">📂 SRT বা VTT ফাইল দিন<input type="file" id="sF" accept=".srt,.vtt,.txt,text/plain,text/vtt,application/x-subrip"></label><label class="f">অথবা এখানে পেস্ট করুন<textarea id="sP0" rows="7" placeholder="সাবটাইটেল পেস্ট করুন। শুধু স্ক্রিপ্ট দিলেও হবে, তখন সময় আন্দাজে বসবে।"></textarea></label><button class="copy alt wide" type="button" data-a="paste">শুরু করুন</button>'+(Q.length?'<button class="ghost wide" type="button" data-a="back">আগের কাজে ফিরুন ('+bn(Q.length)+'টা লাইন)</button>':'')+'<p class="note">CapCut বা অন্য অ্যাপ থেকে SRT ফাইল নামিয়ে এখানে বাংলা বানান আর সময় ঠিক করুন। এই SRT ফাইল কোথাও আপলোড হয় না।</p></div>'; au() }
+    // ---- speech to subtitles ----
+    var OK='pm_srt_ai', opt=Object.assign({lang:'bn-BD',size:'42',vocab:''},read(OK)), job=null, run=null, step='';
+    var AERR={nokey:'এটা key মনে হচ্ছে না। পুরোটা কপি করে আবার পেস্ট করুন।',key:'key-টা কাজ করছে না। নতুন key বানিয়ে বসান।',store:'এই ব্রাউজারে key সেভ হচ্ছে না। Chrome বা Safari-তে খুলুন।',limit:'আজকের বা এই মিনিটের ফ্রি সীমা শেষ। একটু পরে আবার চাপুন, যতটুকু হয়েছে সেখান থেকে চলবে।',place:'আপনার এলাকা থেকে Google এই ফ্রি সুবিধা দিচ্ছে না। VPN চালু থাকলে বন্ধ করে দেখুন।',busy:'Google-এর সার্ভার এখন ব্যস্ত। একটু পরে আবার চাপুন।',bad:'Google এই অডিও নিতে পারেনি। অন্য ফাইল দিয়ে দেখুন।',block:'Google এই অডিওর লেখা দিতে চায়নি।',net:'ইন্টারনেট কেটে গেছে। নেট দেখে আবার চাপুন, যতটুকু হয়েছে সেখান থেকে চলবে।',
+      big:'ফাইলটা ৩০০ MB-র বেশি। শুধু অডিওটা MP3 করে দিন।',long:'ফাইলটা ১ ঘণ্টার বেশি লম্বা। ভাগ করে দিন।',open:'এই ফাইল থেকে শব্দ বের করা গেল না। MP3 বা M4A করে দিন।',none:'এই ফাইলে কোনো কথা শোনা যায়নি।'};
+    function au(err){ var b=$('sAu'); if(!b) return; var A=window.__ASR; if(!A){ b.innerHTML=''; return }
+      var h='<div class="lb"><h2>🎙️ অডিও বা ভিডিও থেকে SRT বানান</h2>';
+      if(run) h+='<p style="margin:0 0 8px" id="sSt" role="status">'+step+'</p><p class="note">শেষ হওয়া পর্যন্ত অ্যাপ খোলা রাখুন।</p><button class="ghost wide" type="button" data-a="astop">থামান</button>';
+      else if(!A.hasKey()) h+='<p style="margin:0">ফ্রি। শুরুতে একবার Google-এর ফ্রি key বসাতে হয়, কার্ড লাগে না।</p><a class="copy wide" style="display:flex;text-decoration:none;box-sizing:border-box" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">🔑 ফ্রি key নিতে Google খুলুন</a><p class="note">Gmail দিয়ে ঢুকে <b>Create API key</b> চাপুন, key কপি করে এখানে পেস্ট করুন। কাউকে এই key দেবেন না।</p><label class="f">key এখানে পেস্ট করুন<input type="text" id="sK" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="কপি করা key"></label><button class="copy alt wide" type="button" data-a="akey">✓ key বসান</button>';
+      else h+=(job?'<p style="margin:0 0 8px;overflow-wrap:anywhere">📄 '+esc(job.file.name)+'</p><button class="copy wide" type="button" data-a="ago" style="margin-top:0">✨ SRT বানান</button>':'')+
+        '<label class="'+(job?'ghost':'copy')+' wide lbfile"'+(job?'':' style="margin-top:0"')+'>'+(job?'অন্য ফাইল দিন':'🎙️ অডিও বা ভিডিও দিন')+'<input type="file" id="sAf" accept="audio/*,video/*,.mp3,.m4a,.wav,.ogg,.opus,.mp4,.mov,.webm"></label>'+
+        '<p class="note">কোন ভাষায় কথা?</p>'+chips('al',[['bn-BD','বাংলা'],['en-US','English'],['hi-IN','हिन्दी'],['','মেশানো / নিজে বুঝুক']],opt.lang)+'<p class="note">প্রতি লাইন কত বড়?</p>'+chips('az',[['22','ছোট (রিল)'],['42','মাঝারি'],['70','বড়']],opt.size)+
+        '<label class="f">নাম বা কঠিন শব্দ (না দিলেও চলে)<input type="text" id="sVo" maxlength="600" placeholder="যেমন: মারুফ, CapCut, রিচ" value="'+esc(opt.vocab)+'"></label>';
+      h+='<p class="note bad" id="sAe" role="alert">'+(err?AERR[err]||AERR.busy:'')+'</p>'+(A.hasKey()&&!run?'<p class="note">একবারে ১ ঘণ্টা পর্যন্ত। ভিডিও দিলে শুধু শব্দটুকু Google-এ যায়। ফ্রি ব্যবহারে Google সেটা দেখতে ও কাজে লাগাতে পারে, তাই গোপন কথার অডিও দেবেন না।</p>':'')+(err==='key'&&A.hasKey()?'<button class="ghost wide" type="button" data-a="anew">নতুন key বসান</button>':'');
+      b.innerHTML=h+'</div>' }
+    function say(t){ step=t; var e=$('sSt'); if(e) e.textContent=t }
+    function make(){ var A=window.__ASR, me=new AbortController(), J=job, lock=null, tg={'en-US':'en_US','hi-IN':'hi_IN'}[opt.lang], size=+opt.size||42; run=me; step='⏳ ফাইল থেকে শব্দ বের করছি…'; au();
+      try{ if(navigator.wakeLock) navigator.wakeLock.request('screen').then(function(l){ if(run===me) lock=l; else l.release() }).catch(function(){}) }catch(e){}
+      A.run(J,{lang:opt.lang,vocab:opt.vocab.split(/[,،\n]/).map(function(x){return x.trim()}).filter(Boolean).slice(0,100)},me.signal,function(i,n){ say(i>=n?'✓ হয়ে গেছে':'✍️ শুনে লিখছি… '+(n>1?bn(n)+' ভাগের '+bn(i+1)+' নম্বর':'একটু সময় লাগবে')) }).then(function(ws){ run=null; job=null;
+          start(A.lines(ws,size),J.file.name.replace(/\.[^.]+$/,''),tg); useV(J.file); toast(ws.guess?'SRT হয়েছে, তবে সময় আন্দাজে বসেছে। মিলিয়ে নিন':'SRT রেডি ✓ বানান একবার দেখে নিন') },
+        function(e){ run=null; if(!e||!e.why) console.error(e); var w=e&&e.why||'busy'; au(w==='stop'?'':w) }).then(function(){ if(lock) lock.release().catch(function(){}) }) }
+    function useV(f){ dropV(); vurl=URL.createObjectURL(f); $('sV').innerHTML='<div class="svw"><video playsinline controls></video><p id="sCap"></p></div>'; V=$('sV').querySelector('video'); V.src=vurl; V.addEventListener('timeupdate',tick); V.addEventListener('error',function(){ if(V) toast('এই ভিডিও ফোনের ব্রাউজারে চলে না, MP4 দিন') }); list(); window.scrollTo(0,0) }
     function dropV(){ if(V){ V.pause(); V.removeAttribute('src'); V=null } if(vurl){ URL.revokeObjectURL(vurl); vurl='' } now=-1 }
-    function edit(){ root.innerHTML='<div id="sV"></div><div class="lb"><p style="margin:0 0 4px" id="sSum"></p><div class="two"><button class="copy" type="button" data-a="fix" id="sFix">🛠️ নিজে ঠিক করো</button><button class="ghost" type="button" data-a="undo" id="sUndo">↩ আগের অবস্থা</button></div><label class="ghost wide lbfile">🎬 ভিডিও দিয়ে মিলিয়ে দেখুন<input type="file" id="sVf" accept="video/*,audio/*"></label></div>'+
+    function edit(){ root.innerHTML='<div id="sV"></div>'+(window.__ASR?'<button class="ghost wide" type="button" data-a="home">🎙️ নতুন অডিও বা ভিডিও থেকে SRT বানান</button>':'')+'<div class="lb"><p style="margin:0 0 4px" id="sSum"></p><div class="two"><button class="copy" type="button" data-a="fix" id="sFix">🛠️ নিজে ঠিক করো</button><button class="ghost" type="button" data-a="undo" id="sUndo">↩ আগের অবস্থা</button></div><label class="ghost wide lbfile">🎬 ভিডিও দিয়ে মিলিয়ে দেখুন<input type="file" id="sVf" accept="video/*,audio/*"></label></div>'+
         '<details class="lb"><summary>⏱️ সব লাইনের সময় একসাথে সরান</summary><label class="f">কত সেকেন্ড<input type="number" id="sSh" step="0.1" inputmode="decimal" value="0.5"></label><div class="two"><button class="ghost" type="button" data-a="early">← আগে আনুন</button><button class="ghost" type="button" data-a="late">পরে নিন →</button></div><p class="note">শুরুতে মেলে কিন্তু শেষে মেলে না? শেষ লাইনটা আসলে কখন শুরু হয় লিখুন, মাঝের সব সেই মাপে ঠিক হবে।</p><label class="f">শেষ লাইনের ঠিক সময়<input type="text" id="sLast" placeholder="যেমন 02:35.5"></label><button class="ghost wide" type="button" data-a="stretch">শেষ পর্যন্ত মিলিয়ে দিন</button></details>'+
         '<details class="lb"><summary>🔁 একটা শব্দ সব জায়গায় বদলান</summary><label class="f">যা আছে<input type="text" id="sA"></label><label class="f">যা হবে<input type="text" id="sB"></label><button class="ghost wide" type="button" data-a="rep">সব জায়গায় বদলান</button></details>'+
-        '<div id="sL"></div><div class="lb"><button class="copy wide" type="button" data-a="srt" style="margin-top:0">⬇️ SRT সেভ করুন</button><div class="two"><button class="ghost" type="button" data-a="vtt">VTT সেভ</button><button class="ghost" type="button" data-a="copy">SRT কপি</button></div><button class="ghost wide" type="button" data-a="home">অন্য ফাইল খুলুন</button><p class="note">ফাইলের নামের শেষে bn_IN থাকে, যাতে ফেসবুক ভাষাটা বাংলা বোঝে।</p></div>'; list() }
+        '<div id="sL"></div><div class="lb"><button class="copy wide" type="button" data-a="srt" style="margin-top:0">⬇️ SRT সেভ করুন</button><div class="two"><button class="ghost" type="button" data-a="vtt">VTT সেভ</button><button class="ghost" type="button" data-a="copy">SRT কপি</button></div><button class="ghost wide" type="button" data-a="text">📄 সময় ছাড়া শুধু লেখা কপি</button><button class="ghost wide" type="button" data-a="home">অন্য ফাইল খুলুন</button><p class="note">ফাইলের নামের শেষে bn_IN থাকে, যাতে ফেসবুক ভাষাটা বাংলা বোঝে। ইংরেজি হলে en_US, হিন্দি হলে hi_IN।</p></div>'; list() }
     function tick(){ if(!V) return; var t=V.currentTime*1000, k=-1; for(var i=0;i<Q.length;i++) if(t>=Q[i].s&&t<Q[i].e){k=i;break} var p=$('sCap'); if(p) p.textContent=k>-1?Q[k].t:''; if(k===now) return;
       var a=root.querySelector('.src.now'); if(a) a.classList.remove('now'); now=k; var b=root.querySelector('.src[data-i="'+k+'"]'); if(b) b.classList.add('now') }
     function openRow(i){ sel=i; if(V) V.currentTime=Q[i].s/1000+.01; list(); var e=$('sE'); if(e){ var r=e.getBoundingClientRect(); if(r.top<0||r.bottom>innerHeight-90) e.scrollIntoView({block:'center'}) } }
-    function init(){ var s=read(SK); if(s&&Array.isArray(s.q)&&s.q.length&&s.q.every(function(c){return c&&isFinite(c.s)&&isFinite(c.e)&&typeof c.t==='string'})){ Q=s.q; name=s.name||name; edit() } else home();
+    function init(){ var s=read(SK); if(s&&Array.isArray(s.q)&&s.q.length&&s.q.every(function(c){return c&&isFinite(c.s)&&isFinite(c.e)&&typeof c.t==='string'})){ Q=s.q; name=s.name||name; tag=/^(en_US|hi_IN)$/.test(s.tag)?s.tag:'bn_IN'; edit() } else home();
       root.addEventListener('change',function(e){ var t=e.target, f=t.files&&t.files[0];
-        if(t.id==='sF'&&f){ if(f.size>5e6){ toast('ফাইলটা বেশি বড়, সাবটাইটেল ফাইল দিন'); return } f.arrayBuffer().then(function(b){ var x=decode(b), q=parse(x); start(q.length?q:guess(x),f.name.replace(/\.[^.]+$/,'')) },function(){ toast('ফাইল খোলা গেল না') }) }
-        else if(t.id==='sVf'&&f){ dropV(); vurl=URL.createObjectURL(f); $('sV').innerHTML='<div class="svw"><video playsinline controls></video><p id="sCap"></p></div>'; V=$('sV').querySelector('video'); V.src=vurl; V.addEventListener('timeupdate',tick); V.addEventListener('error',function(){ if(V) toast('এই ভিডিও ফোনের ব্রাউজারে চলে না, MP4 দিন') }); t.value=''; list(); window.scrollTo(0,0) }
+        if(t.id==='sF'&&f){ if(run){ toast('আগে SRT বানানো শেষ হোক বা থামান'); return } if(f.size>5e6){ toast('ফাইলটা বেশি বড়, সাবটাইটেল ফাইল দিন'); return } f.arrayBuffer().then(function(b){ var x=decode(b), q=parse(x); start(q.length?q:guess(x),f.name.replace(/\.[^.]+$/,'')) },function(){ toast('ফাইল খোলা গেল না') }) }
+        else if(t.id==='sVf'&&f){ useV(f); t.value='' }
+        else if(t.id==='sAf'&&f){ job={file:f}; au() }
+        else if(t.id==='sVo'){ opt.vocab=t.value.trim(); store(OK,opt); if(job&&job.done) job.done=[] }
         else if(t.id==='sS'||t.id==='sEn'){ var v=parseT(t.value), k=t.id==='sS'?'s':'e'; if(v===null){ t.value=fmt(Q[sel][k],'.'); toast('সময় এভাবে লিখুন: 00:12.5'); return } if(v===Q[sel][k]) return; keep(); Q[sel][k]=v; persist(); t.value=fmt(v,'.'); $('sP').textContent=prob(sel); sum() } });
       root.addEventListener('focusin',function(e){ if(e.target.id==='sT') e.target._h=JSON.stringify(Q) });
       root.addEventListener('input',function(e){ var t=e.target; if(t.id==='sT'&&Q[sel]){ if(t._h){ hist.push(t._h); t._h='' } Q[sel].t=t.value; persist(); $('sP').textContent=prob(sel); sum() } });
-      root.addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return; if(b.dataset.i){ openRow(+b.dataset.i); return } var c=Q[sel];
+      root.addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return;
+        if(b.dataset.al!==undefined||b.dataset.az){ if(b.dataset.az) opt.size=b.dataset.az; else { opt.lang=b.dataset.al; if(job&&job.done) job.done=[] } store(OK,opt); au(); return }
+        if(b.dataset.i){ openRow(+b.dataset.i); return } var c=Q[sel];
         switch(b.dataset.a){
-          case 'paste': var x=$('sP0').value; if(!x.trim()){ toast('আগে সাবটাইটেল পেস্ট করুন'); return } var q=parse(x), g=!q.length; start(g?guess(x):q); if(g) toast('সময় আন্দাজে বসেছে, মিলিয়ে নিন'); break;
-          case 'back': edit(); break; case 'home': home(); break; case 'more': shown+=200; list(); break; case 'ok': sel=-1; list(); break;
+          case 'paste': if(run){ toast('আগে SRT বানানো শেষ হোক বা থামান'); return } var x=$('sP0').value; if(!x.trim()){ toast('আগে সাবটাইটেল পেস্ট করুন'); return } var q=parse(x), g=!q.length; start(g?guess(x):q); if(g) toast('সময় আন্দাজে বসেছে, মিলিয়ে নিন'); break;
+          case 'akey': var ke=$('sAe'); b.disabled=true; ke.textContent=''; window.__ASR.checkKey($('sK').value).then(function(){ au(); toast('key বসেছে ✓') },function(z){ b.disabled=false; if($('sAe')) $('sAe').textContent=AERR[z.why]||AERR.busy }); break;
+          case 'anew': try{localStorage.removeItem('pm_ai_key')}catch(z){} au(); break;
+          case 'ago': make(); break; case 'astop': if(run) run.abort(); break;
+          case 'text': copyT(Q.map(function(z){return z.t.trim()}).filter(Boolean).join(' ')).then(function(){ toast('লেখা কপি হয়েছে ✓') },function(){ toast('কপি হলো না') }); break;
+          case 'back': if(run){ toast('আগে SRT বানানো শেষ হোক বা থামান'); return } edit(); break; case 'home': home(); break; case 'more': shown+=200; list(); break; case 'ok': sel=-1; list(); break;
           case 'fix': sel=-1; act(fix); toast('ঠিক করা হয়েছে'); break;
           case 'undo': if(hist.length){ Q=JSON.parse(hist.pop()); sel=-1; persist(); list() } break;
           case 'early': case 'late': var s=Math.abs(+$('sSh').value||0)*1000; if(!s) return; if(b.dataset.a==='early') s=-Math.min(s,Math.max(0,Math.min.apply(null,Q.map(function(z){return z.s})))); act(function(){ Q.forEach(function(z){ z.s+=s; z.e+=s }) }); toast('সব লাইন সরানো হয়েছে'); break;
@@ -247,7 +276,7 @@
           case 'ins': act(function(){ var nx=Q[sel+1], s1=c.e+20; Q.splice(sel+1,0,{s:s1,e:nx&&nx.s>s1?Math.min(nx.s-20,s1+2000):s1+2000,t:''}); sel++ }); break;
           case 'join': act(function(){ var d=Q.splice(sel+1,1)[0]; c.t=(c.t+' '+d.t).trim(); c.e=Math.max(c.e,d.e) }); break;
           case 'split': var w=c.t.trim().split(/\s+/); if(w.length<2){ toast('ভাগ করতে অন্তত দুইটা শব্দ লাগবে'); return } var h=Math.ceil(w.length/2), one=w.slice(0,h).join(' '), two=w.slice(h).join(' '), mid=Math.round(c.s+(c.e-c.s)*one.length/(one.length+two.length)); act(function(){ Q.splice(sel+1,0,{s:mid,e:c.e,t:two}); c.t=one; c.e=mid }); break;
-          case 'srt': case 'vtt': var vt=b.dataset.a==='vtt'; save(new Blob([out(vt)],{type:vt?'text/vtt':'application/x-subrip'}),name.replace(/\.bn_IN$/,'').replace(/[\\\/:*?"<>|]/g,'_')+(vt?'.vtt':'.bn_IN.srt')); break;
+          case 'srt': case 'vtt': var vt=b.dataset.a==='vtt'; save(new Blob([out(vt)],{type:vt?'text/vtt':'application/x-subrip'}),name.replace(/\.(bn_IN|en_US|hi_IN)$/,'').replace(/[\\\/:*?"<>|]/g,'_')+(vt?'.vtt':'.'+tag+'.srt')); break;
           case 'copy': copyT(out(false)).then(function(){ toast('কপি হয়েছে ✓') },function(){ toast('কপি হলো না, SRT সেভ করুন') }); break } }) }
     return {open:function(){ if(!ready){ ready=true; init() } },close:function(){ if(V) V.pause() }} })();
 
